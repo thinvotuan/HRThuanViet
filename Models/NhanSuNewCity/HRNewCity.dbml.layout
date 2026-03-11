@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="HRNewCity">
+  <DataContextMoniker Name="/HRNewCityDataContext" />
+  <nestedChildShapes>
+    <classShape Id="1050b3df-0a8e-4324-83b8-2e0962b380e8" absoluteBounds="5.625, 5.625, 2, 2.3478011067708335">
+      <DataClassMoniker Name="/HRNewCityDataContext/tbl_PhongBan_MayChamCong" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a8e7117f-e6c8-47fa-90e4-cdb417529f5a" absoluteBounds="5.64, 6.085, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c47d4b10-eff1-40d3-95f4-f9cff0fe445e" absoluteBounds="4.125, 3.125, 2, 3.1170068359375">
+      <DataClassMoniker Name="/HRNewCityDataContext/tbl_DM_PhongBan" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e6601699-8652-44fa-8181-6c381fd4463f" absoluteBounds="4.14, 3.585, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="029702d1-75fe-46e4-a26d-26c6075666dc" absoluteBounds="6.875, 2.75, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/HRNewCityDataContext/tbl_NS_ChamCong" />
+      <nestedChildShapes>
+        <elementListCompartment Id="734dfc8a-f3f6-426d-ab86-3c52e4d71659" absoluteBounds="6.89, 3.21, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

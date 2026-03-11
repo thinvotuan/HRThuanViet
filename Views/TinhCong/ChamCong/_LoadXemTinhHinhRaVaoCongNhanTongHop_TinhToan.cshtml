@@ -1,0 +1,81 @@
+﻿@using BatDongSan.Models.NhanSu
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+ 
+   
+}
+@{
+                                
+    int stt = 1;
+    int page_ = Convert.ToInt32(ViewBag.page);
+    int total_ = Convert.ToInt32(ViewBag.total);
+
+    var ls = ViewData["lsDanhSach"] as List<sp_NS_XemTinhHinhRaVaoCongNhanTongHop_TinhToanResult>;
+
+    if (ls != null && ls.Count() > 0)
+    {
+
+
+
+        foreach (var item in ls)
+        {
+
+            double soNgayQuet = Convert.ToDouble(item.tongGio ?? 0) / 8;
+      
+    <tr>
+        <td align="center">
+            @(stt++)
+        </td>
+        <td><a style="color:#519ee5" href="@Url.Action("Details", "DanhSachCongNhan", new { maCongNhan = item.maCongNhan })">@item.hoTen</a>
+            <br />
+            <i class="fa fa-user" aria-hidden="true"></i>@item.hoTen</td>
+        <td><i class="fa fa-barcode" aria-hidden="true"></i>&nbsp;@item.maChamCong<br />
+            <i class="fa fa-file-code-o" aria-hidden="true"></i>&nbsp;@item.maMayChamCong</td>
+        <td>@item.boPhan</td>
+        <td style="text-align: center">@string.Format("{0:#,#0.##}", soNgayQuet)</td>
+    </tr>
+                           
+    
+        }
+    }
+}
+
+<tr>
+    <td colspan="10" align="left" class="clrBeforeMobile">
+        @{
+                
+            if (page_ > 1)
+            {
+        
+            <a class="pageFirst" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTab3(1);">First</a> <a class="pagePrevious" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTab3(@(page_ - 1));">
+                Previous</a>
+       
+            }
+
+
+            if (page_ - 2 >= 1)
+            { 
+            <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTab3(@(page_ - 2));">
+                @(page_ - 2) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTab3(@(page_ - 1));">
+                    @(page_ - 1) </a>
+            } <span class="pageActive">@page_</span>
+            if (page_ + 2 <= total_)
+            { 
+            <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTab3(@(page_ + 1) );">
+                @(page_ + 1) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTab3(@(page_ + 2));">
+                    @(page_ + 2) </a>
+            }
+
+            if (page_ < total_)
+            { 
+        
+            <a class="pageNext" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTab3(@(page_ + 1));">Next</a> <a class="pageLast" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTab3(@total_);">
+                Last</a>
+        
+            }
+        
+            <span class="clrFullMobile"><span>Tổng số dòng :</span><strong>@ViewBag.totalRow</strong></span>
+        }
+    </td>
+</tr>

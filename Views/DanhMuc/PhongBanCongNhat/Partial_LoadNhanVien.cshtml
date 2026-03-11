@@ -1,0 +1,77 @@
+﻿@using BatDongSan.Models.DanhMuc;
+@model IPagedList<sp_PB_DanhSachNhanVien_CongNhatResult>
+@{
+    string[] parameters = TempData["Params"].ToString().Split(',');
+    int i = 1;
+}
+<div id="container">
+    <div id="content">
+        <table class="table table-striped table-hover table-condensed TableMobile ParSanPhamKhoMobile ShowCheckMoBile">
+            <thead>
+                <tr id="trtop">
+                    <th style="width: 30px;">STT
+                    </th>
+                    <th style="width: 250px;">Nhân viên
+                    </th>
+                    <th style="width: 250px;">Phòng ban
+                    </th>
+                    <th style="width: 250px;">Chức danh
+                    </th>
+                    <th style="width: 35px" class="showMeCheck">
+                        <input type="checkbox" name="check-allMB" id="check-allMB">
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var HinhAnh = item.maNhanVien + ".jpg";       
+                    <tr>
+                        <td style="text-align: center" class="sothutu">@item.rownumber</td>
+                        <td>
+                            <span data-title="Họ và tên" class="tooltipmssg"><i class="fa fa-user" style="color: blue"></i>
+                                @item.hoVaTen</span>
+                            @{ if (item.birthday != null)
+                               { 
+       
+                                <br />
+                                <span>Ngày sinh:</span>@Html.Encode(String.Format("{0:dd/MM/yyyy}", item.birthday))
+                               } 
+                            }
+                        </td>
+                        <td style="text-align: center">
+                            @Html.Hidden("MaNhanVienPopup", item.maNhanVien)
+                            @Html.Hidden("TenNhanVienPopup", item.hoVaTen)
+                            @Html.Hidden("TenPhongBanPopup", item.phongBan)
+                            @Html.Hidden("TenChucDanhPopup", item.chucDanh)
+                            @Html.Hidden("EmailPopup", item.email)
+                            @Html.Hidden("MaPhongBanPopup", item.departmentId)
+                            @item.phongBan
+                        </td>
+                        <td style="text-align: center">
+                            @item.chucDanh
+                        </td>
+                        <td style="text-align: center">
+                            <input type="checkbox" class="sanphamcb" name="ChekChonSPK" value="@item.maNhanVien" />
+                        </td>
+                    </tr>   
+                               i++;
+                }
+            </tbody>
+        </table>
+        <div>
+            Trang @Model.PageNumber của @Model.PageCount / @ViewBag.Count
+        </div>
+    </div>
+    <div class="form-group">
+        <ul class="pagination">
+            @Html.Raw(Ajax.Pager(new AjaxOptions { UpdateTargetId = "sanpham-tc-panel", OnBegin = "beginPaging", OnSuccess = "successPaging", OnFailure = "failurePaging" }, Model.PageSize, Model.PageNumber, Model.TotalItemCount,
+            new
+            {
+                controller = "PhongBanCongNhat",
+                action = "LoadNhanVien",
+                qSearch = parameters[0]
+            }))
+        </ul>
+    </div>
+</div>

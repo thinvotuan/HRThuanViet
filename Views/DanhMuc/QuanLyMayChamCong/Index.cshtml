@@ -1,0 +1,477 @@
+﻿@using BatDongSan.Models.DBChamCong
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    string flagCN = (string)ViewBag.FlagCN;
+}
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        OnCriteriaPC(0);
+        $(".tabToggle").click(function () {
+            $(".tabToggle").removeClass("ui-tabs-selected ui-state-active activeColorTab");
+            $(".contentToggle").hide(600);
+            var index = $(".tabToggle").index(this);
+            $(".tabToggle").eq(index).addClass("ui-tabs-selected ui-state-active activeColorTab");
+            $(".contentToggle").eq(index).show(600);
+            OnCriteriaPC(0);
+        });
+        $(".btnSaveNCV").click(function () {
+            goSubmitNhomCV();
+        });
+        $("#btnRefesh").click(function () {
+            location.reload();
+        });
+
+        $("#btnAddNVC").click(function () {
+            var row = $("#tbl-nhomCV >tbody>tr:first").clone();
+            var rowCount = $("#tbl-nhomCV >tbody>tr").length + 1;
+            row.find("input").val("");
+            row.find("td:eq(0)").html(rowCount);
+            row.find("td:last").find("button").addClass("btnXoa");
+            $("#tbl-nhomCV >tbody").append(row);
+
+        });
+
+        $(document).on("click", "#btnAddMCC", function () {
+            var url = "@Url.Action("Create", "QuanLyMayChamCong")";
+            var form = document.getElementById("form-submit");
+            form.action = url;
+            $("#custom-panel").load(url)
+        });
+
+        $(document).on("click", ".btnXoa", function () {
+
+            var rowCount = $("#tbl-nhomCV > tbody>tr").length;
+            if (rowCount > 1) {
+                $(this).parents("tr")[0].remove();
+            }
+
+        })
+        $(document).on("click", ".btnXoaMayCC", function () {
+
+            var rowCount = $("#tbl-nhomMCC > tbody>tr").length;
+            if (rowCount > 1) {
+                $(this).parents("tr")[0].remove();
+            }
+
+
+        })
+        $("#btnSearch").click(function () {
+            OnCriteriaPC(0);
+
+        });
+        $("select").change(function () {
+            OnCriteriaPC(0);
+        });
+        $(document).on("change", ".MachineName,.remark,.siteCongTrinh", function () {
+            var idMachine = $(this).parent().parent().attr("id");
+            var idjquery = "#" + idMachine;
+
+            var maChineName = $(idjquery + " .MachineName").val();
+            var siteCongTrinh = $(idjquery + " .siteCongTrinh").val();
+            var remark = $(idjquery + " .remark").val();
+            $.ajax({
+                type: "POST",
+                url: '/QuanLyMayChamCong/CapNhatMayCC/',
+                data: {
+                    idMachine: idMachine,
+                    maChineName: maChineName,
+                    remark: remark,
+                    siteCongTrinh: siteCongTrinh
+                },
+                success: function (result) {
+
+                    if (result == 1) {
+                        Alert.success("Cập nhật thành công máy chấm công: " + maChineName, "Thông báo", { displayDuration: 2000 });
+
+
+                    }
+                    else {
+
+                        Alert.error("Có lỗi xãy ra trong quá trình xử lý.", "Thông báo", { displayDuration: 2000 });
+                    }
+                }
+            });
+
+
+        });
+        $(document).on("click", ".btnSaveMayCC", function () {
+            var selected = $(this).parents('tr')[0];
+            var machineId = $(selected).find('[name="machineId"]').val();
+            var MachineName = $(selected).find('[name="MachineName"]').val();
+            var siteCongTrinh = $(selected).find('[name="siteCongTrinh"]').val();
+            var typeMaChine = $(selected).find('[name="typeMaChine"]').val();
+            var remark = $(selected).find('[name="remark"]').val();
+            if (machineId == "" || MachineName == "" || siteCongTrinh == "" || typeMaChine == "") {
+                Alert.error("Vui lòng nhập đầy đủ các trường.", "Thông báo", { displayDuration: 2000 });
+                return false;
+            }
+            bootbox.confirm("Bạn có chắc chắn lưu không?", function (result) {
+
+                if (result == true || result == "true") {
+                    $.ajax({
+                        type: "POST",
+                        url: '/QuanLyMayChamCong/ThemMoiMayCC/',
+                        data: {
+                            idMachine: machineId,
+                            maChineName: MachineName,
+                            remark: remark,
+                            siteCongTrinh: siteCongTrinh,
+                            typeMaChine: typeMaChine
+                        },
+                        success: function (result) {
+
+
+                            Alert.success("Cập nhật thành công máy chấm công: " + MachineName, "Thông báo", { displayDuration: 2000 });
+
+
+
+                        }
+                    });
+
+                }
+            });
+
+        })
+        $(".ImportMayCCToHR").click(function () {
+            bootbox.confirm("Import máy chấm công?", function (result) {
+                if (result) {
+                    $.ajax({
+                        type: "POST",
+                        url: '/QuanLyMayChamCong/InportMayCCToHR/',
+                        data: {
+
+                        },
+                        success: function (result) {
+
+                            if (result == 1) {
+                                Alert.success("Cập nhật thành công", "Thông báo", { displayDuration: 2000 });
+
+
+                            }
+                            else {
+
+                                Alert.error("Có lỗi xãy ra trong quá trình xử lý.", "Thông báo", { displayDuration: 2000 });
+                            }
+                        }
+                    });
+                }
+            });
+        });
+        $(".ImportDuLieuChamCong").click(function () {
+            bootbox.confirm("Import dữ liệu quét vân tay?", function (result) {
+                if (result) {
+
+                    $.ajax({
+                        type: "POST",
+                        url: '/QuanLyMayChamCong/InportDuLieuQuetVanTay/',
+                        data: {
+
+                        },
+                        success: function (result) {
+
+                            if (result == 1) {
+                                Alert.success("Import dữ liệu thành công", "Thông báo", { displayDuration: 2000 });
+
+
+                            }
+                            else {
+
+                                Alert.error("Có lỗi xãy ra trong quá trình xử lý.", "Thông báo", { displayDuration: 2000 });
+                            }
+                        }
+                    });
+                }
+            });
+        });
+
+        $(document).on("click", ".btnDelete", function () {
+            var url = "@Url.Action("Delete", "QuanLyMayChamCong")" + "/" + $(this).attr("alt");
+            bootbox.confirm("Bạn có muốn xóa máy chấm công " + $(this).attr("alt") + " không", function (result) {
+                if (result) {
+                    var form = document.getElementById("form-listview");
+                    form.method = "post";
+                    form.action = url;
+                    form.submit();
+                }
+            });
+        });
+
+        $(document).on("click", "[name=isSuDung]", function () {
+            var maMay = $(this).val();
+            var stateSuDung = "0";
+            if ($(this).prop("checked") == true) {
+                stateSuDung = "1";
+            }
+            $.ajax({
+                url: "@Url.Action("CapNhatTrangThaiSuDng", "QuanLyMayChamCong")",
+                type: "POST",
+                dataType: "json",
+                data: $.param({ maMay: maMay, isPublic: stateSuDung }, true),
+                success: function (data) {
+                    Alert.success("Cập nhật thành công.", "Thông báo", { displayDuration: 4000 });
+                    OnCriteriaPC(0);
+                },
+                error: function () {
+                    Alert.error("Có lỗi xãy ra trong quá trình xử lý!", "Thông báo", { displayDuration: 2000 });
+                }
+            });
+        });
+
+    });
+
+    function CapNhatMayChamCong(maMayChamCong) {
+        var url = "@Url.Action("Edit", "QuanLyMayChamCong")" + '?id=' + maMayChamCong;
+        var form = document.getElementById("form-submit");
+        form.action = url;
+        $("#custom-panel").load(url)
+    }
+
+
+    function goSubmitNhomCV() {
+        $(".btnSaveNCV").hide();
+        var imageUrl = '<div align="center"><img src="/Content/Images/loading.gif "/></div>';
+
+        $(".infor_NhomCongViec").html(imageUrl).css('display', 'block');
+
+        $.post('@Url.Action("SaveCongTrinh")', ($('#frmNhomCongViec').serialize()), function (data) {
+            $(".btnSaveNCV").show();
+            $(".infor_NhomCongViec").html('');
+            Alert.success("Cập nhật thành công", "Thông báo", { displayDuration: 2000 });
+        });
+    }
+    function enterToSeacrh(event) {
+        if (event.keyCode == 13)
+            OnCriteriaPC(0);
+    }
+    function OnCriteriaPC(page) {
+        $("#pageCurrNew").val(page);
+        var maCongTrinh = $("#maCongTrinh").val();
+        var searchText = $('#pref-search').val().replace(/\ /g, '+');
+        var url = '@Url.Action("ViewIndex", "QuanLyMayChamCong")' + "?searchString=" + searchText + "&maCongTrinh=" + maCongTrinh + "&_page=" + page + '&trangThaiOnline=' + $("#trangThaiOnline").val();
+        var imageUrl = '<div  align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+
+        $('#contentMayCC').html('<tr><td colspan="12">' + imageUrl + '</td></tr>');
+        $('#contentMayCC').load(url, function () {
+
+        });
+    }
+
+    var maMayChamCongHienTaiDuocChon = "";
+
+    function MayChamCongPhongBan(idMay) {
+
+        maMayChamCongHienTaiDuocChon = idMay;
+
+        $('#myModalDanhSachPhongBan').modal();
+        var Url = '@Url.Action("LoadPhongBanMayChamCong", "QuanLyMayChamCong")' + "?maMayChamCong=" + idMay;
+        var imageUrlMM = '<div align="center"><img src="/Content/Images/loading.gif"/></div>';
+
+        $('#filter-panel').html(imageUrlMM);
+        $('#filter-panel').load(Url);
+    }
+
+    function XoaChamCongPB(MaMay, maPhongBan) {
+        //Call Ajax
+        $.post('/QuanLyMayChamCong/RemoveMaMayPhongBan' + "?MaMay=" + MaMay + "&MaPB=" + maPhongBan, function (data) {
+            if (data == "") {
+
+                Alert.success("Đã xóa thành công!", "Thông báo", { displayDuration: 2000 });
+
+                MayChamCongPhongBan(MaMay);
+
+            }
+            else {
+                Alert.error(data, "Thông báo", { displayDuration: 2000 });
+            }
+
+        });
+        //End 
+    }
+
+    function ThemPhongBan() {
+        $('#myModalChonPhongBan').modal();
+        var Url = '@Url.Action("ChonPhongBan", "QuanLyMayChamCong")';
+        $('#filter-panel-phongBan').load(Url);
+    }
+</script>
+<style>
+    .makeCustome tr td {
+        border-left: 1px solid #ccc;
+    }
+
+    .makeCustome tr span.clsTieuDe {
+        color: green;
+    }
+
+    .pageActive, .pageCurrent:hover, .pageNext:hover, .pageLast:hover, .pageFirst:hover, .pagePrevious:hover {
+        padding: 7px 11px;
+        background-color: #4D8AFF;
+        color: #FFFFFF;
+        display: inline-block;
+        border: 1px solid #80ABFF;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .pageCurrent, .pageNext, .pageLast, .pageFirst, .pagePrevious {
+        padding: 7px 11px;
+        background-color: #fff;
+        display: inline-block;
+        border: 1px solid #80ABFF;
+        border-radius: 20px;
+        font-weight: bold;
+    }
+</style>
+<style>
+    #contentMayCC td, th {
+        border-bottom: 1px inset #ADC2D6;
+        position: relative;
+        text-align: center;
+    }
+</style>
+<div id="tabs" style="" class="ui-tabs">
+    <ul class="ui-tabs-nav">
+        <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+            <li class="ui-state-default ui-corner-top ui-tabs-selected ui-state-active activeColorTab tabToggle">
+                <a href="#"><span><i class="fa fa-object-group" aria-hidden="true"></i>Danh sách máy chấm công</span></a>
+            </li>
+        </ul>
+
+    </ul>
+</div>
+<form id="form-listview">
+    @Html.Hidden("flagCN", flagCN)
+    <div id="container">
+        <div class="contentToggle">
+            <div id="filterPanel">
+                <table class="table table-condensed TableMobile TableHeaderMobile MinWithSelect">
+                    <tbody>
+                        <tr class="background_tr">
+                            @if (flagCN == "1")
+                            {
+                                <td style="width: 15%"><b>Chọn công trình/VP</b></td>
+                                <td style="width: 35%">
+                                    @Html.DropDownList("maCongTrinh", ViewBag.PhongBans as SelectList, new { @class = "form-control", style = "width: 100%" })
+                                </td>
+                            }
+                            else
+                            {
+                                @Html.Hidden("maCongTrinh", string.Empty)                               
+                            }
+                            <td><b>Tìm kiếm</b></td>
+                            <td>
+                                <div style="display: inline-flex; width: 100%">
+                                    <input type="text" class="form-control input-sm" style="width: 100%" id="pref-search" value="" onkeypress="enterToSeacrh(event)">
+                                    <div style="float: right">
+                                        <button id="btnSearch" type="button" class="btn btn-primary btn-sm btnTimKiem" style="border: 1px double; margin-left: 5px">
+                                            <span class="glyphicon glyphicon-search"></span>Tìm kiếm
+                                        </button>
+                                    </div>
+                                </div>
+                            </td>
+                            @if (flagCN == "0")
+                            {
+                                <td></td>
+                                <td></td>
+                            }
+                        </tr>
+                        <tr class="background_tr">
+                            <td style="width: 15%"><b>Trạng thái</b></td>
+                            <td style="width: 35%">
+                                <select id="trangThaiOnline" class="form-control" style="width: 100%">
+                                    <option value="">[Tất cả]</option>
+                                    <option value="true" selected>Đang sử dụng</option>
+                                    <option value="false">Không sử dụng</option>
+                                </select>
+                            </td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+            <div id="contentMayCC">
+                @{Html.RenderPartial("ViewIndex");}
+            </div>
+
+
+        </div>
+    </div>
+</form>
+<div id="myModalDanhSachPhongBan" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <input type="button" value="Thêm phòng ban" onclick="ThemPhongBan();" class="btn btn-info" />
+
+            </div>
+            <div class="modal-body">
+                <div class="container" style="width: 98%">
+                    <div class="row">
+                        <div id="filter-panel" class="filter-panel">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- Modal -->
+<div id="myModalChonPhongBan" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title"></h4>
+            </div>
+            <div class="modal-body">
+                <div class="container" style="width: 98%">
+                    <div class="row">
+                        <div id="filter-panel-phongBan" class="filter-panel">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<form id="form-submit" method="post">
+    <!--------------------------- Modal - Thêm Sửa Modal Form ------------------------>
+    <div id="customModal" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title"></h4>
+                </div>
+                <div class="modal-body">
+                    <div class="container" style="width: 100%">
+                        <div class="row">
+                            <div id="custom-panel" class="filter-panel">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-primary" id="btnSubmit">Lưu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,100 @@
+﻿@using BatDongSan.Models.NhanSu
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+ 
+   
+}
+@{
+                                
+    int stt = 1;
+    int page_ = Convert.ToInt32(ViewBag.page);
+    int total_ = Convert.ToInt32(ViewBag.total);
+
+    var ls = ViewData["lsDanhSach"] as List<sp_NS_BangTongHopCongThangResult>;
+
+    if (ls != null && ls.Count() > 0)
+    {
+        foreach (var item in ls.OrderByDescending(d => d.thang).ToList())
+        {
+
+
+      
+    <tr>
+        <td align="center">
+            @(stt++)
+        </td>
+        <td style="text-align: center">
+            @item.thang
+        </td>
+        <td><a style="color:#519ee5" href="@Url.Action("Details", "NhanVien", new { id = item.maNhanVien })">@item.maNhanVien/@item.maChamCong</a>
+            <br />
+            <i class="fa fa-user" aria-hidden="true"></i>@item.hoTen</td>
+
+        <td><i class="fa fa-th"></i>@item.phongBan<br />
+            <i class="fa fa-cubes"></i>@item.chucVu
+        </td>
+
+        <td style="text-align: center">@item.congChuan</td>
+        <td style="text-align: center">@item.ngayQuet</td>
+        <td style="text-align: center">@item.congTac</td>
+        <td style="text-align: center">@((item.nghiPhep ?? 0) + (item.nghiBu ?? 0))</td>
+        <td style="text-align: center">@item.nghiPhepKhongLuong</td>
+        <td style="text-align: center">@item.nghiLe</td>
+        <td style="text-align: center">@item.luyKeThangTruoc</td>
+        <td style="text-align: center"><b>@item.tongCong</b></td>
+    </tr>
+            
+    @*<tr>
+        <td colspan="12">
+            <textarea rows="1" placeholder=" ý kiến..." style="background: #e8d1ec; width: 90%; float: left; font-weight: bold;" name="taYKien">@item.yKienTruongBoPhan</textarea>
+            @if (string.IsNullOrEmpty(item.yKienTruongBoPhan))
+            {
+                <input type="button" onclick='XacNhanYKienTruongBoPhan("@item.maNhanVien", this);' class="btn btn-info" value="Xác nhận ý kiến" style="margin-left:5px;"/>
+            }
+        </td>
+    </tr>*@
+            
+        }
+
+    }
+}
+
+<tr>
+    <td colspan="12" align="left" class="clrBeforeMobile">
+        @{
+                
+            if (page_ > 1)
+            {
+        
+            <a class="pageFirst" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(1);">First</a> <a class="pagePrevious" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ - 1));">
+                Previous</a>
+       
+            }
+
+
+            if (page_ - 2 >= 1)
+            { 
+            <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ - 2));">
+                @(page_ - 2) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ - 1));">
+                    @(page_ - 1) </a>
+            } <span class="pageActive">@page_</span>
+            if (page_ + 2 <= total_)
+            { 
+            <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ + 1) );">
+                @(page_ + 1) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ + 2));">
+                    @(page_ + 2) </a>
+            }
+
+            if (page_ < total_)
+            { 
+        
+            <a class="pageNext" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ + 1));">Next</a> <a class="pageLast" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@total_);">
+                Last</a>
+        
+            }
+        
+            <span class="clrFullMobile"><span>Tổng số dòng :</span><strong>@ViewBag.totalRow</strong></span>
+        }
+    </td>
+</tr>

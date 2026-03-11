@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 20.125, 29.75" name="LinqPhieuDeNghi">
+  <DataContextMoniker Name="/LinqPhieuDeNghiDataContext" />
+  <nestedChildShapes>
+    <classShape Id="ee6d8a15-c7ad-45e0-a15b-09fbc5d996b6" absoluteBounds="0.5, 0.5, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_PhieuTangCa_DSNhanVien" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a0feea7c-5e5a-4d03-a8eb-9fb8ab023255" absoluteBounds="0.515, 0.96, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="55f68324-198e-42fc-bde6-a142779c12c7" absoluteBounds="0.5, 2.5, 2, 4.8477197265625">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_PhieuNghiPhep" />
+      <nestedChildShapes>
+        <elementListCompartment Id="988edb0b-5ae0-472c-99d1-e8198f7d153d" absoluteBounds="0.51499999999999968, 2.96, 1.9700000000000002, 4.2877197265625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2bfe1a52-af25-4807-ad0d-0ee5c4929323" absoluteBounds="2.75, 5.125, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_PhieuDiLamLai" />
+      <nestedChildShapes>
+        <elementListCompartment Id="78983180-6adc-4b02-b6d0-f761fea3fbcc" absoluteBounds="2.7650000000000006, 5.585, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f0944d0c-c0c6-4326-b933-bf4d73c584ac" absoluteBounds="17.5, 15.625, 2, 4.2708154296875">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_PhieuDieuChuyen" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a0625404-99d3-410f-b23f-a5e229702c4a" absoluteBounds="17.515, 16.085, 1.9700000000000002, 3.7108154296875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="61275a2c-249e-4662-be46-4d0fccf86b0b" absoluteBounds="4.875, 2.5, 2, 4.8477197265625">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_PhieuCongTac" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7728e559-74d5-4c94-8316-c27be8a19898" absoluteBounds="4.89, 2.96, 1.9700000000000002, 4.2877197265625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a8f4d46c-06ca-4e81-8b51-fef536bde065" absoluteBounds="2.75, 2.5, 2, 2.5401025390625">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_PhieuThoiViec" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ff12459b-4fcf-41d1-b899-82eeb14a3859" absoluteBounds="2.7649999999999997, 2.96, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a6c8e14d-8976-4d4b-913f-638dcbc99e26" absoluteBounds="10.5, 1.625, 2, 3.5016097005208326">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_PhieuDieuChuyen_NhanVien" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f20325b0-2b1e-4af7-87ae-792867ed9de3" absoluteBounds="10.515, 2.085, 1.9700000000000002, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="53e909b2-332b-47b1-969d-c81514fe736e" absoluteBounds="7.375, 8.625, 2, 2.3478011067708335">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_PhieuDeNghi_ViPham" />
+      <nestedChildShapes>
+        <elementListCompartment Id="22167c62-03d0-4534-9766-239f8fb5804f" absoluteBounds="7.39, 9.085, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="70678543-6202-403a-98c2-c4b59ae41813" isExpanded="false" absoluteBounds="5.75, 1, 2, 0.45">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_DN_NghiPhepNhanVien" />
+      <nestedChildShapes>
+        <elementListCompartment Id="cc896adc-b18f-4bea-bf7b-04297dbf2027" absoluteBounds="5.765, 1.46, 1.9700000000000002, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="66e79c66-fa5e-4454-be6d-d9532116a896" absoluteBounds="5.375, 13.25, 2, 7.3476383463541657">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_KhaiBaoYTe" />
+      <nestedChildShapes>
+        <elementListCompartment Id="93ef193a-2c36-438b-a5e3-7a05fb1a9345" absoluteBounds="5.39, 13.71, 1.9700000000000002, 6.7876383463541661" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="431a32d4-03b4-4db7-9f63-11b674f3b232" absoluteBounds="5.875, 22.5, 2, 5.0400211588541657">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_TiemVacXin" />
+      <nestedChildShapes>
+        <elementListCompartment Id="67e30efb-a5aa-4526-907c-8a9c52da152a" absoluteBounds="5.89, 22.96, 1.9700000000000002, 4.4800211588541661" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="87bca854-f90b-432e-9651-0b843315a1ec" absoluteBounds="0.5, 20.5, 3.375, 1.9631982421875">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_PhieuDanhGiaNhanVien_LamViecTaiNha_ChiTiet" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f2f88aee-4ea0-4733-ac1b-86f94b71d851" absoluteBounds="0.515, 20.96, 3.3449999999999998, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="886cbb76-4361-4a7a-bd3e-19fd789aea1e" absoluteBounds="0.875, 17.125, 3, 2.1554996744791666">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_PhieuDanhGiaNhanVien_LamViecTaiNha" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f92e365f-81ad-4521-9928-3da1607ac138" absoluteBounds="0.89, 17.585, 2.9699999999999998, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="99fbc58f-b1dd-4b94-b7bf-ae871e1e7ba3" absoluteBounds="0.5, 8.75, 2, 2.3478011067708335">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_PhieuCapNhatNgayCong" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7002d1b0-2f52-4a1f-89cc-a212734501b6" absoluteBounds="0.51499999999999968, 9.21, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="52493a7c-26ed-43b7-b715-b2ae42cfb5f8" absoluteBounds="3.5, 8.75, 2.5, 3.5016097005208326">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_PhieuCapNhatNgayCong_NhanVien" />
+      <nestedChildShapes>
+        <elementListCompartment Id="31e6f15b-301e-4950-8299-2c8c42664b15" absoluteBounds="3.515, 9.21, 2.4699999999999998, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="deb44f2d-630c-4da9-93c6-8388eb56324c" absoluteBounds="2.25, 23.5, 2, 6.0015283203125">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_ThongKeTiemVacXin" />
+      <nestedChildShapes>
+        <elementListCompartment Id="31d96dde-4b88-4888-b9f2-9b3ddb98eb07" absoluteBounds="2.2649999999999997, 23.96, 1.9700000000000002, 5.4415283203125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="97bba7ec-368f-4f0d-a801-244eff6928c8" absoluteBounds="7.75, 3.125, 2, 1.9631982421875">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_ThuNhapKhac_DSNhanVien" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d937597d-3260-4aa9-896c-e51d709cc758" absoluteBounds="7.765, 3.585, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="06a2adfc-2cf7-44f3-9e35-ddb5c484e33e" absoluteBounds="17.875, 7.25, 2, 4.0785139973958326">
+      <DataClassMoniker Name="/LinqPhieuDeNghiDataContext/tbl_NS_PhieuTangCa" />
+      <nestedChildShapes>
+        <elementListCompartment Id="caec9744-8444-4779-b9dd-1aa03dcef26f" absoluteBounds="17.89, 7.71, 1.9700000000000002, 3.518513997395833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

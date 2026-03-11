@@ -1,0 +1,101 @@
+﻿@{
+    var ListNV = ViewBag.ListChiTiet as List<BatDongSan.Models.NhanSu.sp_NS_BangTongHopCongTheoNgay_TinhLaiResult>;
+    int i = 1;
+}
+
+<table class="table table-striped table-hover table-condensed TableMobile" id="maintable">
+    <thead>
+        <tr class="tblChinhSua">
+            <th style="text-align: center" rowspan="2">STT</th>
+            <th style="text-align: center" colspan="2">Công nhân</th>
+            <th style="text-align: center" rowspan="2">Giờ bắt đầu</th>
+            <th style="text-align: center" rowspan="2">Giờ kết thúc</th>
+            <th style="text-align: center" colspan="2">Giờ công đã tính</th>
+            <th style="text-align: center" colspan="2">Giờ công phát sinh lần này</th>
+            <th style="text-align: center" colspan="2">Tổng giờ công</th>
+            <th style="text-align: center" rowspan="2">Ghi chú</th>
+            <th style="width: 40px" rowspan="2">
+                <button type="button" class="btn btn-primary btn-xs btnAddRow" onclick="LoadDanhSachCongNhat()">
+                    <span class="glyphicon glyphicon-plus"></span>
+                </button>
+            </th>
+        </tr>
+        <tr class="tblChinhSua">
+            <th>Mã</th>
+            <th>Tên</th>
+            <th>Bình thường</th>
+            <th>Tăng ca</th>
+            <th>Bình thường</th>
+            <th>Tăng ca</th>
+            <th>Bình thường</th>
+            <th>Tăng ca</th>
+        </tr>
+    </thead>
+    <tbody id="tbodyCN">
+        @if (ListNV != null)
+        {
+            foreach (var item in ListNV)
+            {
+            <tr>
+                <td style="text-align: center"><span class="stt">@i</span></td>
+                <td>@item.maCongNhat
+                    <input type="hidden" id="MaCongNhan@(i)" name="MaCongNhan" value="@item.maCongNhat"/>
+                    @Html.Hidden("GioBatDau", item.gioBatDau.Value.ToString("HH:mm:ss"))
+                    @Html.Hidden("GioKetThuc", item.gioKetThuc.Value.ToString("HH:mm:ss"))
+                    @Html.Hidden("SoGioChamCongTinh", item.soGioChamCongLK)
+                    @Html.Hidden("SoGioTangCaTinh", item.soGioTangCaLK)
+                    @Html.Hidden("SoGioCongChuan", item.soGioCongChuan ?? 0)
+                    @Html.Hidden("SoGioTangCaChuan", item.soGioTangCaChuan ?? 0)
+                </td>
+                <td>
+                    @item.tenCongNhan
+                </td>
+                <td style="text-align: center">@item.gioBatDau.Value.ToString("HH:mm:ss")</td>
+                <td style="text-align: center">@item.gioKetThuc.Value.ToString("HH:mm:ss")</td>
+                <td style="text-align: right">@item.soGioChamCongLK</td>
+                <td style="text-align: right">@item.soGioTangCaLK</td>
+                <td>
+                    @Html.TextBox("SoGioChamCongTT", item.soGioChamCongKN, new { @style = "text-align:right", @class = "form-control numberinputNega", @id = "SoGioChamCongTT" + item.maCongNhat + "" })
+                </td>
+                <td>
+                    @Html.TextBox("SoGioTangCaThucTe", item.soGioTangCaKN, new { @style = "text-align:right", @class = "form-control numberinputNega", @id = "SoGioTangCaThucTe" + item.maCongNhat + "" })
+                </td>
+                <td style="text-align: right">
+                    <span id="spTGC@(item.maCongNhat)">@String.Format("{0:#,##0.##}", item.tongGioCong)</span>
+                    @*@Html.TextBox("TongGioCong", item.tongGioCong, new { @readonly = "readonly", @style = "text-align:right", @class = "form-control numberinputNega", @id = "SoGioChamCongTT" + item.maCongNhat + "" })*@
+                </td>
+                <td style="text-align: right">
+                    <span id="spTGTC@(item.maCongNhat)">@String.Format("{0:#,##0.##}", item.tongGioTangCa)</span>
+                    @*@Html.TextBox("TongGioTangCa", item.tongGioTangCa, new { @readonly = "readonly", @style = "text-align:right", @class = "form-control numberinputNega", @id = "SoGioTangCaThucTe" + item.maCongNhat + "" })*@
+                </td>
+                <td>
+                    @Html.TextArea("ghiChuCT", item.ghiChu, new { @class = "form-control" })
+                </td>
+                <td style="text-align: center">
+                    <a href="javascript:void(0);" onclick="DeleteRowCN(this)" style="color: Blue">Xóa</a>
+                </td>
+            </tr> 
+                i++;
+            }
+        }
+    </tbody>
+</table>
+
+<style type="text/css">
+    /*th, td {
+        border: 1px solid;
+    }
+
+    #tbl-users2 {
+        border: 1px;
+    }*/
+    .tblChinhSua th {
+        border: 1px solid;
+    }
+
+    .tblChinhSua td {
+        border: 1px solid;
+    }
+</style>
+
+

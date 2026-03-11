@@ -1,0 +1,73 @@
+﻿@using BatDongSan.Models.DanhMuc;
+@model tbl_NS_CauHinhChung
+@{
+    string xacNhan = "true";
+    if (Model.TrangThaiXacNhan == false)
+    {
+        xacNhan = "false";
+    }
+}
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/Scripts/vi.js"></script>
+<script src="~/Scripts/bootstrap-datetimepicker.min.js"></script>
+<link rel="stylesheet" href="~/Content/bootstrap-datetimepicker.min.css" />
+<script>
+    $(document).ready(function () {
+        $(".datepicker").datetimepicker({
+            locale: 'vi',
+            format: 'DD/MM/YYYY'
+        });
+
+        $(".xac-nhan").change(function () {
+            if (this.checked) {
+                $("#XacNhan").val("true");
+            }
+            else {
+                $("#XacNhan").val("false");
+            }
+        });
+    });
+</script>
+<div class="bs-callout bs-callout-info" id="callout-glyphicons-location">
+    <h4 style="color: #1b809e; margin-left: 10px">Cập nhật cấu hình</h4>
+</div>
+<div style="margin-top: 15px">
+    <table class="table table-responsive" id="tbl-create">
+        <tr>
+            <td class="tdtitle">Link Zoom <span style="font-style: italic; color: red">*</span></td>
+            <td>@Html.TextBoxFor(model => model.LinkCauHinh, new { @class = "form-control", required = "required" })
+                @Html.Hidden("XacNhan", xacNhan)
+                @Html.Hidden("ID", Model.ID)
+            </td>
+        </tr>
+
+        <tr>
+            <td class="tdtitle">Ngày áp dụng</td>
+            <td>@Html.TextBoxFor(model => model.NgayApDung, "{0:dd/MM/yyyy}", new { @class = "form-control datepicker", required = "required" })</td>
+        </tr>
+
+        <tr>
+            <td class="tdtitle"></td>
+            <td class="form-inline">
+                <div class="radio">
+                    <label class="radio" style="font-size: 13px">
+                        @Html.CheckBox("TrangThaiXacNhan", (Model.TrangThaiXacNhan ?? false), new { @class = "form-control xac-nhan" }) Kích Hoạt
+                    </label>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td class="tdtitle">Ghi chú</td>
+            <td>@Html.TextAreaFor(model => model.GhiChu, new { @class = "form-control" })</td>
+        </tr>
+    </table>
+</div>
+<style>
+    #tbl-create td {
+        border: none;
+    }
+
+    #tbl-create {
+        margin: 0;
+    }
+</style>

@@ -1,0 +1,29 @@
+﻿@using BatDongSan.Models.DanhMuc;
+@{   
+    var danhSach = ViewData["lsDanhSach"] as List<sp_HT_DanhMucLoaiCongViecResult>;
+    if (danhSach != null)
+    {
+        int stt = 1;
+        foreach (var item in danhSach)
+        {
+            string paddingLeft = (item.LV == 1 ? "10px !important" : ((item.LV * 30).ToString() + "px !important"));
+            string classRoot = item.TrangThai == 0 ? "item-root" : string.Empty;                
+    <tr class="@(classRoot)">
+        <td style="padding-left:@(paddingLeft)">
+            @item.MaLoaiCongViec
+        </td>
+        <td style="padding-left:@(paddingLeft)">
+            @item.TenLoaiCongViec
+        </td>
+        <td>
+            @item.GhiChu
+        </td>
+        <td style="text-align: center;">
+            <a  data-toggle="modal" data-target="#customModal"  onclick="CapNhatLoaiCongViec('@item.MaLoaiCongViec')" title ="Sửa danh mục công việc"><i class="fa fa-pencil-square-o" style="font-size: 30px; color: orange;" aria-hidden="true">|</i></a>
+            <a class="btnDelete" alt="@item.MaLoaiCongViec" title ="Xóa danh mục công việc"><i class="fa fa-trash" style="font-size: 30px; color: red; cursor: pointer;" aria-hidden="true"></i></a>
+        </td>
+    </tr>
+            stt++;
+        }
+    }                           
+}

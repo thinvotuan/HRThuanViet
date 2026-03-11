@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="LinqThuanViet">
+  <DataContextMoniker Name="/LinqThuanVietDataContext" />
+  <nestedChildShapes>
+    <classShape Id="5c97d7e9-432d-4e57-a0c2-c3d72c42dd95" isExpanded="false" absoluteBounds="3, 1.375, 2, 0.45">
+      <DataClassMoniker Name="/LinqThuanVietDataContext/HT_DMNguoiDuyet" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b2501500-9950-49be-9d5f-1b39607fe1e4" absoluteBounds="3.0149999999999997, 1.835, 1.9700000000000002, 2.7493082682291665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="892cebf8-4b33-480e-9bf0-e3a0c9297055" isExpanded="false" absoluteBounds="0.75, 1.375, 2, 0.45">
+      <DataClassMoniker Name="/LinqThuanVietDataContext/tbl_QuiTrinhDuyet_BuocDuyet" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4f6340b2-2045-4eb5-8bb3-b98b54fe0353" absoluteBounds="0.76499999999999968, 1.835, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="bb78171d-c991-416a-bfe4-84b2e03b59ab" absoluteBounds="1, 2.25, 2, 5.0400211588541657">
+      <DataClassMoniker Name="/LinqThuanVietDataContext/tbl_DeNghiChiLuongChiTiet" />
+      <nestedChildShapes>
+        <elementListCompartment Id="89a79790-ed30-4d4a-998a-1d07a9bfd4b3" absoluteBounds="1.0149999999999997, 2.71, 1.9700000000000002, 4.4800211588541661" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5018f8a4-5d40-4b78-b9d7-02fb63dbe23d" absoluteBounds="5, 2.75, 2, 4.4631168619791666">
+      <DataClassMoniker Name="/LinqThuanVietDataContext/tbl_DeNghiChiLuong" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f83cc48d-da75-4c91-8e27-1fce657eee6a" absoluteBounds="5.015, 3.21, 1.9700000000000002, 3.903116861979167" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

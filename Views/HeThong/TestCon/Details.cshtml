@@ -1,0 +1,13 @@
+﻿@using BatDongSan.Models.NhanSu
+@model tbl_NS_NhanVien
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+@{
+    if(Model != null){
+    <p>@Model.ten</p>
+    }
+    }

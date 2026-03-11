@@ -1,0 +1,423 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+  
+   
+}
+
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/additional-methods.min.js"></script>
+<script src="~/Scripts/autoNumeric.js"></script>
+<script src="~/Scripts/batdongsan.validate.js"></script>
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/Scripts/vi.js"></script>
+<script src="~/Scripts/bootstrap-datetimepicker.min.js"></script>
+<link rel="stylesheet" href="~/Content/bootstrap-datetimepicker.min.css" />
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+<style>
+    .pageActive, .pageCurrent:hover, .pageNext:hover, .pageLast:hover, .pageFirst:hover, .pagePrevious:hover {
+        padding: 7px 11px;
+        background-color: #4D8AFF;
+        color: #FFFFFF;
+        display: inline-block;
+        border: 1px solid #80ABFF;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .pageCurrent, .pageNext, .pageLast, .pageFirst, .pagePrevious {
+        padding: 7px 11px;
+        background-color: #fff;
+        display: inline-block;
+        border: 1px solid #80ABFF;
+        border-radius: 20px;
+        font-weight: bold;
+    }
+</style>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".datepicker").datetimepicker({
+            locale: 'vi',
+            format: 'DD/MM/YYYY'
+        });
+        $("#btnSearch").click(function () {
+            Search();
+        });
+
+        $("#btnSearchTab2").click(function () {
+            OnCriteriaPCTab2(1);
+        });
+
+        $("#btnSearchTab3").click(function () {
+            OnCriteriaPCTab3(1);
+        });
+
+        $("#nam,#thang,#boPhan").change(function () {
+            $("#btnSearch").click();
+        });
+
+        $("#namTab2,#thangTab2,#boPhanTab2").change(function () {
+            $("#btnSearchTab2").click();
+        });
+
+        $("#namTab3,#thangTab3,#boPhanTab3").change(function () {
+            $("#btnSearchTab3").click();
+        });
+
+        ToMonth();
+        Search();
+
+        $(".tabToggle").click(function () {
+            $(".tabToggle").removeClass("ui-tabs-selected ui-state-active activeColorTab");
+            $(".contentToggle").hide(600);
+            var index = $(".tabToggle").index(this);
+            $(".tabToggle").eq(index).addClass("ui-tabs-selected ui-state-active activeColorTab");
+            $(".contentToggle").eq(index).show(600);
+        });
+
+        $("#iDTab2").click(function () {
+            OnCriteriaPCTab2(1);
+        });
+
+        $("#iDTab3").click(function () {
+            OnCriteriaPCTab3(1);
+        });
+    });
+    function OnCriteriaPC(page) {
+        var giatri = $("#qSearch").val().trim();
+        giatri = giatri.replace(/ /gi, '+');
+        var boPhan = $("#boPhan").val().trim();
+        boPhan = boPhan.replace(/ /gi, '+');
+        var url = '@Url.Action("LoadXemTinhHinhRaVaoCongNhan", "ChamCong")' + "?tuNgay=" + $("#tuNgay").val() + "&denNgay=" + $("#denNgay").val() + "&boPhan=" + boPhan + "&qSearch=" + giatri + "&_page=" + page;
+        var imageUrl = '<div id="divMsg" align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+        $('#tbody').html(imageUrl);
+        $('#tbody').load(url, function () {
+        });
+    }
+
+    function Search() {
+
+        var giatri = $("#qSearch").val().trim();
+        giatri = giatri.replace(/ /gi, '+');
+        var boPhan = $("#boPhan").val().trim();
+        boPhan = boPhan.replace(/ /gi, '+');
+        var url = '@Url.Action("LoadXemTinhHinhRaVaoCongNhan", "ChamCong")' + "?tuNgay=" + $("#tuNgay").val() + "&denNgay=" + $("#denNgay").val() + "&boPhan=" + boPhan + "&qSearch=" + giatri + "&_page=0";
+
+        var imageUrl = '<div id="divMsg" align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+        $('#tbody').html(imageUrl);
+        $('#tbody').load(url, function () {
+        });
+    }
+
+    function OnCriteriaPCTab2(page) {
+        var giatri = $("#qSearchTab2").val().trim();
+        giatri = giatri.replace(/ /gi, '+');
+        var boPhan = $("#boPhanTab2").val().trim();
+        boPhan = boPhan.replace(/ /gi, '+');
+        var url = '@Url.Action("LoadXemTinhHinhRaVaoCongNhanChiTiet_TinhToan", "ChamCong")' + "?thang=" + $("#thangTab2").val() + "&nam=" + $("#namTab2").val() + "&boPhan=" + boPhan + "&qSearch=" + giatri + "&_page=" + page;
+        var imageUrl = '<div id="divMsg" align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+        $('#tbodyTab2').html(imageUrl);
+        $('#tbodyTab2').load(url, function () {
+        });
+    }
+
+    function OnCriteriaPCTab3(page) {
+        var giatri = $("#qSearchTab3").val().trim();
+        giatri = giatri.replace(/ /gi, '+');
+        var boPhan = $("#boPhanTab3").val().trim();
+        boPhan = boPhan.replace(/ /gi, '+');
+        var url = '@Url.Action("LoadXemTinhHinhRaVaoCongNhanTongHop_TinhToan", "ChamCong")' + "?thang=" + $("#thangTab3").val() + "&nam=" + $("#namTab3").val() + "&boPhan=" + boPhan + "&qSearch=" + giatri + "&_page=" + page;
+        var imageUrl = '<div id="divMsg" align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+        $('#tbodyTab3').html(imageUrl);
+        $('#tbodyTab3').load(url, function () {
+        });
+    }
+
+    function Reset() {
+        location.href = '@Url.Action("XemTinhHinhRaVaoCongNhan", "ChamCong")';
+    }
+
+
+    function enterToSeacrh(event) {
+        if (event.keyCode == 13)
+            $("#btnSearch").click();
+    }
+
+    function enterToSeacrhTab2(event) {
+        if (event.keyCode == 13)
+            $("#btnSearchTab2").click();
+    }
+
+    function enterToSeacrhTab3(event) {
+        if (event.keyCode == 13)
+            $("#btnSearchTab3").click();
+    }
+
+    function ToWeek() {
+        $("#denNgay").data("DateTimePicker").date(moment());
+        $("#tuNgay").data("DateTimePicker").date(moment().subtract(7, "day"));
+    }
+    function ToMonth() {
+        $("#denNgay").data("DateTimePicker").date(moment());
+        $("#tuNgay").data("DateTimePicker").date(moment().subtract(1, "month"));
+    }
+    function ProgressXuatChiTiet(obj) {
+        var button = $(obj).clone();
+        var giatri = $("#qSearch").val().trim();
+        giatri = giatri.replace(/ /gi, '+');
+        var tuNgay = $("#tuNgay").val();
+        var denNgay = $("#denNgay").val();
+        var qSearch = $("#qSearch").val();
+        var xhr = new XMLHttpRequest();
+        var boPhan = $("#boPhan").val().trim();
+        boPhan = boPhan.replace(/ /gi, '+');
+        xhr.open('POST', "/ChamCong/XuatFileChiTietCongNhan?thang=" + $("#thang").val() + "&nam=" + $("#nam").val() + "&boPhan=" + boPhan + "&qSearch=" + giatri + "&_page=" + 0, true);
+        xhr.responseType = 'arraybuffer';
+        xhr.onload = function () {
+            if (this.status === 200) {
+                var filename = "";
+                var disposition = xhr.getResponseHeader('Content-Disposition');
+                if (disposition && disposition.indexOf('attachment') !== -1) {
+                    var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+                    var matches = filenameRegex.exec(disposition);
+                    if (matches != null && matches[1]) filename = matches[1].replace(/['"]/g, '');
+                }
+                var type = xhr.getResponseHeader('Content-Type');
+
+                var blob = new Blob([this.response], { type: type });
+                if (typeof window.navigator.msSaveBlob !== 'undefined') {
+                    // IE workaround for "HTML7007: One or more blob URLs were revoked by closing the blob for which they were created. These URLs will no longer resolve as the data backing the URL has been freed."
+                    window.navigator.msSaveBlob(blob, filename);
+                } else {
+                    var URL = window.URL || window.webkitURL;
+                    var downloadUrl = URL.createObjectURL(blob);
+
+                    if (filename) {
+                        // use HTML5 a[download] attribute to specify filename
+                        var a = document.createElement("a");
+                        // safari doesn't support this yet
+                        if (typeof a.download === 'undefined') {
+                            window.location = downloadUrl;
+                        } else {
+                            a.href = downloadUrl;
+                            a.download = filename;
+                            document.body.appendChild(a);
+                            a.click();
+                        }
+                    } else {
+                        window.location = downloadUrl;
+                    }
+
+                    setTimeout(function () { URL.revokeObjectURL(downloadUrl); }, 100); // cleanup
+                }
+
+            }
+        };
+        xhr.onloadstart = function (e) {
+            $(obj).prop('disabled', true).html('<img src="/Images/progress.gif" />')
+        };
+        xhr.onloadend = function (e) {
+            $(obj).replaceWith(button);
+        };
+        xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+        xhr.send($.param({
+            tuNgay: tuNgay,
+            denNgay: denNgay,
+            qSearch: qSearch
+        }));
+    }
+
+</script>
+
+<fieldset class="removeBorderFieldset">
+
+    <div id="tabs" style="" class="ui-tabs">
+        <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+            <li id="iDTab1" class="ui-state-default ui-corner-top ui-tabs-selected ui-state-active activeColorTab tabToggle"><a><span>Xem tình hình công nhân ra vào</span></a></li>
+            <li id="iDTab2" class="ui-state-default ui-corner-top tabToggle">
+                <a href="#"><span><i class="fa fa-object-group" aria-hidden="true"></i>Bảng chi tiết tình hình công nhân ra vào</span></a>
+            </li>
+
+            <li id="iDTab3" class="ui-state-default ui-corner-top tabToggle">
+                <a href="#"><span><i class="fa fa-users" aria-hidden="true"></i>Bảng tổng hợp tình hình công nhân ra vào</span></a></li>
+        </ul>
+    </div>
+
+    <div class="contentToggle" style="display: block;">
+        <div id="filter-panel" class="collapse filter-panel" style="display: block; position: relative">
+            <div class="panel panel-default background_top">
+                <div class="panel-body">
+                    <div style="line-height: 26px; float: left">
+                        @* Tháng:@Html.DropDownList("thang", ViewData["lstThang"] as SelectList, new  {@style="width:150px" })
+                        Năm:@Html.DropDownList("nam", ViewData["lstNam"] as SelectList, new  {@style="width:150px" })*@
+                        <input type="text" id="tuNgay" class="form-control datepicker" placeholder="Từ ngày" style="width: 80px; float: left; margin-right: 5px" />
+                        <input type="text" id="denNgay" class="form-control datepicker" placeholder="Đến ngày" style="width: 80px; float: left; margin-right: 5px" />
+                        <div style="float: left">
+                            <a href="javascript:void(0)" onclick="ToWeek()"><i class="fa fa-calendar" aria-hidden="true"></i>7 ngày</a> <a href="javascript:void(0)" onclick="ToMonth()"><i class="fa fa-calendar" aria-hidden="true"></i>30 ngày</a>
+                        </div>
+                        <select class="form-control" id="boPhan" style="float: left; width: 200px; margin-left: 10px;">
+                            <option value="">[Chọn bộ phận]</option>
+                            @{
+                                var lstBoPhan = ViewBag.lstBoPhan as List<BatDongSan.Models.DanhMuc.tbl_NS_DanhSachCongNhan>;
+                                if (lstBoPhan.Count > 0)
+                                {
+                                    var ds = lstBoPhan.Select(d => d.boPhan).Distinct().ToList();
+                                    //foreach (var item in lstBoPhan.Select(d => d.boPhan).Distinct().OrderBy(d => d).ToList())
+                                    foreach (var item in ds)
+                                    { 
+                                <option value="@item">@item</option>
+                                    }
+                                }
+                            }
+                        </select>
+                        Tháng:@Html.DropDownList("thang", ViewData["lstThang"] as SelectList, new { @style = "width:150px" })
+                        Năm:@Html.DropDownList("nam", ViewData["lstNam"] as SelectList, new { @style = "width:150px" })
+                    </div>
+
+
+
+                    <div style="display: inline-flex; width: 550px;" class="clrFullMobile">
+                        <input type="text" class="form-control input-sm" style="width: 100%" id="qSearch" value="" placeholder="Nhập giá trị tìm kiếm" onkeypress="enterToSeacrh(event)">
+                        <button id="btnSearch" type="button" class="btn btn-primary btn-sm" style="border: 1px double; margin-left: 5px">
+                            <span class="glyphicon glyphicon-search"></span>Tìm kiếm
+                        </button>
+                        <button class="btn btn-info" type="button" onclick="ProgressXuatChiTiet(this)">Xuất file</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <table style="width: 100%" class="table table-striped table-hover table-condensed tableThemeCustome TableMobile TableXemTHCNRaVao">
+
+            <thead>
+                <tr>
+                    <th style="width: 35px; text-align: center">STT
+                    </th>
+                    <th style="text-align: center">Công nhân
+                    </th>
+
+                    <th style="text-align: center">Mã Vân tay - Mã chấm công
+                    </th>
+                    <th style="text-align: center">Bộ phận
+                    </th>
+
+                    <th style="text-align: center">Ngày quét</th>
+                    <th style="text-align: center">Tên ngày</th>
+                    <th style="text-align: center">Giờ quét</th>
+                </tr>
+            </thead>
+            <tbody id="tbody">
+            </tbody>
+
+
+        </table>
+    </div>
+    <div class="contentToggle" style="display: none;">
+        <div id="filter-panel" class="collapse filter-panel" style="display: block; position: relative">
+            <div class="panel panel-default background_top">
+                <div class="panel-body">
+                    <div style="line-height: 26px;">
+                        <select class="form-control" id="boPhanTab2" style="float: left; width: 200px;">
+                            <option value="">[Chọn bộ phận]</option>
+                            @{
+                                if (lstBoPhan.Count > 0)
+                                {
+                                    foreach (var item in lstBoPhan.Select(d => d.boPhan).Distinct().OrderBy(d => d).ToList())
+                                    { 
+                                <option value="@item">@item</option>
+                                    }
+                                }
+                            }
+                        </select>
+                        Tháng:@Html.DropDownList("thang", ViewData["lstThang"] as SelectList, new { @style = "width:150px", @id = "thangTab2" })
+                        Năm:@Html.DropDownList("nam", ViewData["lstNam"] as SelectList, new { @style = "width:150px", @id = "namTab2" })
+                    </div>
+                    <div style="display: inline-flex; width: 550px;" class="clrFullMobile">
+                        <input type="text" class="form-control input-sm" style="width: 100%" id="qSearchTab2" value="" placeholder="Nhập giá trị tìm kiếm" onkeypress="enterToSeacrhTab2(event)">
+                        <button id="btnSearchTab2" type="button" class="btn btn-primary btn-sm" style="border: 1px double; margin-left: 5px">
+                            <span class="glyphicon glyphicon-search"></span>Tìm kiếm
+                        </button>
+                        <button class="btn btn-info" type="button" style="float: right;" onclick="ProgressXuatChiTiet(this)">Xuất file</button>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <table style="width: 100%" class="table table-striped table-hover table-condensed tableThemeCustome TableMobile TableXemTHCNRaVao">
+            <thead>
+                <tr>
+                    <th style="width: 35px; text-align: center">STT
+                    </th>
+                    <th style="text-align: center">Công nhân
+                    </th>
+                    <th style="text-align: center">Mã Vân tay - Mã chấm công
+                    </th>
+                    <th style="text-align: center">Bộ phận
+                    </th>
+                    <th style="text-align: center">Ngày quét</th>
+                    <th style="text-align: center">Quét vào</th>
+                    <th style="text-align: center">Quét ra</th>
+                    <th style="text-align: center">Tên ngày</th>
+                    <th style="text-align: center">Số giờ quy đổi</th>
+                </tr>
+            </thead>
+            <tbody id="tbodyTab2">
+            </tbody>
+        </table>
+    </div>
+    <div class="contentToggle" style="display: none">
+        <div id="filter-panel" class="collapse filter-panel" style="display: block; position: relative">
+            <div class="panel panel-default background_top">
+                <div class="panel-body">
+                    <div style="line-height: 26px;">
+                        <select class="form-control" id="boPhanTab3" style="float: left; width: 200px;">
+                            <option value="">[Chọn bộ phận]</option>
+                            @{
+                                if (lstBoPhan.Count > 0)
+                                {
+                                    foreach (var item in lstBoPhan.Select(d => d.boPhan).Distinct().OrderBy(d => d).ToList())
+                                    { 
+                                <option value="@item">@item</option>
+                                    }
+                                }
+                            }
+                        </select>
+                        Tháng:@Html.DropDownList("thang", ViewData["lstThang"] as SelectList, new { @style = "width:150px", @id = "thangTab3" })
+                        Năm:@Html.DropDownList("nam", ViewData["lstNam"] as SelectList, new { @style = "width:150px", @id = "namTab3" })
+                    </div>
+
+
+                    <div style="display: inline-flex; width: 550px;" class="clrFullMobile">
+                        <input type="text" class="form-control input-sm" style="width: 100%" id="qSearchTab3" value="" placeholder="Nhập giá trị tìm kiếm" onkeypress="enterToSeacrhTab3(event)">
+                        <button id="btnSearchTab3" type="button" class="btn btn-primary btn-sm" style="border: 1px double; margin-left: 5px">
+                            <span class="glyphicon glyphicon-search"></span>Tìm kiếm
+                        </button>
+                        @*<button class="btn btn-info" type="button" style="float: right;" onclick="ProgressXuatChiTietTab3(this)">Xuất file</button>*@
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <table style="width: 100%" class="table table-striped table-hover table-condensed tableThemeCustome TableMobile TableXemTHCNRaVao">
+            <thead>
+                <tr>
+                    <th style="width: 35px; text-align: center">STT
+                    </th>
+                    <th style="text-align: center">Công nhân
+                    </th>
+                    <th style="text-align: center">Mã Vân tay - Mã chấm công
+                    </th>
+                    <th style="text-align: center">Bộ phận
+                    </th>
+                    <th style="text-align: center">Số ngày quét</th>
+                </tr>
+            </thead>
+            <tbody id="tbodyTab3">
+            </tbody>
+        </table>
+    </div>
+    </div>
+</fieldset>

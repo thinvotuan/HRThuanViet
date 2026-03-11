@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 13.25" name="DBChamCong">
+  <DataContextMoniker Name="/DBChamCongDataContext" />
+  <nestedChildShapes>
+    <classShape Id="3015a431-32a4-4755-89ad-49ccdbc3e480" absoluteBounds="4.375, 1.875, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/DBChamCongDataContext/Sys_Machine" />
+      <nestedChildShapes>
+        <elementListCompartment Id="aa9d2292-e04a-4141-b3b6-e20ed7b38948" absoluteBounds="4.39, 2.335, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c3b49a50-6605-431c-b6ad-11084b0bce51" absoluteBounds="4.5, 5, 2, 2.9247054036458331">
+      <DataClassMoniker Name="/DBChamCongDataContext/Sys_SiteConection" />
+      <nestedChildShapes>
+        <elementListCompartment Id="17028099-1139-41a8-9910-ef2005da0f54" absoluteBounds="4.515, 5.46, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.96875 : 5); (5.96875 : 4.03049967447917)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DBChamCongDataContext/Sys_SiteConection/Sys_SiteConection_Sys_Machine" />
+      <nodes>
+        <classShapeMoniker Id="c3b49a50-6605-431c-b6ad-11084b0bce51" />
+        <classShapeMoniker Id="3015a431-32a4-4755-89ad-49ccdbc3e480" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="39e41347-ffcf-4c26-a3c1-296fdf6c962b" absoluteBounds="8.125, 2.875, 2, 2.5401025390625">
+      <DataClassMoniker Name="/DBChamCongDataContext/checkinout" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2e4c4288-b804-4ac5-9248-e3928158786a" absoluteBounds="8.14, 3.335, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d175b248-07d0-4690-ac4a-2b5afa421ac7" absoluteBounds="8.125, 6.625, 2, 6.3861311848958326">
+      <DataClassMoniker Name="/DBChamCongDataContext/userinfo" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6d7de3dc-d437-4724-a5f9-04e1da3609c9" absoluteBounds="8.14, 7.085, 1.9700000000000002, 5.826131184895833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

@@ -1,0 +1,95 @@
+﻿@{
+    ViewBag.Title = "Index";
+}
+<link rel="stylesheet" href="~/Content/batdongsan-alert.css" />
+<script src="~/Scripts/batdongsan.generals.js"></script>
+<script src="~/Scripts/autoNumeric.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+
+
+        $("#btnSearch").click(function () {
+            LoadTiLeKhenThuong();
+        });
+        $("#nam").change(function () {
+            LoadTiLeKhenThuong();
+        });
+        var url = '@Url.Action("LoadIndex", "QuyetToanThue")' + "?nam=" + $("#nam").val();
+
+        var imageUrl = '<div id="divMsg" align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+        $('#ViewIndex').html(imageUrl);
+        $('#ViewIndex').load(url, function () {
+
+        });
+
+
+    });
+
+
+    function LoadTiLeKhenThuong() {
+        var url = '@Url.Action("LoadIndex", "QuyetToanThue")' + "?nam=" + $("#nam").val();
+
+        var imageUrl = '<div id="divMsg" align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+        $('#ViewIndex').html(imageUrl);
+        $('#ViewIndex').load(url, function () {
+
+        });
+    }
+
+</script>
+<style>
+    @@media all and (max-width:750px){
+    table.IndexQuyetToanThueMobile td:nth-child(1):before{
+        content:"STT";
+        }
+      table.IndexQuyetToanThueMobile td:nth-child(2):before{
+        content:"Mã nhân viên";
+        }
+        table.IndexQuyetToanThueMobile td:nth-child(3):before{
+        content:"Tên nhân viên";
+        }
+          table.IndexQuyetToanThueMobile td:nth-child(4):before{
+        content:"Phòng ban";
+        }
+            table.IndexQuyetToanThueMobile td:nth-child(5):before{
+        content:"Số thuế đã nộp thừa";
+        }
+              table.IndexQuyetToanThueMobile td:nth-child(6):before{
+        content:"Lưu ý";
+        }
+    }
+</style>
+<fieldset class="removeBorderFieldset">
+
+    <div id="tabs" style="" class="ui-tabs">
+        <ul class="ui-tabs-nav">
+            <li class="ui-tabs-selected ui-state-active"><a><span>Quyết toán thuế của nhân viên</span></a></li>
+        </ul>
+    </div>
+    <div id="container">
+        <div class="form-inline">
+            <div class="panel-body background_top">
+                Năm:
+                    @Html.DropDownList("nam", ViewData["yearWorkings"] as SelectList)
+            </div>
+        </div>
+        <table style="width: 100%" class="table table-striped table-hover table-condensed tableThemeCustome TableMobile IndexQuyetToanThueMobile">
+            <thead>
+                <tr>
+                    <th style="text-align: center">STT</th>
+
+                    <th>Mã nhân viên</th>
+
+                    <th>Tên nhân viên</th>
+                    <th>Phòng ban</th>
+                    <th>Số thuế đã nộp thừa</th>
+                    <th>Lưu ý</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="ViewIndex">
+            </tbody>
+        </table>
+    </div>
+</fieldset>

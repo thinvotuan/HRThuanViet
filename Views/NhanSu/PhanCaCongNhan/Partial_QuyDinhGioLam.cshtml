@@ -1,0 +1,104 @@
+﻿@{
+    var listCLV = ViewBag.ListQDGLV as List<BatDongSan.Models.DanhMuc.DMCaLamViec>;
+    int i = 1;
+}
+
+<table class="table table-striped table-hover table-condensed tableDA tableDA1 HeadrowHiddenMobile EditTTThanhToanMobile" id="maintable">
+    <thead>
+        <tr class="tblChinhSua">
+            <th style="text-align: center" rowspan="2">Mã ca</th>
+            <th style="text-align: center; width: 100px" rowspan="2">Tên ca</th>
+            <th style="text-align: center" rowspan="2">Giờ bắt đầu</th>
+            <th style="text-align: center" rowspan="2">Giờ kết thúc</th>
+            <th style="text-align: center" colspan="7">Hệ số theo ngày</th>
+            <th style="width: 40px" rowspan="2">
+                <button type="button" class="btn btn-primary btn-xs btnAddRowGLV" onclick="AddGioLamViec()">
+                    <span class="glyphicon glyphicon-plus"></span>
+                </button>
+            </th>
+        </tr>
+        <tr>
+            <th>T2</th>
+            <th>T3</th>
+            <th>T4</th>
+            <th>T5</th>
+            <th>T6</th>
+            <th>T7</th>
+            <th>CN</th>
+        </tr>
+    </thead>
+    <tbody id="tbodyQDGL">
+        @if (listCLV != null)
+        {
+            foreach (var item in listCLV)
+            {
+            <tr>
+                <td style="text-align: center">@item.MaCaLamViec
+                    @Html.Hidden("MaCaLamViec", item.MaCaLamViec)
+                </td>
+                <td>
+                    @item.TenCaLamViec
+                    @Html.Hidden("TenCaLamViec", item.TenCaLamViec)
+                </td>
+                <td style="text-align: center">
+                    @Html.TextBox("GioBDQD", string.Format("{0:HH\\:mm}", item.GioBD), new { @style = "text-align:right", @class = "form-control timepicker", required = "required" })
+                </td>
+                <td style="text-align: center">
+                    @Html.TextBox("GioKTQD", string.Format("{0:HH\\:mm}", item.GioKT), new { @style = "text-align:right", @class = "form-control timepicker", required = "required" })
+                </td>
+                <td style="text-align: right">
+                    @Html.TextBox("HeSoThu2", string.Format("{0:#,##0.##}", item.HeSoThu2), new { @style = "text-align:right", @class = "form-control numberinput", required = "required" })
+                </td>
+                <td style="text-align: right">
+                    @Html.TextBox("HeSoThu3", string.Format("{0:#,##0.##}", item.HeSoThu3), new { @style = "text-align:right", @class = "form-control numberinput", required = "required" })
+                </td>
+                <td style="text-align: right">
+                    @Html.TextBox("HeSoThu4", string.Format("{0:#,##0.##}", item.HeSoThu4), new { @style = "text-align:right", @class = "form-control numberinput", required = "required" })
+                </td>
+                <td style="text-align: right">
+                    @Html.TextBox("HeSoThu5", string.Format("{0:#,##0.##}", item.HeSoThu5), new { @style = "text-align:right", @class = "form-control numberinput", required = "required" })
+                </td>
+                <td style="text-align: right">
+                    @Html.TextBox("HeSoThu6", string.Format("{0:#,##0.##}", item.HeSoThu6), new { @style = "text-align:right", @class = "form-control numberinput", required = "required" })
+                </td>
+                <td style="text-align: right">
+                    @Html.TextBox("HeSoThu7", string.Format("{0:#,##0.##}", item.HeSoThu7), new { @style = "text-align:right", @class = "form-control numberinput", required = "required" })
+                </td>
+                <td style="text-align: right">
+                    @Html.TextBox("HeSoCN", string.Format("{0:#,##0.##}", item.HeSoCN), new { @style = "text-align:right", @class = "form-control numberinput", required = "required" })
+                </td>
+                <td style="text-align: center">
+                    <a href="javascript:void(0);" onclick="DeleteRowQDGLV(this)" style="color: Blue">Xóa</a>
+                </td>
+            </tr> 
+                i++;
+            }
+        }
+    </tbody>
+</table>
+
+<style type="text/css">
+    .tblChinhSua th {
+        border: 1px solid;
+    }
+
+    .tblChinhSua td {
+        border: 1px solid;
+    }
+</style>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        SetDatetimePicker();
+    });
+
+    function SetDatetimePicker() {
+        $(".numberinput").autoNumeric('init', { mDec: 1, mNum: 2, lZero: 'deny', aSep: ',', aDec: '.', pSign: 's', vMin: '0' });
+        $(".numberinputInt").autoNumeric('init', { lZero: 'deny', mDec: 0, pSign: 's', aSep: ',', aDec: '.' });
+        $(".timepicker").datetimepicker({
+            locale: 'vi',
+            format: 'HH:mm'
+        });
+    }
+</script>
+

@@ -1,0 +1,16 @@
+﻿@using BatDongSan.Models.NhanSu
+@model MTestModel
+@{
+    ViewBag.Title = "GetNVPB";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>GetNVPB</h2>
+
+    <ul>
+        @{
+    foreach(var item in Model.nhanVienUsers){
+        <li>@item.userName</li>
+    }
+    }
+        </ul>

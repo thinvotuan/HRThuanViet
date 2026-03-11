@@ -1,0 +1,545 @@
+﻿@using BatDongSan.Models.NhanSu
+@model tbl_NS_BangTongHopCongThang_CauHinh
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+  
+   
+}
+
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/additional-methods.min.js"></script>
+<script src="~/Scripts/autoNumeric.js"></script>
+<script src="~/Scripts/batdongsan.validate.js"></script>
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/Scripts/vi.js"></script>
+<script src="~/Scripts/bootstrap-datetimepicker.min.js"></script>
+<link rel="stylesheet" href="~/Content/batdongsan-alert.css" />
+<script src="~/Scripts/batdongsan.utils.js"></script>
+<link rel="stylesheet" href="~/Content/bootstrap-datetimepicker.min.css" />
+<script type="text/javascript" src="~/Scripts/Jquery.treeview/jquery.treeview.js"></script>
+<link rel="stylesheet" href="~/Scripts/Jquery.treeview/jquery.treeview.css" />
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+<style>
+    .pageActive, .pageCurrent:hover, .pageNext:hover, .pageLast:hover, .pageFirst:hover, .pagePrevious:hover {
+        padding: 7px 11px;
+        background-color: #4D8AFF;
+        color: #FFFFFF;
+        display: inline-block;
+        border: 1px solid #80ABFF;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .pageCurrent, .pageNext, .pageLast, .pageFirst, .pagePrevious {
+        padding: 7px 11px;
+        background-color: #fff;
+        display: inline-block;
+        border: 1px solid #80ABFF;
+        border-radius: 20px;
+        font-weight: bold;
+    }
+
+    .infor_THCT, .infor_CCChiTiet, .infor_VanTay {
+        padding: 5px;
+        background: rgb(226, 144, 72);
+        border-radius: 3px;
+        color: #fff;
+        box-sizing: border-box;
+        margin: 5px auto;
+        line-height: 1.7;
+    }
+</style>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".datepicker").datetimepicker({
+            locale: 'vi',
+            format: 'DD/MM/YYYY'
+        });
+        $("#btnSearch").click(function () {
+            $(".infor_THCT,.infor_CCChiTiet,.infor_VanTay").html('').css('display', 'none');
+
+            Search();
+        });
+        $("#thang,#nam").change(function () {
+            $(".infor_THCT,.infor_CCChiTiet,.infor_VanTay").html('').css('display', 'none');
+
+            Search();
+        });
+        $(".tabToggle").click(function () {
+            $(".tabToggle").removeClass("ui-tabs-selected ui-state-active activeColorTab");
+            $(".contentToggle").hide(600);
+            var index = $(".tabToggle").index(this);
+            $(".tabToggle").eq(index).addClass("ui-tabs-selected ui-state-active activeColorTab");
+            $(".contentToggle").eq(index).show(600);
+        });
+
+        // Cap nhat bang luong chi tiet
+
+    });
+
+
+
+
+
+
+
+</script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#navigation1").treeview({
+            persist: "location",
+            unique: false,
+            collapsed: true
+        }).find(".expandable-hitarea").click();
+        $("#btnSearchTC").click(function () {
+            $(".infor_THCT,.infor_CCChiTiet,.infor_VanTay").html('').css('display', 'none');
+            SearchTC();
+        });
+        $("#thangtc,#namtc,#trangThai,#maPhongBan").change(function () {
+            $(".infor_THCT,.infor_CCChiTiet,.infor_VanTay").html('').css('display', 'none');
+            SearchTC();
+        });
+        $(document).on("click", "#phongban-dropdown-menu li a", function () {
+            $("#btnPhongBan").val(this.id);
+
+            $(this).parents(".dropdown").find('.btn').html($(this).text() + ' &nbsp;<span class="caret"></span>');
+            SearchTC();
+        })
+        $(document).on("click", "[name=checkeds]", function () {
+
+            if (false == $(this).prop("checked")) { //if this item is unchecked
+                $("[name=check-all]").prop('checked', $(this).prop("checked")); //change "select all" checked status to false
+            }
+        });
+        $(document).on("click", "[name=check-all]", function () {
+            $('#tbodyTC input:checkbox').not(this).prop('checked', this.checked);
+        });
+        $('ul.dropdown-menu .hitarea').on('click', function (event) {
+            event.stopPropagation();
+        });
+        $('#txtsearch').on("input", function () {
+            $('#navigation1').filterLink($('#txtsearch').val());
+        });
+        $("#phongban-dropdown-menu").removeAttr("style");
+        $(document).on("change", ".txttongCongQuanLy", function () {
+            var parent = $(this).parent().parent();
+            var clsMaNV = "." + $(parent).attr("class");
+
+            var textLyDo = $(clsMaNV + " .textLyDo").val();
+            if (textLyDo.length < 5) {
+                Alert.warning("Vui lòng nhập lý do.", "Thông báo", { displayDuration: 2000 });
+                $(clsMaNV + " .textLyDo").focus().addClass("inputdata");
+                return false;
+            }
+            var congDieuChinh = $(this).val();
+            if ($(this).val() != "") {
+                var attrMaNV = $(this).attr("attrMaNV");
+                var parent = $(this).parent().parent();
+                var cong = (this);
+                $.ajax({
+                    type: "POST",
+                    url: '/DieuChinhCongNV/CapNhatDieuChinh/',
+                    data: {
+                        thang: $("#thangtc").val(),
+                        nam: $("#namtc").val(),
+                        textLyDo: textLyDo,
+                        congDieuChinh: congDieuChinh,
+                        maNhanVien: attrMaNV
+                    },
+                    success: function (result) {
+
+                        if (result.chapNhan == 1) {
+                            Alert.success("Đã cập nhật lý do thành công!", "Thông báo", { displayDuration: 2000 });
+
+                        }
+                        else {
+                            Alert.error("Có lỗi xãy ra trong quá trình xử lý.", "Thông báo", { displayDuration: 2000 });
+                            location.reload();
+                        }
+
+                    }
+                });
+
+
+            }
+        });
+        $(document).on("change", ".textLyDo", function () {
+            var textLyDo = $(this).val();
+            if (textLyDo.length < 5) {
+                Alert.warning("Vui lòng nhập lý do.", "Thông báo", { displayDuration: 2000 });
+                return false;
+            }
+            var parent = $(this).parent().parent();
+            var clsMaNV = "." + $(parent).attr("class");
+            var attrMaNV = $(this).attr("attrMaNV");
+            var congDieuChinh = $(clsMaNV + " .txttongCongQuanLy").val();
+           
+            $.ajax({
+                type: "POST",
+                url: '/DieuChinhCongNV/CapNhatDieuChinh/',
+                data: {
+                    thang: $("#thangtc").val(),
+                    nam: $("#namtc").val(),
+                    textLyDo: textLyDo,
+                    congDieuChinh: congDieuChinh,
+                    maNhanVien: attrMaNV
+                },
+                success: function (result) {
+
+                    if (result.chapNhan == 1) {
+                        Alert.success("Đã cập nhật lý do thành công!", "Thông báo", { displayDuration: 2000 });
+
+                    }
+                    else {
+                        Alert.error("Có lỗi xãy ra trong quá trình xử lý.", "Thông báo", { displayDuration: 2000 });
+                        location.reload();
+                    }
+
+                }
+            });
+
+
+
+        });
+        $(document).on("click", ".xemBangChiTietCong", function () {
+
+            var parent = $(this).parent();
+            var clsMaNV = "." + $(parent).attr("class");
+            var thang = $(this).attr("attrThang");
+            var nam = $(this).attr("attrNam");
+            var maNV = $(this).attr("attrMNV");
+            //$(".pageLoading").show();
+            //$(".loadChiTietNV td.loadTD").html('').hide();
+            //$(clsMaNV + ".loadChiTietNV td.loadTD").slideToggle();
+            if ($(clsMaNV + ".loadChiTietNV td.loadTD").css('display') == 'none') {
+
+                $(this).find(".clsXCT").html('<i class="fa fa-sort-asc"></i>Ẩn');
+                var url = '@Url.Action("XemChiTietCongKiemDuyet", "ChamCong")' + "?thang=" + thang + "&nam=" + nam + "&maNV=" + maNV;
+
+                var imageUrl = '<div id="divMsgTC" align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+                $(clsMaNV + ".loadChiTietNV td.loadTD").html(imageUrl);
+                $(clsMaNV + ".loadChiTietNV td.loadTD").show().load(url, function () {
+                    //  $(".pageLoading").hide();
+
+                    $(".tabToggle2").click(function () {
+                        $(".tabToggle2").removeClass("ui-tabs-selected ui-state-active activeColorTab");
+                        $(".contentToggle2").hide();
+                        var index = $(".tabToggle2").index(this);
+                        $(".tabToggle2").eq(index).addClass("ui-tabs-selected ui-state-active activeColorTab");
+                        $(".contentToggle2").eq(index).show();
+                    });
+                });
+            }
+            else {
+                $(clsMaNV + ".loadChiTietNV td.loadTD").html('').hide();
+                $(this).find(".clsXCT").html('<i class="fa fa-sort-desc"></i>Xem chi tiết');
+            }
+
+         });
+        //$(document).on("click", ".GuiDuyet", function () {
+        //    var attrThang = $(this).attr("attrThang");
+        //    var attrMaNV = $(this).attr("attrMaNV");
+        //    var attrHoTen = $(this).attr("attrHoTen");
+        //    var thisBtn = $(this);
+        //    var parentBtn = $(this).parent();
+
+        //    var nam = $("#namtc").val();
+        //    bootbox.confirm("Xác nhận nhân viên này?", function (result) {
+        //        if (result) {
+
+
+        //            $.ajax({
+        //                type: "POST",
+        //                url: '/DieuChinhCongNV/XacNhanDuyetNS/',
+        //                data: {
+        //                    thang: attrThang,
+        //                    nam: $("#namtc").val(),
+        //                    maNhanVien: attrMaNV
+
+        //                },
+        //                success: function (result) {
+
+        //                    if (result.chapNhan == 1) {
+        //                        Alert.success("Đã xác nhận thành công, Nhân viên: " + attrHoTen + " tháng: " + attrThang + " năm: " + $("#namtc").val(), "Thông báo", { displayDuration: 5000 });
+        //                        $(thisBtn).remove();
+        //                        $(parentBtn).html('<i class="fa fa-check showXacNhan" aria-hidden="true" style="color: #3198a3; font-size: 15px;"></i>');
+        //                    }
+        //                    else {
+        //                        Alert.error("Có lỗi xãy ra trong quá trình xử lý.", "Thông báo", { displayDuration: 2000 });
+
+        //                        location.reload();
+        //                    }
+
+        //                }
+        //            });
+        //        }
+        //    });
+
+
+
+        //});
+
+
+
+        SearchTC();
+
+
+    });
+    function OnCriteriaPCTC(page) {
+        var giatri = $("#qSearchTC").val().trim();
+        giatri = giatri.replace(/ /gi, '+');
+        var url = '@Url.Action("LoadBoPhanQuanLy", "DieuChinhCongNV")' + "?thang=" + $("#thangtc").val() + "&nam=" + $("#namtc").val() + "&maPhongBan=" + $("#maPhongBan").val() + "&qSearch=" + giatri + "&trangThai=" + $("#trangThai").val() + "&_page=" + page;
+        var imageUrl = '<div id="divMsgTC" align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+        $('#tbodyTC').html(imageUrl);
+        $('#tbodyTC').load(url, function () {
+            $(".numberinputNega").autoNumeric('init', { mDec: 2, lZero: 'deny', aSep: ',', aDec: '.', pSign: 's', vMin: '-999999999' });
+        });
+    }
+
+    function SearchTC() {
+
+        var giatri = $("#qSearchTC").val().trim();
+        giatri = giatri.replace(/ /gi, '+');
+       
+
+
+        var url = '@Url.Action("LoadBoPhanQuanLy", "DieuChinhCongNV")' + "?thang=" + $("#thangtc").val() + "&nam=" + $("#namtc").val() + "&maPhongBan=" + $("#maPhongBan").val() + "&qSearch=" + giatri + "&trangThai=" + $("#trangThai").val() + "&_page=0";
+
+        var imageUrl = '<div id="divMsgTC" align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+        $('#tbodyTC').html(imageUrl);
+        $('#tbodyTC').load(url, function () {
+            $(".numberinputNega").autoNumeric('init', { mDec: 2, lZero: 'deny', aSep: ',', aDec: '.', pSign: 's', vMin: '-999999999' });
+            $(".loadChiTietNV td.loadTD").hide();
+            var status = $("#btnDuyet").val();
+            if (status == "false") {
+                $("#btnDuyetCongThang").show();
+            }
+            else {
+                $("#btnDuyetCongThang").hide();
+            }
+        });
+    }
+
+
+    function ResetTC() {
+        location.href = '@Url.Action("LoadBoPhanQuanLy", "DieuChinhCongNV")';
+    }
+    function enterToSeacrhTC(event) {
+        if (event.keyCode == 13)
+            $("#btnSearchTC").click();
+    }
+    function beginPaging() {
+        // Animate        
+        $('#content').fadeOut('fast');
+    }
+    function successPaging() {
+        // Animate
+        $('#content').fadeIn('fast');
+    }
+
+    function failurePaging() {
+        alert("Không thể tải dữ liệu");
+    }
+
+    function DuyetPhieu() {
+        var thang = $("#thangtc").val();
+        var nam = $("#namtc").val();
+        
+        if ($("#tbodyTC input:checked").length > 0) {
+            // check if thay cong phai nhap ly do
+
+            // end check
+            bootbox.confirm("Duyệt những phiếu đã chọn?", function (result) {
+                if (result) {
+                    if ($("[name='checkeds']:checked").length >= 1) {
+                        var i = 0;
+                        var strString;
+                        var arrMaNV = [];
+                        //Get value
+                        jQuery("input[name='checkeds']:checked").each(function (index, element) {
+                            strString = jQuery(this).val();
+                            arrMaNV[i] = strString.split(',');
+                            i++;
+                        });
+
+                        $.ajax({
+                            url: '/DieuChinhCongNV/XacNhanDuyetQL/',
+                            type: "POST",
+                            dataType: "json",
+                            data: { maNhanViens: arrMaNV.toString(), thang: thang, nam: nam },
+                            success: function (data) {
+
+                                if (data.chapNhan == "1" || data.chapNhan == 1) {
+                                    Alert.success("Cập nhật duyệt công nhân viên thành công!", "Thông báo", { displayDuration: 5000 });
+                                    SearchTC();
+                                }
+                                else {
+                                    Alert.error("Có lỗi xãy ra, Vui lòng kiểm tra lại!", "Thông báo", { displayDuration: 2000 });
+                                    location.reload();
+                                }
+
+                            },
+
+                            error: function () {
+                                Alert.error("Có lỗi xãy ra, Vui lòng kiểm tra lại!", "Thông báo", { displayDuration: 2000 });
+                                location.reload();
+                            }
+                        });
+                    }
+
+
+                }
+            });
+        }
+        else {
+            Alert.warning("Không có phiếu cần chọn.", "Thông báo", { displayDuration: 2000 });
+
+        }
+    }
+
+
+</script>
+
+<fieldset class="removeBorderFieldset">
+
+    <div id="tabs" style="" class="ui-tabs">
+        <ul class="ui-tabs-nav">
+            <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+                <li class="ui-state-default ui-corner-top ui-tabs-selected ui-state-active">
+                    <a href="#"><span><i class="fa fa-object-group" aria-hidden="true"></i>Trưởng bộ phận kiểm duyệt</span></a>
+
+                </li>
+
+
+            </ul>
+
+        </ul>
+    </div>
+    <div id="container">
+
+        <div id="filter-panel" class="collapse filter-panel" style="display: block; position: relative">
+            <div class="panel panel-default background_top">
+                <div class="panel-body">
+                    <div style="line-height: 26px; float: left">
+                        Tháng:@Html.DropDownList("thangtc", ViewData["lstThang"] as SelectList, new { @style = "width:70px" })
+                        Năm:@Html.DropDownList("namtc", ViewData["lstNam"] as SelectList, new { @style = "width:70px" })
+
+                    </div>
+                    
+                    <div style="float: right">
+                        <select id="trangThai" name="trangThai" style="width: 150px; float: left; margin-right: 10px;" class="form-control">
+                            <option value="" selected="">Tất cả</option>
+                            <option value="0">Chưa duyệt</option>
+                            <option value="1">Đã duyệt</option>
+                        </select>
+                         <select id="maPhongBan" name="maPhongBan" style="width: 250px; float: left; margin-right: 10px;" class="form-control">
+                        @{
+                            var lstPhongBan = ViewBag.PhongBans as List<BatDongSan.Models.DanhMuc.tbl_DM_PhongBan>;
+                            foreach(var item in lstPhongBan){
+                            <option value="@item.maPhongBan" selected="">@item.tenPhongBan</option>
+                            }
+                            }
+                             </select>
+                        <input type="text" id="qSearchTC" value="@ViewBag.SearchTC" class="form-control" style="width:200px;float:left;margin-right:5px" placeholder="Nhập giá trị tìm kiếm" onkeypress="enterToSeacrhTC(event);" />
+                        <button class="btn btn-info" id="btnSearchTC" type="button" style="float: left; margin-left: 2px">Tìm kiếm</button>
+                         <button class="btn btn-info" type="button" onclick="DuyetPhieu()"><i class="fa fa-paper-plane"></i>Duyệt</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="infor_THCT" style="display: none"></div>
+      
+        <table style="width: 100%" class="table table-striped table-hover table-condensed tableThemeCustome">
+
+            <thead>
+                <tr>
+
+                    <th style="text-align: center" rowspan="2">STT</th>
+                    <th style="text-align: center" rowspan="2">Nhân viên
+                    </th>
+
+
+
+                    <th style="text-align: center" rowspan="2">Công chuẩn
+                    </th>
+                    @* <th style="text-align: center" rowspan="2">Số ngày quét</th>
+                        <th style="text-align: center" rowspan="2">Công tác</th>
+                        <th style="text-align: center" rowspan="2">Nghỉ phép<br />
+                            có lương</th>
+                        <th style="text-align: center" rowspan="2">Nghỉ phép<br />
+                            không lương</th>
+                        <th style="text-align: center" rowspan="2">Nghỉ lễ</th>
+                        <th style="text-align: center" rowspan="2">Lũy kế<br />
+                            tháng trước</th>*@
+                    <th style="text-align: center" rowspan="2">Tổng công</th>
+                   @* <th style="text-align: center" rowspan="2">Công điều chỉnh</th>*@
+                    <th style="text-align: center" colspan="2">Nhân viên</th>
+                    <th style="text-align: center;width: 80px;" rowspan="2">Cấp quản lý<br /> điều chỉnh</th>
+                    <th style="text-align: center" colspan="3"><b>Xác nhận</b></th>
+                   
+
+
+
+                </tr>
+                <tr>
+                    <th>Công điều chỉnh</th>
+                    <th>Lý do</th>
+                    <th>Nhân viên</th>
+                    <th>Cấp quản lý<br />
+                        <input name="check-all" type="checkbox" checked="checked" />
+                    </th>
+                    <th>Nhân sự</th>
+                </tr>
+                @*<tr>
+                        <th style="width: 35px; text-align: center">STT
+                        </th>
+                        <th style="text-align: center">Nhân viên
+                        </th>
+
+
+                        <th style="text-align: center">Phòng ban<br />
+                            chức vụ
+                        </th>
+                        <th style="text-align: center">Công chuẩn
+                        </th>
+                        <th style="text-align: center">Số ngày quét</th>
+                        <th style="text-align: center">Công tác</th>
+                        <th style="text-align: center">Nghỉ phép<br />
+                            có lương</th>
+                        <th style="text-align: center">Nghỉ phép<br />
+                            không lương</th>
+                        <th style="text-align: center">Nghỉ lễ</th>
+                        <th style="text-align: center">Lũy kế<br />
+                            tháng trước</th>
+                        <th style="text-align: center"><b>Tổng cộng</b></th>
+                        <th style="text-align: center">Ghi chú</th>
+
+
+
+                    </tr>*@
+            </thead>
+            <tbody id="tbodyTC">
+            </tbody>
+
+
+        </table>
+         @if(Model != null)
+            {
+        <div class="list-group" style="max-width: 600px; margin-top: 10px;">
+                <a href="#" class="list-group-item disabled">Ghi chú
+                </a>
+            <a href="#" class="list-group-item"><i class="fa fa-tasks" aria-hidden="true"></i> Áp dụng điều chỉnh công tháng: @Model.thang - @Model.nam.</a>
+                <a href="#" class="list-group-item"><i class="fa fa-tasks" aria-hidden="true"></i> Thời gian nhân viên điều chỉnh: @Model.nhanVienTuNgay - @Model.nhanVienDenNgay.</a>
+            <a href="#" class="list-group-item"><i class="fa fa-tasks" aria-hidden="true"></i> Thời gian cấp quản lý điều chỉnh: @Model.capQLTuNgay - @Model.capQLDenNgay.</a>
+               
+            </div>
+         }
+
+
+    </div>
+</fieldset>

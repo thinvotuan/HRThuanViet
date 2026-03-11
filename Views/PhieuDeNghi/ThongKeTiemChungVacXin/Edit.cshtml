@@ -1,0 +1,312 @@
+﻿@using BatDongSan.Models.PhieuDeNghi;
+@model tbl_NS_ThongKeTiemVacXin
+@{
+    ViewBag.Title = "KHAI BÁO TIÊM VẮC XIN - THUẬN VIỆT";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/Content/summernote/summernote.css" />
+<script src="~/Content/summernote/summernote.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Content/bootstrap/js/bootstrap.min.js"></script>
+<script src="~/Scripts/additional-methods.min.js"></script>
+<script src="~/Scripts/autoNumeric.js"></script>
+<script src="~/Scripts/batdongsan.validate.js"></script>
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/Scripts/vi.js"></script>
+<script src="~/Scripts/bootstrap-datetimepicker.min.js"></script>
+<link rel="stylesheet" href="~/Content/bootstrap-datetimepicker.min.css" />
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+<script>
+    $(document).ready(function () {
+       
+        $(".numberinput").autoNumeric('init', { mDec: 1, mNum: 3, lZero: 'deny', aSep: ',', aDec: '.', pSign: 's', vMin: '-1000' });
+        $(".numberinputInt").autoNumeric('init', { lZero: 'deny', mDec: 0, pSign: 's', aSep: ',', aDec: '.' });
+        $("#btnTroVe").click(function () {
+            var url = "@Url.Action("Index")";
+            location.href = url;
+
+        });
+
+        $(".datepicker").datetimepicker({
+            locale: 'vi',
+            format: 'DD/MM/YYYY',
+            useCurrent: false
+        });
+
+        $("#btnSubmit").click(function () {
+            var flag = CheckForm();
+            if (flag) {
+
+                $("#form-submit").submit();
+            }
+        });
+
+        $("#ChooseNV").click(function () {
+            ChonNhanVien();
+        });
+
+        $("input[name='TrangThaiTiemMui1']").click(function () {
+            var radioValue = $("input[name='TrangThaiTiemMui1']:checked").val();
+            if (radioValue == "True") {
+                $(".classAnHienMui2").show();
+                $(".chuaTiemMui2").show();
+                $(".chuaTiemMui1").show();
+
+            }
+            else {
+                $(".classAnHienMui2").hide();
+                $(".chuaTiemMui1").hide();
+                $(".chuaTiemMui2").hide();
+            }
+        });
+
+        $("input[name='TrangThaiTiemMui2']").click(function () {
+            var radioValue = $("input[name='TrangThaiTiemMui2']:checked").val();
+            if (radioValue == "True") {
+                $(".chuaTiemMui2").show();
+            }
+            else {
+                $(".chuaTiemMui2").hide();
+
+            }
+        });
+
+        $("input[name='TrangThaiChuaNhiemCovid']").click(function () {
+            var radioValue = $("input[name='TrangThaiChuaNhiemCovid']:checked").val();
+            if (radioValue == "True") {
+                $(".anHienThongTinChuaNhiem").hide();
+            }
+            else {
+                $(".anHienThongTinChuaNhiem").show();
+            }
+        });
+
+
+    });
+
+
+    function ChonNhanVien() {
+        var url = ('@Url.Action("DanhSachNVPB/", "PhieuKeKhaiYTe")');
+        PopUpManager(url, "DUYET", 800, 500);
+    }
+
+    function PopUpManager(url, title, w, h) {
+        var left = (screen.width / 2) - (w / 2);
+        var top = (screen.height / 2) - (h / 2);
+        var targetWin = window.open(url, title, 'width=' + w + ', height=' + h + ', top=' + top + ', left=' + left);
+    }
+
+    function CheckForm() {
+        var flag = true;
+        var radioValue = $("input[name='TrangThaiTiemMui1']:checked").val();
+        var radioValueMui2 = $("input[name='TrangThaiTiemMui2']:checked").val();
+        if ($("[name='TrangThaiTiemMui1']:checked").length == 0) {
+            flag = false;
+            $("[name='TrangThaiTiemMui1']").parent().addClass("error").attr("title", "Vui lòng check chọn trạng thái tiêm vắc xin mũi 1.");
+            $("[name='TrangThaiTiemMui1']").focus(function () {
+                $("[name='TrangThaiTiemMui1']").parent().removeClass("error");
+            });
+        }
+        if (flag == true) {
+            if ($("[name='TrangThaiChuaNhiemCovid']:checked").length == 0) {
+                flag = false;
+                $("[name='TrangThaiChuaNhiemCovid']").parent().addClass("error").attr("title", "Vui lòng check chọn");
+                $("[name='TrangThaiChuaNhiemCovid']").focus(function () {
+                    $("[name='TrangThaiChuaNhiemCovid']").parent().removeClass("error");
+                });
+            }
+            if ($("[name='DaGuiCapNhatThongTin']:checked").length == 0) {
+                flag = false;
+                $("[name='DaGuiCapNhatThongTin']").parent().addClass("error").attr("title", "Vui lòng check chọn");
+                $("[name='DaGuiCapNhatThongTin']").focus(function () {
+                    $("[name='DaGuiCapNhatThongTin']").parent().removeClass("error");
+                });
+            }
+            if ($("[name='KhongBitCachCapNhatThongTin']:checked").length == 0) {
+                flag = false;
+                $("[name='KhongBitCachCapNhatThongTin']").parent().addClass("error").attr("title", "Vui lòng check chọn");
+                $("[name='KhongBitCachCapNhatThongTin']").focus(function () {
+                    $("[name='KhongBitCachCapNhatThongTin']").parent().removeClass("error");
+                });
+            }
+            if (radioValue == "True") {//Đã tiêm vắc xin mũi 1
+                if ($("#LoaiVacXinMui1").val() == "") {
+                    $("#LoaiVacXinMui1").addClass("error").attr("title", "Xin vui lòng chọn loại vắc xin");
+                    flag = false;
+                }
+
+                if ($("#NgayTiemMui1 ").val() == "") {
+                    $("#NgayTiemMui1 ").addClass("error").attr("title", "Xin vui lòng nhập ngày tiêm.");
+                    flag = false;
+                }
+
+                if ($("[name='DaCoThongTinTrenSSKDTMui1']:checked").length == 0) {
+                    flag = false;
+                    $("[name='DaCoThongTinTrenSSKDTMui1']").parent().addClass("error").attr("title", "Vui lòng check chọn");
+                    $("[name='DaCoThongTinTrenSSKDTMui1']").focus(function () {
+                        $("[name='DaCoThongTinTrenSSKDTMui1']").parent().removeClass("error");
+                    });
+                }
+                if ($("[name='CoGiayXacNhanMui1NhungChuaCoSSKDT']:checked").length == 0) {
+                    flag = false;
+                    $("[name='CoGiayXacNhanMui1NhungChuaCoSSKDT']").parent().addClass("error").attr("title", "Vui lòng check chọn");
+                    $("[name='CoGiayXacNhanMui1NhungChuaCoSSKDT']").focus(function () {
+                        $("[name='CoGiayXacNhanMui1NhungChuaCoSSKDT']").parent().removeClass("error");
+                    });
+                }
+                if ($("[name='KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT1']:checked").length == 0) {
+                    flag = false;
+                    $("[name='KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT1']").parent().addClass("error").attr("title", "Vui lòng check chọn");
+                    $("[name='KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT1']").focus(function () {
+                        $("[name='KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT1']").parent().removeClass("error");
+                    });
+                }
+                if (radioValueMui2 == "True")//Đã tiêm vắc xin mũi 2
+                {
+                    if ($("#LoaiVacXinMui2").val() == "") {
+                        $("#LoaiVacXinMui2").addClass("error").attr("title", "Xin vui lòng chọn loại vắc xin");
+                        flag = false;
+                    }
+
+                    if ($("#NgayTiemMui2 ").val() == "") {
+                        $("#NgayTiemMui2 ").addClass("error").attr("title", "Xin vui lòng nhập ngày tiêm.");
+                        flag = false;
+                    }
+
+                    if ($("[name='DaCoThongTinTrenSSKDTMui2']:checked").length == 0) {
+                        flag = false;
+                        $("[name='DaCoThongTinTrenSSKDTMui2']").parent().addClass("error").attr("title", "Vui lòng check chọn");
+                        $("[name='DaCoThongTinTrenSSKDTMui2']").focus(function () {
+                            $("[name='DaCoThongTinTrenSSKDTMui2']").parent().removeClass("error");
+                        });
+                    }
+                    if ($("[name='CoGiayXacNhanMui1NhungChuaCoSSKDT2']:checked").length == 0) {
+                        flag = false;
+                        $("[name='CoGiayXacNhanMui1NhungChuaCoSSKDT2']").parent().addClass("error").attr("title", "Vui lòng check chọn");
+                        $("[name='CoGiayXacNhanMui1NhungChuaCoSSKDT2']").focus(function () {
+                            $("[name='CoGiayXacNhanMui1NhungChuaCoSSKDT2']").parent().removeClass("error");
+                        });
+                    }
+                    if ($("[name='KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT2']:checked").length == 0) {
+                        flag = false;
+                        $("[name='KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT2']").parent().addClass("error").attr("title", "Vui lòng check chọn");
+                        $("[name='KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT2']").focus(function () {
+                            $("[name='KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT2']").parent().removeClass("error");
+                        });
+                    }
+                }
+                else {
+                    $("#LoaiVacXinMui2").removeClass("error");
+                    $("#NgayTiemMui2").removeClass("error");
+                    $("#CoGiayXacNhanMui1NhungChuaCoSSKDT").removeClass("error");
+                    $("#KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT1").removeClass("error");
+                }
+            }
+            else {
+                $("#TrangThaiTiemMui1").removeClass("error");
+                $("#LoaiVacXinMui1").removeClass("error");
+                $("#DaCoThongTinTrenSSKDTMui2").removeClass("error");
+                $("#CoGiayXacNhanMui1NhungChuaCoSSKDT2").removeClass("error");
+                $("#KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT2").removeClass("error");
+                $("#LoaiVacXinMui2").removeClass("error");
+                $("#NgayTiemMui2").removeClass("error");
+                $("#CoGiayXacNhanMui1NhungChuaCoSSKDT").removeClass("error");
+                $("#KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT1").removeClass("error");
+            }
+        }
+        return flag;
+    }
+
+</script>
+
+<style>
+    #tbl-create td {
+        border: none;
+    }
+
+    #PhanTram {
+        position: absolute;
+        top: 50%;
+        right: 5px;
+        transform: translateY(-50%);
+        font-weight: bold;
+        font-size: 15px;
+    }
+
+    input[type=text], select.form-control {
+        height: 30px!important;
+    }
+
+    .radio-inline.radio-checkinput {
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0;
+    }
+
+        .radio-inline.radio-checkinput input {
+            width: auto;
+            margin-top: 0;
+            margin-right: 5px;
+        }
+
+    .container-box-check {
+        margin-top: 5px;
+    }
+
+    .item-trieu-chung {
+        display: flex;
+        align-items: center;
+        padding: 5px 0px;
+    }
+
+    .name-trieu-chung {
+        width: 120px;
+    }
+</style>
+
+
+<form id="form-submit" class="form-horizontal" method="post">
+    <div id="container" class="custome_fieldSet">
+        <fieldset class="removeBorderFieldset">
+            <div id="tabs" style="height: auto; border: none; float: left; box-sizing: border-box; overflow: hidden; clear: none;" class="ui-tabs ui-widget ui-widget-content ui-corner-all">
+                <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+                    <li class="ui-state-default ui-corner-top ui-tabs-selected ui-state-active ">
+                        <a><span><i class="fa fa-yelp" aria-hidden="true"></i>KHAI BÁO TIÊM VẮC XIN</span></a></li>
+                </ul>
+            </div>
+            <div id="loadPhieuCu">
+                @{Html.RenderPartial("LoadPhieuCu", Model);}
+            </div>
+
+            <div style="text-align: right; margin-bottom: 10px; margin-top: 10px">
+                <button class="btn btn-info" id="btnSubmit" type="button">Lưu </button>
+                <button class="btn btn-info" type="button" id="btnTroVe">Trở về </button>
+            </div>
+        </fieldset>
+
+    </div>
+</form>
+
+<div id="myModalChonPhongBan" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title"></h4>
+            </div>
+            <div class="modal-body">
+                <div class="container" style="width: 98%">
+                    <div class="row">
+                        <div id="filter-panel" class="filter-panel">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+
+    </div>
+</div>

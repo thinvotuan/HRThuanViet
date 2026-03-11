@@ -1,0 +1,285 @@
+﻿@using BatDongSan.Models.PhieuDeNghi;
+@model PhieuDieuChuyen
+@{
+    ViewBag.Title = "Đăng ký phiếu điều chuyển";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/Content/summernote/summernote.css" />
+<script src="~/Content/summernote/summernote.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/additional-methods.min.js"></script>
+<script src="~/Scripts/autoNumeric.js"></script>
+<script src="~/Scripts/batdongsan.validate.js"></script>
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/Scripts/vi.js"></script>
+<script src="~/Scripts/bootstrap-datetimepicker.min.js"></script>
+<link rel="stylesheet" href="~/Content/bootstrap-datetimepicker.min.css" />
+<script>
+    $(document).ready(function () {
+        $(".numberinput").autoNumeric('init', { mDec: 0, mNum: 3, lZero: 'deny', aSep: ',', aDec: '.', pSign: 's', vMin: '0' });
+        $(".numberinputInt").autoNumeric('init', { lZero: 'deny', mDec: 0, pSign: 's', aSep: ',', aDec: '.' });
+        $(".numberinputPhanTram").autoNumeric('init', { mDec: 1, mNum: 3, lZero: 'deny', aSep: ',', aDec: '.', pSign: 's', vMin: '0' });
+        $("#btnTroVe").click(function () {
+            var url = "@Url.Action("Index")";
+            location.href = url;
+        });
+        $('#editor').summernote({
+            height: 150,                 // set editor height
+            minHeight: null,             // set minimum height of editor
+            maxHeight: null             // set maximum height of editor
+            //focus: true                  // set focus to editable area after initializing summernote
+        });
+        $(".timepicker").datetimepicker({
+            locale: 'vi',
+            format: 'HH:mm'
+        });
+
+        $(".datepicker").datetimepicker({
+            locale: 'vi',
+            format: 'DD/MM/YYYY',
+            useCurrent: false
+        });
+        $("#btnSubmit").click(function (e) {
+            var flash = 0;
+            $("#form-submit [required=required],#form-submit [required=true]").each(function () {
+                if ($(this).val() == null || $(this).val() == "") {
+                    $(this).addClass("error");
+                    flash = 1;
+                }
+                else {
+                    $(this).removeClass("error");
+                }
+            });
+            if (flash == 0) {
+                var noiDung = $(".note-editable").html();
+                $("#noiDung").val(noiDung);
+                $("#form-submit").submit();
+            }
+        });
+        //$("#btnSubmit").click(function () {
+        //  //  if (CheckForm()) {
+        //        var noiDung = $(".note-editable").html();
+        //        $("#noiDung").val(noiDung);
+        //       // $("#form-submit").submit();
+        //    //}
+        //});
+        $(document).on("click", "#ChoosePB", function () {
+            var indexPB = $(this).attr("attrMaNhanVien");
+            $("#maPBNhanVien").val(indexPB);
+            $('#myModalChonPhongBan').modal();
+            var Url = '@Url.Action("ChonPhongBan", "PhieuDieuChuyen")';
+
+
+            $('#filter-panel').load(Url);
+        });
+
+        $("#ChooseNV").click(function () {
+
+            $('#myModalChonPhongBan').modal();
+            var Url = '@Url.Action("ChonNhanVien", "PhieuDieuChuyen")';
+            $('#filter-panel').load(Url);
+        });
+        $('#btnNhanVien').click(function () {
+
+            var url = '@Url.Action("DanhSachNhanVien", "PhieuDieuChuyen")';
+
+            showPopup(url, 980, 550);
+
+        });
+        $(document).on("click", ".btnXoa", function () {
+            $(this).closest("tr").remove();
+        });
+    });
+    function CheckForm() {
+        var flag = true;
+
+        if ($("#ngayChuyen").val() == "") {
+            $("#ngayChuyen").addClass("error").attr("title", "Vui lòng chọn ngày chuyển.");
+            flag = false;
+
+        }
+        if ($("#maCoSo").val() == "") {
+            $("#maCoSo").addClass("error").attr("title", "Vui lòng chọn chi nhánh.");
+            flag = false;
+
+        }
+        if ($("#NhanVien_maNhanVien").val() == "") {
+            $("#NhanVien_maNhanVien").addClass("error").attr("title", "Vui lòng chọn nhân viên cần chuyển.");
+            flag = false;
+
+        }
+
+        if ($("#tenPhongBan").val() == "") {
+            $("#tenPhongBan").addClass("error").attr("title", "Vui lòng chọn phòng ban nhân viên.");
+            flag = false;
+
+        }
+        if ($("#maChucDanh").val() == "") {
+            $("#maChucDanh").addClass("error").attr("title", "Vui lòng chọn chức danh nhân viên.");
+            flag = false;
+
+        }
+        if ($("#maBoPhanTinhLuong").val() == "") {
+            $("#maBoPhanTinhLuong").addClass("error").attr("title", "Vui lòng chọn bọ phận tính lương nhân viên.");
+            flag = false;
+
+        }
+
+        return flag;
+    }
+    function DeleteRow(id_tbody, index, sTT) {
+        var table = document.getElementById(id_tbody);
+        var maNCC = $('#' + id_tbody + ' tr:eq(' + index + ')').find("a").html();
+        var tenNCC = $('#' + id_tbody + ' tr:eq(' + index + ')').find("td:eq(" + 2 + ")").html();
+
+        table.deleteRow(index);
+
+        for (var i = 0; i < table.rows.length; i++) {
+            if (sTT == null)
+                $('#' + id_tbody + ' tr:eq(' + i + ')').find("td:last").html("<a href='javascript:void(0);' onclick='DeleteRow(\"" + id_tbody + "\"," + i + ")'>Xóa</a>");
+            else {
+                $('#' + id_tbody + ' tr:eq(' + i + ')').find("td:first").html(i + 1);
+                $('#' + id_tbody + ' tr:eq(' + i + ')').find("td:last").html("<a href='javascript:void(0);' onclick='DeleteRow(\"" + id_tbody + "\"," + i + ", true)'>Xóa</a>");
+            }
+        }
+    }
+
+
+</script>
+<style>
+    #tbl-create td {
+        border: none;
+    }
+
+    .table > tbody > tr > td, .table > tbody > tr > th, .table > tfoot > tr > td, .table > tfoot > tr > th, .table > thead > tr > td, .table > thead > tr > th {
+        border: 1px solid #ddd!important;
+    }
+
+    .numberinputPhanTram {
+        text-align: right;
+    }
+</style>
+<div style="display: none">
+    <div class="formChucDanh">
+        @Html.DropDownList("maChucDanh", ViewBag.ChucDanh as SelectList, new { @class = "form-control", @required = "required" })
+    </div>
+    <div class="formPhanCa">
+        @Html.DropDownList("maPhanCaMoi", ViewBag.ListPhanCas as SelectList, new { @class = "form-control", @required = "required" })
+    </div>
+    <div class="formPhuCap">
+        @Html.TextBoxFor(m => m.tiLePhuCapMoi, new { @class = "form-control numberinputPhanTram" })
+    </div>
+    <div class="formBoPhanTinhLuong">
+        @*@Html.DropDownList("maBoPhanTinhLuong", ViewBag.BoPhanTinhLuong as SelectList, new { @class = "form-control", @required = "required" })*@
+        @Html.Raw(ViewBag.KhoiTinhLuong)
+    </div>
+
+    <div class="formNgayChuyen">@Html.TextBoxFor(model => model.ngayChuyen, "{0: dd/MM/yyyy}", new { @class = "form-control datepicker" })</div>
+</div>
+<form id="form-submit" class="form-horizontal" method="post">
+    <div id="container" class="custome_fieldSet">
+        <input type="hidden" id="maPBNhanVien" value="" />
+        <fieldset class="removeBorderFieldset">
+            <div id="tabs" style="width: 30%; height: auto; border: none; float: left; box-sizing: border-box; overflow: hidden; clear: none;" class="ui-tabs ui-widget ui-widget-content ui-corner-all">
+                <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+                    <li class="ui-state-default ui-corner-top ui-tabs-selected ui-state-active ">
+                        <a><span><i class="fa fa-plus-square-o" aria-hidden="true"></i>Thêm mới phiều điều chuyển</span></a></li>
+                </ul>
+            </div>
+            <table class="table table-striped table-hover table-condensed" id="tbl-create" style="position: relative">
+
+                <tr>
+                    <td class="tdtitle">Số phiếu </td>
+                    <td>@Html.TextBoxFor(model => model.maPhieu, new { @class = "form-control", @readonly = true })</td>
+                    <td class="tdtitle">Ngày lập </td>
+                    <td>@Html.TextBoxFor(model => model.ngayLap, "{0: dd/MM/yyyy}", new { @class = "form-control", @readonly = true })
+
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="tdtitle">Nội dung</td>
+                    <td colspan="3">
+                        <div id="editor"></div>
+                        @Html.HiddenFor(model => model.noiDung, new { @class = "form-control" })
+                    </td>
+
+                </tr>
+                <tr>
+                    <td colspan="4">
+                        <div id="tabs" style="width: 30%; height: auto; border: none; float: left; box-sizing: border-box; overflow: hidden; clear: none;" class="ui-tabs ui-widget ui-widget-content ui-corner-all">
+                            <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+                                <li class="ui-state-default ui-corner-top ui-tabs-selected ui-state-active ">
+                                    <a><span><i class="fa fa-yelp" aria-hidden="true"></i>Thông tin đề nghị điều động</span></a></li>
+                            </ul>
+                        </div>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 75%" colspan="4">
+                        <div id="containerNhanVien">
+                            <table class="table table-striped table-hover table-condensed  TableMobile IndexNhanVienPNP" id="tbl-users">
+                                <thead>
+                                    <tr id="trtop">
+                                        <th rowspan="2">STT</th>
+                                        <th rowspan="2">Nhân viên</th>
+                                        <th colspan="3">Hiện tại</th>
+                                        <th colspan="4" style="background: #2f84d0 !important;">Điều chuyển</th>
+
+                                        <th style="width: 40px" rowspan="2">
+                                            <button class="btn btn-link btn-sm" id="btnNhanVien" type="button" style="color: #fff; box-shadow: 0 2px 5px rgba(41,38,38,.46);">Thêm nhân viên</button></th>
+                                    </tr>
+                                    <tr>
+                                        <th>Phòng ban/Chức danh</th>
+
+                                        <th>Phân ca/Tính lương</th>
+                                        <th>Phụ cấp</th>
+                                        <th style="background: #2f84d0 !important;">Phòng ban/Chức danh</th>
+
+                                        <th style="background: #2f84d0 !important;">Phân ca/Tính lương</th>
+                                        <th style="background: #2f84d0 !important;">Phụ cấp</th>
+                                        <th style="background: #2f84d0 !important;">Ngày chuyển</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </td>
+                </tr>
+
+            </table>
+
+
+            <div style="clear: both"></div>
+            <div style="text-align: right; margin-top: 10px">
+                <button class="btn btn-info" id="btnSubmit" type="button">Lưu </button>
+                <button class="btn btn-info" type="button" id="btnTroVe">Trở về </button>
+            </div>
+        </fieldset>
+
+    </div>
+    <div id="myModalChonPhongBan" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title"></h4>
+                </div>
+                <div class="modal-body">
+                    <div class="container" style="width: 98%">
+                        <div class="row">
+                            <div id="filter-panel" class="filter-panel">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</form>

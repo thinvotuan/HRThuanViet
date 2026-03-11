@@ -1,0 +1,55 @@
+﻿@using BatDongSan.Models.DanhMuc;
+@model HT_KyTinhLuong
+@{
+    bool ischecked = true;
+    
+}
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/Scripts/vi.js"></script>
+<script src="~/Scripts/autoNumeric.js"></script>
+<script src="~/Scripts/bootstrap-datetimepicker.min.js"></script>
+<link rel="stylesheet" href="~/Content/bootstrap-datetimepicker.min.css" />
+<link href="~/Content/bootstrap-switch.css" rel="stylesheet">
+<script src="~/Scripts/bootstrap-switch.js"></script>
+<script>
+    $(document).ready(function () {
+        $(".numberinput").autoNumeric('init', { mDec: 2, lZero: 'deny', aSep: ',', aDec: '.', pSign: 's', vMin: '0' });
+        $(".numberinputInt").autoNumeric('init', { mDec: 0, lZero: 'deny', aSep: ',', aDec: '.', pSign: 's', vMin: '0' });
+    })
+</script>
+<div class="bs-callout bs-callout-info" id="callout-glyphicons-location">
+    <h4 style="color: #1b809e; margin-left: 10px">Cập nhật kỳ tính lương</h4>
+</div>
+<div style="margin-top: 15px">
+    <table class="table table-responsive" id="tbl-create">
+        <tr>
+            <td class="tdtitle">Mã kỳ <span style="font-style: italic; color: red">*</span></td>
+            <td>@Html.TextBoxFor(model => model.maKyTinhLuong, new { @readonly = "readonly", @class = "form-control", required = "required" })</td>
+        </tr>
+        <tr>
+            <td class="tdtitle">Tên kỳ <span style="font-style: italic; color: red">*</span></td>
+            <td>@Html.TextBoxFor(model => model.tenKyTinhLuong, new { @class = "form-control", required = "required" })</td>
+        </tr>
+        <tr>
+            <td class="tdtitle">Từ ngày <span style="font-style: italic; color: red">*</span></td>
+            <td>@Html.TextBoxFor(model => model.tuNgay, new { @class = "form-control datepicker numberinput", data_v_max = "31", required = "required" })</td>
+        </tr>
+        <tr>
+            <td class="tdtitle">Đến ngày <span style="font-style: italic; color: red">*</span></td>
+            <td>@Html.TextBoxFor(model => model.denNgay, new { @class = "form-control datepicker numberinput", data_v_max = "31", required = "required" })</td>
+        </tr>
+    </table>
+</div>
+<style>
+    #tbl-create td {
+        border: none;
+    }
+
+    #tbl-create {
+        margin: 0;
+    }
+
+    .bootstrap-switch:nth-child(2) {
+        display: none;
+    }
+</style>

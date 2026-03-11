@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="ERPPhuBinhNew" Class="LinqCT2220DataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Table Name="dbo.tbl_DeNghiChiLuongChiTiet" Member="tbl_DeNghiChiLuongChiTiets">
+    <Type Name="tbl_DeNghiChiLuongChiTiet">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="maPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="tenBoPhanTinhLuong" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="luongThang" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="phuCapCongTrinh" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="phuCapKhac" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="BHXH" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="thueTNCN" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="truyLanhTruyThu" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="chuyenKhoan" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="maCongTrinh" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="dtLuong" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="dtThueTN" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="dtBHXH" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="TLTTBaoHiem" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="TLTTThue" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="TLTTTamUng" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="BHXHCty" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="truyLanhThue" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="truyThuThue" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="phiCongDoan" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="phiCongDoanCty" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="maHangMuc" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="maLoaiChiPhi" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Association Name="tbl_DeNghiChiLuong_tbl_DeNghiChiLuongChiTiet" Member="tbl_DeNghiChiLuong" ThisKey="maPhieu" OtherKey="maPhieu" Type="tbl_DeNghiChiLuong" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_DeNghiChiLuong" Member="tbl_DeNghiChiLuongs">
+    <Type Name="tbl_DeNghiChiLuong">
+      <Column Name="maPhieu" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ngayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="thang" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="nam" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="noiDung" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="tenNguoiLap" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="doiTuongBH" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="doiTuongThue" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="doiTuongLuong" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="tyLeBH" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="doiTuongPhiCD" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maLoaiChiPhi" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="trangThaiDuyet" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="maCongTrinh" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="loaiChi" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="soTienThucChuyen" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="maPhieuKhac" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Association Name="tbl_DeNghiChiLuong_tbl_DeNghiChiLuongChiTiet" Member="tbl_DeNghiChiLuongChiTiets" ThisKey="maPhieu" OtherKey="maPhieu" Type="tbl_DeNghiChiLuongChiTiet" />
+    </Type>
+  </Table>
+</Database>

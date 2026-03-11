@@ -1,0 +1,370 @@
+﻿@using BatDongSan.Models.PhieuDeNghi;
+@model BangLuongCongNhanXayDungModel
+@{
+    ViewBag.Title = "Bảng lương công nhân xây dựng";
+    Layout = "~/Views/Shared/_Layout.cshtml";    
+}
+<link rel="stylesheet" href="~/Content/batdongsan-alert.css" />
+<script src="~/Scripts/batdongsan.generals.js"></script>
+<script src="~/Scripts/autoNumeric.js"></script>
+<link rel="stylesheet" href="~/Content/bootstrap-switch/bootstrap3/bootstrap-switch.min.css" />
+<script src="~/Scripts/bootstrap-switch.min.js"></script>
+<script src="~/Scripts/autoNumeric.js"></script>
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/Scripts/vi.js"></script>
+<script src="~/Scripts/bootstrap-datetimepicker.min.js"></script>
+<link rel="stylesheet" href="~/Content/bootstrap-datetimepicker.min.css" />
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        //$("#maCongTrinh").val(@(Model.MaCongTrinh));
+        $("#thang").val('@Model.Thang');
+        $("#nam").val('@Model.Nam');
+        setEvent();
+        $(".datepicker").datetimepicker({
+            locale: 'vi',
+            format: 'DD/MM/YYYY',
+            useCurrent: false
+        });
+
+        $(".btnTroVe").click(function () {
+            var url = "@Url.Action("Index", "BangLuongCongNhanXayDung")";
+            location.href = url;
+        });
+
+        $(document).on("click", "#btnTinhLuong", function () {
+            var flag = true;
+            if ($("#maCongTrinh").val() == "") {
+                $("#maCongTrinh").addClass("error").attr("title", "Xin vui lòng chọn công trình");
+                flag = false;
+            }
+
+            if ($("#kyTinhLuong").val() == "") {
+                $("#kyTinhLuong").addClass("error").attr("title", "Xin vui lòng chọn kỳ tính lương");
+                flag = false;
+            }
+
+            //if ($("#NgayBatDauTinh").val() == "") {
+            //    $("#NgayBatDauTinh").addClass("error").attr("title", "Xin vui lòng chọn ngày bắt đầu tính");
+            //    flag = false;
+            //}
+
+            //if ($("#NgayKetThucTinh ").val() == "") {
+            //    $("#NgayKetThucTinh ").addClass("error").attr("title", "Xin vui lòng chọn ngày kết thúc tính");
+            //    flag = false;
+            //}
+            if (flag) {
+                LoadChiTietCongNhat();
+            }
+        });
+
+        $(document).on("dp.change", "#NgayBatDauTinh,#NgayKetThucTinh", function (e) {
+            ReomoveTable();
+        });
+
+        $(document).on("change", "#maCongTrinh,#thangTinhLuong,#namTinhLuong,#kyTinhLuong", function (e) {
+            ReomoveTable();
+        });
+
+        $(".btnSubmit").click(function () {
+            if (CheckForm()) {
+                $(".pageLoading").show();
+                $("#form-submit").submit();
+            }
+        });
+
+        $("#btnGuiDuyet").click(function () {
+            chonNguoiDuyet();
+        });
+
+        $("#btnDuyetPhieu").click(function () {
+            duyetPhieu();
+        });
+
+
+        $("#btnTraLai").click(function () {
+            TraLai();
+        });
+    });
+
+    function ReomoveTable() {
+        $('#tbodyCN').find('tr').remove();
+        $(".spLTN").html(0);
+    }
+
+    @* function LoadChiTietCongNhat() {
+        $(".pageLoading").show();
+        //  var url = '@Url.Action("LoadPartialChiTietCongNhat", "BangLuongCongNhanXayDung")' + "?maCongTrinh=" + $("#maCongTrinh").val() + "&ngayBatDauTinh=" + $("#NgayBatDauTinh").val() + "&ngayKetThucTinh=" + $("#NgayKetThucTinh").val();
+        var url = '@Url.Action("LoadPartialChiTietCongNhat", "BangLuongCongNhanXayDung")' + "?maCongTrinh=" + $("#maCongTrinh").val() + "&maKyTinhLuong=" + $("#kyTinhLuong").val() + "&thangTinhLuong=" + $("#thang").val() + "&namTinhLuong=" + $("#nam").val();
+        $('#list_sanpham').load(url, function () {
+            $(".pageLoading").hide();
+            setEvent();
+        });
+    }*@
+
+    function LoadChiTietCongNhat() {
+        $(".pageLoading").show();
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("KiemTraKyTinhLuong", "BangLuongCongNhanXayDung")',
+            data: {
+                'maCongTrinh': $("#maCongTrinh").val(),
+                'thangTinhLuong': $("#thangTinhLuong").val(),
+                'namTinhLuong': $("#namTinhLuong").val(),
+                'maKyTinhLuong': $("#kyTinhLuong").val(),
+                'maPhieu': $("#MaPhieu").val()
+            },
+            success: function (result) {
+                if (result == "") {
+                    var url = '@Url.Action("LoadPartialChiTietCongNhat", "BangLuongCongNhanXayDung")' + "?maCongTrinh=" + $("#maCongTrinh").val() + "&maKyTinhLuong=" + $("#kyTinhLuong").val() + "&thangTinhLuong=" + $("#thangTinhLuong").val() + "&namTinhLuong=" + $("#namTinhLuong").val();
+                    $('#list_sanpham').load(url, function () {
+                        $(".pageLoading").hide();
+                        setEvent();
+                    });
+                }
+                else {
+                    $(".pageLoading").hide();
+                    ReomoveTable();
+                    Alert.error("Kỳ tính lương " + $("#kyTinhLuong").val() + " của tháng " + $("#thangTinhLuong").val() + " năm " + $("#namTinhLuong").val() + " đã tính lương. Xin vui lòng chọn lại", "Thông báo", { displayDuration: 3000 });
+                }
+            }
+        });
+    }
+
+
+    function CheckForm() {
+        var flag = true;
+        if ($("#maCongTrinh").val() == "") {
+            $("#maCongTrinh").addClass("error").attr("title", "Xin vui lòng chọn công trình");
+            flag = false;
+        }
+
+        if ($("#kyTinhLuong").val() == "") {
+            $("#kyTinhLuong").addClass("error").attr("title", "Xin vui lòng chọn kỳ tính lương");
+            flag = false;
+        }
+
+        //if ($("#NgayBatDauTinh").val() == "") {
+        //    $("#NgayBatDauTinh").addClass("error").attr("title", "Xin vui lòng chọn ngày bắt đầu tính");
+        //    flag = false;
+        //}
+
+        //if ($("#NgayKetThucTinh ").val() == "") {
+        //    $("#NgayKetThucTinh ").addClass("error").attr("title", "Xin vui lòng chọn ngày kết thúc tính");
+        //    flag = false;
+        //}
+
+        if ($("#GhiChu").val() == "") {
+            $("#GhiChu").addClass("error").attr("title", "Vui lòng nhập lý do.");
+            flag = false;
+        }
+        if (flag) {
+            if ($("#tbodyCN tr").length == 0) {
+                flag = false;
+                Alert.error("Xin vui lòng chọn ít nhất một công nhật", "Thông báo", { displayDuration: 3000 });
+            }
+        }
+        return flag;
+    }
+
+    function setEvent() {
+        $(".numberinput").autoNumeric('init', { mDec: 0, lZero: 'deny', aSep: ',', aDec: '.', pSign: 's', vMin: '0' });
+        $(".numberinputInt").autoNumeric('init', { lZero: 'deny', mDec: 2, pSign: 's', aSep: ',', aDec: '.' });
+        $(".numberinputNega").autoNumeric('init', { mDec: 2, lZero: 'deny', aSep: ',', aDec: '.', pSign: 's', vMin: '-9999999999' });
+    }
+
+
+    function chonNguoiDuyet() {
+        var url = ('@Url.Action("SelectCapDuyetDong/", "DMNguoiDuyet")' + $('#MaPhieu').val() + '?maCongViec=BangLuongCNXD' + '&url=' + $('#url').val());
+        PopUpManager(url, "DUYET", 1000, 300);
+    }
+
+    function duyetPhieu() {
+        var url = ('@Url.Action("DuyetPhieu/", "DMNguoiDuyet")' + $('#MaPhieu').val() + '?maCongViec=BangLuongCNXD' + '&maQuiTrinhDuyet=' + $('#MaQuiTrinhDuyet').val() + '&url=' + $('#url').val());
+        PopUpManager(url, "DUYET", 1000, 300);
+    }
+
+    function TraLai() {
+        var tenBD = $('#tenBuocDuyet').val().replace(/\ /g, '');
+        var url = ('@Url.Action("TraLaiDong/", "DMNguoiDuyet")' + $('#MaPhieu').val() + '?tenBuocDuyet=' + tenBD + '&maQuiTrinhDuyet=' + $('#MaQuiTrinhDuyet').val() + '&maCongViec=BangLuongCNXD' + '&url=' + $('#url').val());
+        PopUpManager(url, "DUYET", 1000, 300);
+    }
+
+    function PopUpManager(url, title, w, h) {
+        var left = (screen.width / 2) - (w / 2);
+        var top = (screen.height / 2) - (h / 2);
+        var targetWin = window.open(url, title, 'width=' + w + ', height=' + h + ', top=' + top + ', left=' + left);
+    }
+
+    function LoadLaiTrang() {
+        location.href = '@Url.Action("Edit/", "BangLuongCongNhanXayDung")' + $('#MaPhieu').val();
+    }
+
+    function Print() {
+        var url = '@Url.Action("XuatFileBLNVXayDung", "BangLuongCongNhanXayDung")' + "?maPhieu=" + $("#MaPhieu").val();
+        window.location = url;
+    }
+
+    function PrintCN() {
+        var url = '@Url.Action("XuatFileCCXayDung", "BangLuongCongNhanXayDung")' + "?maPhieu=" + $("#MaPhieu").val();
+        window.location = url;
+    }
+
+    function PrintHTMLCN() {
+        var url = '@Url.Action("PrintHTML", "BangLuongCongNhanXayDung")' + "?id=" + $("#MaPhieu").val();
+        window.open(url, '_blank');
+    }
+
+    function PrintHTMLBL() {
+        var url = '@Url.Action("PrintHTMLBL", "BangLuongCongNhanXayDung")' + "?id=" + $("#MaPhieu").val();
+        window.open(url, '_blank');
+    }
+
+
+</script>
+<style>
+    #CreatePhanCa td {
+        border: none;
+    }
+
+    #CreatePhanCa {
+        margin: 0;
+    }
+</style>
+@{    
+    BatDongSan.Models.HeThong.Sys_User user = new BatDongSan.Models.HeThong.Sys_User();
+    if (Session["User"] != null)
+    {
+        user = (BatDongSan.Models.HeThong.Sys_User)Session["User"];
+    }
+    bool flagXuLy = false;
+    if ((Model.Duyet == null || Model.Duyet.tinhTrang == 0) && Model.MaNhanVien == user.manv)
+    {
+        flagXuLy = true;
+    }
+    else if (Model.Duyet != null && (Model.Duyet.maBuocDuyet != "DTN" && Model.Duyet.maBuocDuyet != "DD") && Model.Duyet.nguoiDuyet.maNhanVien == user.manv)
+    {
+        flagXuLy = true;
+    }
+}
+<form method="post" id="form-submit" enctype="multipart/form-data">
+    <fieldset>
+        <legend style="display: inline">Bảng lương công nhân xây dựng</legend>
+        <table class="table table-striped table-hover table-condensed TableMobileChild">
+            <tr>
+                <td class="tdtitle">Mã phiếu
+                </td>
+                <td class="setTdDestok">
+                    @Html.DisplayFor(model => model.MaPhieu, new { @class = "form-control" })
+                    @Html.HiddenFor(model => model.MaPhieu)
+                    <input type="hidden" id="url" value="@ViewBag.URL" />
+                    @Html.HiddenFor(m => m.MaQuiTrinhDuyet)
+                    <input type="hidden" id="tenBuocDuyet" value="@ViewBag.TenBuocDuyet " />
+                </td>
+                <td class="tdtitle">Tên nhân viên
+                </td>
+                <td>
+                    @Html.DisplayFor(model => model.TenNhanVien, new { @class = "form-control" })
+                </td>
+            </tr>
+            <tr>
+                <td class="tdtitle">Ngày lập</td>
+                <td>
+                    @string.Format("{0:dd/MM/yyyy}", Model.NgayLap)
+                </td>
+                <td class="tdtitle">Công trình</td>
+                <td>
+                    @if (flagXuLy == true)
+                    {
+                        @Html.DropDownList("maCongTrinh", ViewBag.PhongBans as SelectList, new { @class = "form-control", @style = "width:100%" })
+                    }
+                    else
+                    {
+                        @Model.TenCongTrinh
+                        @Html.Hidden("maCongTrinh", Model.MaCongTrinh)
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td class="tdtitle">Kỳ tính lương</td>
+                <td>
+                    @Model.TenKyTinhLuong
+                    @Html.Hidden("kyTinhLuong", Model.MaKyTinhLuong)
+                </td>
+                <td class="tdtitle">Tháng - Năm</td>
+                <td>
+                    <div style="display: flex; justify-content: left;">
+                        @Html.DropDownList("thangTinhLuong", ViewData["lstThang"] as SelectList, new { @class = "form-control", @style = "width:62px" })<span style="margin-left: 5px; margin-right: 5px"> - </span>
+                        @Html.DropDownList("namTinhLuong", ViewData["lstNam"] as SelectList, new { @class = "form-control", @style = "width:62px" })
+                    </div>
+                </td>
+            </tr>
+            <tr style="display: none">
+                <td class="tdtitle">Ngày bắt đầu tính</td>
+                <td>
+                    @if (flagXuLy == true)
+                    {
+                        @Html.TextBoxFor(model => model.NgayBatDauTinh, "{0: dd/MM/yyyy}", new { @class = "form-control datepicker" })
+                    }
+                    else
+                    {                          
+                        @Html.Hidden("NgayBatDauTinh", Model.NgayBatDauTinh)
+                        @String.Format("{0:dd/MM/yyyy}", Model.NgayBatDauTinh)
+                    }
+                </td>
+                <td class="tdtitle">Ngày kết thúc tính</td>
+                <td>
+                    @if (flagXuLy == true)
+                    {
+                        @Html.TextBoxFor(model => model.NgayKetThucTinh, "{0: dd/MM/yyyy}", new { @class = "form-control datepicker" })
+                    }
+                    else
+                    {                          
+                        @Html.Hidden("NgayKetThucTinh", Model.NgayKetThucTinh)
+                        @String.Format("{0:dd/MM/yyyy}", Model.NgayKetThucTinh)
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td class="tdtitle">Ghi chú
+                </td>
+                <td colspan="3">
+                    @Html.TextAreaFor(model => model.GhiChu, new { @class = "form-control" })
+                </td>
+            </tr>
+        </table>
+        <div class="form-group bs-callout bs-callout-info" style="overflow: hidden; margin-top: 10px">
+            <h4 class="col-md-12 tieudeGroup"><span>Danh sách công nhật</span>
+                @if (flagXuLy == true)
+                {
+                    <span style="float: right; font-size: 12px; text-decoration: underline;">
+                        <button type="button" class="btn btn-primary btn-sm" id="btnTinhLuong" style="border-radius: 0 4px 4px 0; height: 24px"><span class="glyphicon glyphicon-th-list" aria-hidden="true"></span>Tính lương</button>
+                    </span>
+                }
+            </h4>
+        </div>
+        <div id="container">
+            <div id="list_sanpham">
+                @{Html.RenderPartial("Partial_CongNhat");}
+            </div>
+        </div>
+        <div style="text-align: right; margin-bottom: 1px; margin-top: 9px;">
+            @if ((Model.Duyet == null || Model.Duyet.tinhTrang == 0) && Model.MaNhanVien == user.manv)
+            {
+                <button class="btn btn-info btnThemeSave btnSubmit" type="button"></button>
+                <button class="btn btn-info" type="button" id="btnGuiDuyet">Gửi duyệt </button>
+            }
+            else if (Model.Duyet != null && (Model.Duyet.maBuocDuyet != "DTN" && Model.Duyet.maBuocDuyet != "DD") && Model.Duyet.nguoiDuyet.maNhanVien == user.manv)
+            {                         
+                <button class="btn btn-info" type="button" id="btnDuyetPhieu">Duyệt phiếu này</button>
+                <button class="btn btn-info btnThemeSave btnSubmit" type="button"></button>
+                <button class="btn btn-info" type="button" id="btnTraLai">Trả lại</button>
+            }
+            <button class="btn btn-info" type="button" onclick="Print()"><i class="fa fa-file-excel-o" aria-hidden="true"></i>Excel bảng lương</button>
+            <button class="btn btn-info" type="button" onclick="PrintCN()"><i class="fa fa-file-excel-o" aria-hidden="true"></i>Excel công nhật</button>
+            <button class="btn btn-info" type="button" onclick="PrintHTMLCN()"><i class="fa fa-print" aria-hidden="true"></i>In công nhật</button>
+            <button class="btn btn-info" type="button" onclick="PrintHTMLBL()"><i class="fa fa-print" aria-hidden="true"></i>In bảng lương</button>
+            <button class="btn btn-info btnTroVe" type="button">Trở về </button>
+        </div>
+    </fieldset>
+</form>

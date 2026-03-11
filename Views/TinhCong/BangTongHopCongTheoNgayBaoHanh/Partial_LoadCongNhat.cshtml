@@ -1,0 +1,86 @@
+﻿@using BatDongSan.Models.NhanSu;
+@{
+    //  string[] parameters = TempData["Params"].ToString().Split(',');
+    int i = 1;
+    var listNV = ViewBag.ListNV as List<sp_NS_BangTongHopCongTheoNgayBaoHanh_TinhLaiResult>;
+}
+<div id="container">
+    <div id="content">
+        <table class="table table-striped table-hover table-condensed TableMobile ParSanPhamKhoMobile ShowCheckMoBile">
+            <thead>
+                <tr id="trtop">
+                    <th style="width: 30px;">STT
+                    </th>
+                    <th style="width: 150px;">Mã công nhân
+                    </th>
+                    <th style="width: 250px;">Tên công nhân
+                    </th>
+                    @*  <th style="width: 120px;">Giờ vào
+                    </th>
+                    <th style="width: 120px;">Giờ ra
+                    </th>
+                    <th style="width: 120px;">Số giờ chấm công
+                    </th>
+                    <th style="width: 120px;">Số giờ tăng ca
+                    </th>*@
+                    <th style="width: 35px" class="showMeCheck">
+                        <input type="checkbox" name="check-allCN" id="check-allCN">
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (listNV != null && listNV.Count > 0)
+                {
+                    foreach (var item in listNV)
+                    {                    
+                    <tr>
+                        <td style="text-align: center" class="sothutu">@item.rownumber</td>
+                        <td>@item.maCongNhat</td>
+                        <td>
+                            @item.tenCongNhan
+                            @Html.Hidden("MaCongNhanPopup", item.maCongNhat, new { @disabled = "disabled" })
+                            @Html.Hidden("TenCongNhanPopup", item.tenCongNhan, new { @disabled = "disabled" })
+                            @*  @Html.Hidden("GioBatDauPopup", item.gioBatDau, new { @disabled = "disabled" })
+                            @Html.Hidden("GioKetThucPopup", item.gioKetThuc, new { @disabled = "disabled" })
+                            @Html.Hidden("SoGioChamCongTinhPopup", item.soGioChamCongTinh, new { @disabled = "disabled" })
+                            @Html.Hidden("SoGioChamCongTangCaTinhPopup", item.soGioChamCongTangCaTinh, new { @disabled = "disabled" })
+                            @Html.Hidden("SoGioChamCongTTPopup", item.soGioChamCongTT, new { @disabled = "disabled" })
+                            @Html.Hidden("SoGioTangCaThucTePopup", item.soGioTangCaThucTe, new { @disabled = "disabled" })
+                            @Html.Hidden("MaCongTrinhPopup", item.maCongTrinh, new { @disabled = "disabled" })                            
+                             @Html.Hidden("SoGioCongChuanPopup", item.soGioCongChuan, new { @disabled = "disabled" })*@
+                        </td>
+                        @* <td>@item.gioBatDau</td>
+                        <td>@item.gioKetThuc</td>
+                        <td style="text-align: right">
+                            @item.soGioChamCongTinh
+
+                        </td>
+                        <td style="text-align: right">
+                            @item.soGioChamCongTangCaTinh
+                        </td>*@
+                        <td style="text-align: center">
+                            <input type="checkbox" class="sanphamcb" name="ChekChonCN" value="@item.maCongNhat" />
+                        </td>
+                    </tr>   
+                        i++;
+                    }
+                }
+            </tbody>
+        </table>
+        @* <div>
+            Trang @Model.PageNumber của @Model.PageCount / @ViewBag.Count
+        </div>*@
+    </div>
+    @* <div class="form-group">
+        <ul class="pagination">
+            @Html.Raw(Ajax.Pager(new AjaxOptions { UpdateTargetId = "congNhat-panel", OnBegin = "beginPagingCN", OnSuccess = "successPagingCN", OnFailure = "failurePaging" }, Model.PageSize, Model.PageNumber, Model.TotalItemCount,
+            new
+            {
+                controller = "BangTongHopCongTheoNgayBaoHanh",
+                action = "LoadDanhSachCongNhat",
+                qSearch = parameters[0],
+                ngayChamCong = parameters[1]
+            }))
+        </ul>
+    </div>*@
+</div>

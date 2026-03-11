@@ -1,0 +1,272 @@
+﻿@using BatDongSan.Models.NhanSu;
+@model NhanVienModel
+@{
+    ViewBag.Title = "Thông tin nhân viên";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int i = 1, count = 1;
+    var listBangCap = ViewBag.listBangCap as List<tbl_NS_NhanVien_BangCap>;
+    var thongTinLuong = ViewBag.thongTinLuong as tbl_NS_Luong2019;
+    var hinhA = Model.maNhanVien + ".jpg";
+}
+<link rel="stylesheet" href="~/Content/bootstrap-datetimepicker.min.css" />
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/Scripts/vi.js"></script>
+<script src="~/Scripts/bootstrap-datetimepicker.min.js"></script>
+<script src="~/Scripts/autoNumeric.js"></script>
+<script src="~/Scripts/batdongsan.uploadfile.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/additional-methods.min.js"></script>
+<script src="~/Scripts/autoNumeric.js"></script>
+<script src="~/Scripts/batdongsan.validate.js"></script>
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/Scripts/vi.js"></script>
+<script src="~/Scripts/bootstrap-datetimepicker.min.js"></script>
+<link rel="stylesheet" href="~/Content/bootstrap-datetimepicker.min.css" />
+<link rel="stylesheet" href="~/Content/summernote/summernote.css" />
+<script src="~/Content/summernote/summernote.js"></script>
+<script>
+    $(document).ready(function () {
+        $(".numberinput").autoNumeric('init', { mDec: 0, mNum: 3, lZero: 'deny', aSep: ',', aDec: '.', pSign: 's', vMin: '0' });
+        $("#btnCapNhat").click(function () {
+            var flag = true;
+            if ($("#soCMNDUpdate").val() == "") {
+                $("#soCMNDUpdate").addClass("error").attr("title", "Vui lòng nhập số CMND.");
+                $("#soCMNDUpdate").focus(function () {
+                    $("#soCMNDUpdate").removeClass("error");
+                })
+                flag = false;
+            }
+
+            if ($("#soDTUpdate").val() == "") {
+                $("#soDTUpdate").addClass("error").attr("title", "Vui lòng nhập số điện thoại.");
+                $("#soDTUpdate").focus(function () {
+                    $("#soDTUpdate").removeClass("error");
+                })
+                flag = false;
+            }
+
+            if ($("#soTheBHYTUpdate").val() == "") {
+                $("#soTheBHYTUpdate").addClass("error").attr("title", "Vui lòng nhập số thẻ bảo hiểm y tế.");
+                $("#soTheBHYTUpdate").focus(function () {
+                    $("#soTheBHYTUpdate").removeClass("error");
+                })
+                flag = false;
+            }
+
+
+            if (flag == true) {
+                $.ajax({
+                    type: "POST",
+                    url: "/NhanVien/UpdateThongTinMoi",
+                    data: {
+                        soCMND: $("#soCMNDUpdate").val(), soDTUpdate: $("#soDTUpdate").val(), soTheBHYTUpdate: $("#soTheBHYTUpdate").val(), ghiChuUpdate: $("#ghiChuUpdate").val()
+                    },
+                    error: function () {
+                        alert("Error");
+                        return false;
+                    },
+                    success: function (result) {
+                        if (result == "") {
+                            Alert.success('Bạn đã cập nhật thông tin thành công', 'Thông báo', { displayDuration: 2000 });
+                        }
+                        else {
+
+                        }
+                    }
+                });
+            }
+        });
+    });
+</script>
+
+
+<fieldset class="removeBorderFieldset">
+    <div style="max-width: 900px; clear: both; float: none; margin: 10px auto; display: block; box-shadow: 2px 2px 2px #ccc; box-sizing: border-box; padding: 10px;">
+        <div class="" style="width: 100%; clear: both; float: none; margin-bottom: 10px; position: relative;">
+            <span style="position: absolute; right: 9px; top: 10px; padding: 3px; border-radius: 3px; background: #fff;">
+                <img class="imgSmall" accept="image/*" onerror="imgError(this);" src="/UploadFiles/QLNV/@hinhA" style="width: 30px;height: auto;">
+            </span>
+
+            <ul style="font-size: 20px; text-align: center; margin: 0px; padding: 0px;">
+                <li style="display: block; clear: both; float: none; padding: 8px; font-size: 25px; background: #a1e8c4; border-radius: 2px; box-shadow: 0px 3px 0px #eee; text-transform: uppercase; text-shadow: 1px 3px #ccc; margin-bottom: 0px; padding-bottom: 0px;">Nhân viên
+                    <div style="text-align: center; font-size: 17px; padding: 5px; color: #ef2f15;">@Model.ho @Model.ten</div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="form-group bs-callout-info " style="padding: 5px; border: 1px solid #eee; border-left-width: 5px; border-radius: 3px; border-left-color: #1b809e; overflow: hidden; margin: 10px 0px;">
+            <h4 class="col-md-12" style="margin: 0px; padding: 3px; color: #ff0000 !important; font-weight: bold; font-size: 15px; text-transform: capitalize; color: #1b809e">Thông tin cơ bản<span style="color: red; font-style: italic"></span></h4>
+        </div>
+        <table class="table table-hover table-striped table-condensed TableMobileChild" style="position: relative; width: 100%">
+            <tbody>
+
+                <tr>
+                    <td class="tdtitle">Ngày tháng năm sinh</td>
+                    <td>@String.Format("{0: dd/MM/yyyy}", Model.ngaySinh)
+                    </td>
+                    <td class="tdtitle">Nơi sinh</td>
+                    <td>@Model.noiSinh</td>
+                </tr>
+                <tr>
+                    <td class="tdtitle">Số CMND</td>
+                    <td>
+                        @Model.CMNDSo
+                    </td>
+                    <td class="tdtitle">Ngày cấp</td>
+                    <td>@String.Format("{0: dd/MM/yyyy}", Model.CMNDNgayCap)</td>
+                </tr>
+
+                <tr>
+                    <td class="tdtitle">Nơi cấp</td>
+                    <td colspan="3">@Model.CMNDNoiCap
+                    </td>
+
+
+                </tr>
+                <tr>
+                    <td class="tdtitle">Địa chỉ thường trú<br>
+                    </td>
+                    <td colspan="3">@Model.thuongTruTenDuong
+                    </td>
+
+
+                </tr>
+                <tr>
+                    <td class="tdtitle">Địa chỉ tạm trú<br>
+                    </td>
+                    <td colspan="3">@Model.tamTruTenDuong
+                    </td>
+
+
+                </tr>
+                <tr>
+                    <td class="tdtitle">Mã nhân viên</td>
+                    <td>@Model.maNhanVien
+                    </td>
+                    <td class="tdtitle">Mã chấm công</td>
+                    <td>@Model.maChamCong</td>
+                </tr>
+                <tr>
+                    <td class="tdtitle">Phòng ban</td>
+                    <td>@Model.tenPhongBan<span style="color: red; font-style: italic"></span>
+                    </td>
+                    <td class="tdtitle">Chức danh</td>
+                    <td>@Model.tenChucDanh
+                    </td>
+
+                </tr>
+
+                <tr>
+                    <td class="tdtitle">Ngày bắt đầu làm việc</td>
+                    <td>@String.Format("{0: dd/MM/yyyy}", Model.ngayVaoLam)</td>
+                    <td class="tdtitle">Số tài khoản</td>
+                    <td>@Model.soTaiKhoan</td>
+                </tr>
+
+                <tr>
+                    <td class="tdtitle">Số điện thoại</td>
+                    <td>@Model.phoneNumber1</td>
+
+                    <td class="tdtitle">Email cá nhân</td>
+                    <td>@Model.email</td>
+
+                </tr>
+
+            </tbody>
+        </table>
+
+
+
+        <div class="form-group bs-callout-info " style="padding: 5px; border: 1px solid #eee; border-left-width: 5px; border-radius: 3px; border-left-color: #1b809e; overflow: hidden; margin: 10px 0px;">
+            <h4 class="col-md-12" style="margin: 0px; padding: 3px; color: #ff0000 !important; font-weight: bold; font-size: 15px; text-transform: capitalize; color: #1b809e">Thông tin lương</h4>
+        </div>
+        <table class="table table-hover table-striped table-condensed tableThemeCustome TableMobileChild" style="position: relative; width: 100%">
+            <tbody>
+                <tr>
+                    <td class="tdtitle">Số người phụ thuộc</td>
+                    <td colspan="3">@{
+                        if (Model.quanHeGiaDinhs != null && Model.quanHeGiaDinhs.Count > 0)
+                        {
+                        <table class="table table-hover table-striped table-condensed TableMobile IndexQuanHeProfile" style="position: relative; width: 100%">
+                            <thead>
+                                <tr>
+                                    <th>STT</th>
+                                    <th>Tên người quan hệ</th>
+                                    <th>Mối quan hệ</th>
+                                </tr>
+                            </thead>
+                            @foreach (var item in Model.quanHeGiaDinhs)
+                            {
+                                <tr>
+                                    <td>@count</td>
+                                    <td style="text-align: left">@item.tenNguoiQuanHe</td>
+                                    <td style="text-align: left">@item.tenLoaiQuanHe</td>
+
+                                </tr> 
+                                count++;
+                            }
+                        </table>
+                        }}
+                    </td>
+
+                </tr>
+
+               @* <tr>
+                    @if (thongTinLuong.tongLuong != null)
+                    {
+                        <td class="tdtitle">Lương được điều chỉnh</td>
+                        <td class="numberinput">@thongTinLuong.tongLuong</td>
+                        <td class="tdtitle">Ghi chú</td>
+                        <td>@thongTinLuong.ghiChu</td>
+                    }
+                    else
+                    {
+<td class="tdtitle">Lương được điều chỉnh</td>
+                        <td class="" colspan="3">Chưa được điều chỉnh lương vì chưa đủ thâm niên công tác 1 năm tại công ty</td>
+                    }
+                </tr>*@
+            </tbody>
+        </table>
+        <div class="form-group bs-callout-info " style="padding: 5px; border: 1px solid #eee; border-left-width: 5px; border-radius: 3px; border-left-color: #1b809e; overflow: hidden; margin: 10px 0px;">
+            <h4 class="col-md-12" style="margin: 0px; padding: 3px; color: #ff0000 !important; font-weight: bold; font-size: 15px; text-transform: capitalize; color: #1b809e">Thông tin update<span style="color: red; font-style: italic"></span></h4>
+        </div>
+        <table class="table table-hover table-striped table-condensed TableMobileChild" style="position: relative; width: 100%">
+            <tbody>
+
+                <tr>
+                    <td class="tdtitle">Họ tên</td>
+                    <td>@Model.hoVaTen
+                    </td>
+                    <td class="tdtitle">Số CMND/CCCD</td>
+                    <td>@Html.TextBox("soCMNDUpdate", Model.SoCMNDUpdate, new { @class = "form-control" })</td>
+                </tr>
+                <tr>
+                    <td class="tdtitle">Số điện thoại</td>
+                    <td>
+                        @Html.TextBox("soDTUpdate", Model.SoDTUpdate, new { @class = "form-control" })
+                    </td>
+                    <td class="tdtitle">10 số cuối thẻ BHYT (số xổ BHXH)</td>
+                    <td>
+                        @Html.TextBox("soTheBHYTUpdate", Model.SoTheBHYTUpdate, new { @class = "form-control" })
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="tdtitle">Ghi chú</td>
+                    <td colspan="3">
+                        @Html.TextArea("ghiChuUpdate", Model.GhiChuUpdate, new { @class = "form-control" })
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+        <div style="text-align: right; margin-top: 5px;">
+            <button class="btn btn-info" id="btnCapNhat" type="button">Lưu </button>
+        </div>
+    </div>
+    <table class="">
+    </table>
+
+</fieldset>
+
+

@@ -1,0 +1,66 @@
+﻿@{
+    var luuVetDatas = ViewBag.luuVetData as List<BatDongSan.Models.QLSuatAn.LuuVet.sp_SA_BC_ThongKeSuatAnChiTiet_PhieuDangKyResult>;
+    var nhanVienTatCaCongTys = ViewBag.nhanVienTatCaCongTys as List<BatDongSan.Models.NhanSu.NhanVienModel>;
+    int page_ = Convert.ToInt32(ViewData["page"]);
+    int total_ = Convert.ToInt32(ViewData["total"]);
+    int i = 1;
+}
+
+
+@if (luuVetDatas != null && luuVetDatas.Count() > 0)
+{
+    foreach (var item in luuVetDatas)
+    {
+    <tr>
+        <td style="text-align: center">@(i++)</td>
+
+        <td style="text-align: left">@item.maNhanVien</td>
+        <td style="text-align: left">@item.tenNhanVien</td>
+        <td style="text-align: left">@item.tenPhongBan</td>
+        <td style="text-align: left">@item.maCongTy</td>
+        <td style="text-align: center">@string.Format("{0:dd/MM/yyyy hh:mm:ss}", item.ngayDangKy)</td>
+        <td style="text-align: left">@item.tenCuaHang</td>
+        <td>@(item.nguoiLap + " - " + item.tenNguoiLap)</td>
+    </tr>
+    }
+}
+<tr>
+    <td colspan="10" align="left" class="clrBeforeMobile clrBackTdMobile">
+        @{
+                
+            if (page_ > 1)
+            {
+        
+            <a class="pageFirst" href="javascript:void(0)" onclick="javascript:OnCriteria(1);">First</a> <a class="pagePrevious" href="javascript:void(0)" onclick="javascript:OnCriteria(@(page_ - 1));">
+                Previous</a>
+       
+            }
+
+
+            if (page_ - 2 >= 1)
+            { 
+            <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteria(@(page_ - 2));">
+                @(page_ - 2) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteria(@(page_ - 1));">
+                    @(page_ - 1) </a>
+            } <span class="pageActive">@page_</span>
+            if (page_ + 2 <= total_)
+            { 
+            <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteria(@(page_ + 1) );">
+                @(page_ + 1) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteria(@(page_ + 2));">
+                    @(page_ + 2) </a>
+            }
+
+            if (page_ < total_)
+            { 
+        
+            <a class="pageNext" href="javascript:void(0)" onclick="javascript:OnCriteria(@(page_ + 1));">Next</a> <a class="pageLast" href="javascript:void(0)" onclick="javascript:OnCriteria(@total_);">
+                Last</a>
+        
+            }
+            <span class="clrFullMobile"><span>Số trang :</span><strong>@total_</strong></span>
+            <span class="clrFullMobile"><span>Tổng số dòng :</span><strong>@ViewBag.totalRow</strong></span>
+        }
+    </td>
+
+</tr>
+

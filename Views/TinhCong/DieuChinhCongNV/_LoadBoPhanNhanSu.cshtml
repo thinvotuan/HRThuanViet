@@ -1,0 +1,151 @@
+﻿@using BatDongSan.Models.NhanSu
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+   
+   
+}
+<input type="hidden" value="@ViewBag.btnDuyet" name="btnDuyet" id="btnDuyet" />
+@{
+                                
+    int stt = 1;
+    int page_ = Convert.ToInt32(ViewBag.page);
+    int total_ = Convert.ToInt32(ViewBag.total);
+
+    var ls = ViewData["lsDanhSach"] as List<sp_NS_BangDieuChinhCong_NhanSuResult>;
+
+    foreach (var item in ls.ToList())
+    {
+
+        string maNVString = "NV_" + item.maNhanVien + "_" + item.thang;
+    <tr  class="@maNVString">
+
+        <td style="text-align: center" rowspan="2">
+            @(stt++)
+        </td>
+
+        <td attrMNV="@item.maNhanVien" attrThang="@item.thang" attrNam="@item.nam" class="xemBangChiTietCong"><a style="color:#519ee5" href="@Url.Action("Details", "NhanVien", new { id = item.maNhanVien })">@item.maNhanVien</a>
+            <br />
+            <i class="fa fa-user" aria-hidden="true"></i>@item.hoTen
+            <div class="clsXCT"><i class="fa fa-sort-desc"></i>Xem chi tiết</div>
+        </td>
+
+
+        <td style="text-align: center">@item.congChuan</td>
+        <td style="text-align: center"><b>@item.tongCong</b></td>
+
+       
+        <td style="text-align: right">
+            <div class="numberinputNega">@item.tongcongDCNhanVien</div>
+        </td>
+        <td style="text-align: right">
+            <div class="numberinputNega">@item.tongcongDCQuanLy</div>
+        </td>
+        <td style="text-align: center">
+
+            <i class="fa fa-check" aria-hidden="true" style="color: #3198a3; font-size: 15px;"></i>
+
+
+        </td>
+        <td style="text-align: center">
+            @if (item.xacNhanQuanLy == 1)
+            { 
+                <span><i class="fa fa-check" aria-hidden="true" style="color: #3198a3; font-size: 15px;"></i></span>
+            }
+            else
+            { 
+                <span><i class="fa fa-spinner" aria-hidden="true"></i></span>
+            }
+        </td>
+        <td style="text-align: center">
+            @{
+            if (item.xacNhanNhanSu == 0 || item.xacNhanNhanSu == null)
+            {
+                <input name="checkeds" type="checkbox" value="@item.maNhanVien" checked="checked"/>                
+@*<button class="btn btn-info GuiDuyet" type="button" attrThang="@item.thang" attrMaNV="@item.maNhanVien" attrHoTen="@item.hoTen"><i class="fa fa-paper-plane"></i>Xác nhận</button>*@
+                
+            }
+            else
+            {
+                <i class="fa fa-check" aria-hidden="true" style="color: #3198a3; font-size: 15px;"></i> 
+            }
+            }
+
+        </td>
+        @*<td style="text-align:left">@item.ghiChu</td>*@
+
+
+
+
+
+
+    </tr>
+    <tr class="@maNVString">
+        <td style="text-align: left" colspan="9">
+            @{
+            if (item.xacNhanNhanVien == 0 || item.xacNhanNhanVien == null)
+            {    
+                <textarea class="textLyDo" attrthang="@item.thang" placeholder="Nhập lý do điều chỉnh">@item.lyDoNhanVien</textarea>
+            }
+            else
+            {
+                <div class="lblNhanVien"><span>@item.hoTen </span>: @item.lyDoNhanVien</div>
+            }
+            }
+            @if (!string.IsNullOrWhiteSpace(item.lyDoQuanLy))
+            {
+                <div class="lblCapQuanLy"><span>@item.HoTenQL </span>: @item.lyDoQuanLy</div>
+                
+            }
+        </td>
+
+    </tr>                       
+     <tr class="@maNVString loadChiTietNV">
+        <td colspan="2"></td>
+        <td colspan="8" class="loadTD"></td>
+    </tr>  
+      
+    
+                           
+    
+    }
+}
+
+<tr>
+    <td colspan="12" align="left">
+        @{
+                
+            if (page_ > 1)
+            {
+        
+            <a class="pageFirst" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(1);">First</a> <a class="pagePrevious" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ - 1));">
+                Previous</a>
+       
+            }
+
+
+            if (page_ - 2 >= 1)
+            { 
+            <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ - 2));">
+                @(page_ - 2) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ - 1));">
+                    @(page_ - 1) </a>
+            } <span class="pageActive">@page_</span>
+            if (page_ + 2 <= total_)
+            { 
+            <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ + 1) );">
+                @(page_ + 1) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ + 2));">
+                    @(page_ + 2) </a>
+            }
+
+            if (page_ < total_)
+            { 
+        
+            <a class="pageNext" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ + 1));">Next</a> <a class="pageLast" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@total_);">
+                Last</a>
+        
+            }
+        
+            <span>Tổng số dòng :</span><strong>@ViewBag.totalRow</strong>
+        }
+    </td>
+</tr>

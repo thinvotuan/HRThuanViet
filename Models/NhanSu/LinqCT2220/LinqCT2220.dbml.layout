@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.625" name="LinqCT2220">
+  <DataContextMoniker Name="/LinqCT2220DataContext" />
+  <nestedChildShapes>
+    <classShape Id="687c7fa0-3946-4744-be6e-4f9536a32ea7" absoluteBounds="8.375, 3, 2, 5.4246240234375">
+      <DataClassMoniker Name="/LinqCT2220DataContext/tbl_DeNghiChiLuongChiTiet" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d73ebe22-e41a-4cc9-b2b4-6faf7b217a0a" absoluteBounds="8.39, 3.46, 1.9700000000000002, 4.8646240234375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0d8557af-ea6b-475b-910f-16c8fb23a6d1" absoluteBounds="4.5, 3, 2, 4.4631168619791666">
+      <DataClassMoniker Name="/LinqCT2220DataContext/tbl_DeNghiChiLuong" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c1b58ac6-981f-4779-9059-90ef6e3768b5" absoluteBounds="4.515, 3.46, 1.9700000000000002, 3.903116861979167" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(6.5 : 5.23155843098958); (8.375 : 5.23155843098958)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/LinqCT2220DataContext/tbl_DeNghiChiLuong/tbl_DeNghiChiLuong_tbl_DeNghiChiLuongChiTiet" />
+      <nodes>
+        <classShapeMoniker Id="0d8557af-ea6b-475b-910f-16c8fb23a6d1" />
+        <classShapeMoniker Id="687c7fa0-3946-4744-be6e-4f9536a32ea7" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

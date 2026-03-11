@@ -1,0 +1,100 @@
+﻿@using BatDongSan.Models.NhanSu;
+@{
+    int i = 1;
+    int page_ = Convert.ToInt32(ViewBag.page);
+    int total_ = Convert.ToInt32(ViewBag.total);
+
+    BatDongSan.Models.HeThong.Sys_User user1 = new BatDongSan.Models.HeThong.Sys_User();
+    if (Session["User"] != null)
+    {
+        user1 = (BatDongSan.Models.HeThong.Sys_User)Session["User"];
+    }
+}
+
+@*<table class="table table-striped table-hover table-condensed" id="maintable">*@
+<table class="table table-striped table-hover table-condensed  TableMobile IndexNhanVienPNP" id="tbl-users">
+    <thead>
+        <tr id="trtop">
+            <th style="text-align: center">STT</th>
+            <th style="text-align: center">Công nhân</th>
+            <th style="text-align: center">Ngày quét</th>
+            <th style="text-align: center">Giờ quét</th>
+            <th style="text-align: center">Tên ngày</th>
+            <th style="text-align: center">Loại vào ra</th>
+        </tr>
+    </thead>
+    <tbody id="load">
+        @{
+            var ls = ViewData["lsDanhSach"] as List<sp_NS_BangChiTietChamCongVaoRa_BHResult>;
+        }
+        @if (ls != null && ls.Count > 0)
+        {
+            foreach (var item in ls)
+            {
+            <tr>
+                <td style="text-align: center">@i</td>
+                <td><span style="color: #519ee5">@item.maCongNhat</span>
+                    <br />
+                    <i class="fa fa-user" aria-hidden="true"></i>@item.tenCongNhan
+                    <br />
+                    <i class="fa fa-barcode" aria-hidden="true"></i>@item.maMayChamCong
+                </td>
+                <td style="text-align: center">@String.Format("{0:dd/MM/yyyy}", item.ngayQuet)</td>
+                <td style="text-align: center">@item.gioQuet</td>
+                <td style="text-align: center">@item.tenThu</td>
+                <td style="text-align: center">
+                    @item.loaiVaoRa
+                </td>
+            </tr> 
+                i++;
+            }
+        }
+        <tr>
+            <td colspan="6" style="text-align: left" class="clrBeforeMobile">
+                @{
+                
+                    if (page_ > 1)
+                    {
+        
+                    <a class="pageFirst" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(1);">First</a> <a class="pagePrevious" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ - 1));">
+                Previous</a>
+       
+                    }
+
+
+                    if (page_ - 2 >= 1)
+                    { 
+                    <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ - 2));">
+                        @(page_ - 2) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ - 1));">
+                            @(page_ - 1) </a>
+                    } <span class="pageActive">@page_</span>
+                    if (page_ + 2 <= total_)
+                    { 
+                    <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ + 1) );">
+                        @(page_ + 1) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ + 2));">
+                            @(page_ + 2) </a>
+                    }
+
+                    if (page_ < total_)
+                    { 
+        
+                    <a class="pageNext" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ + 1));">Next</a> <a class="pageLast" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@total_);">
+                Last</a>
+        
+                    }
+        
+                    <span>Tổng số dòng :</span><strong>@ViewBag.totalRow</strong>
+                }
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+@*<div>
+    Trang @Model.PageNumber của @Model.PageCount / @ViewBag.Count
+</div>
+<div>
+    <ul class="pagination">
+        @Html.Raw(Ajax.Pager(new AjaxOptions { UpdateTargetId = "content", OnBegin = "beginPaging", OnSuccess = "successPaging", OnFailure = "failurePaging" }, Model.PageSize, Model.PageNumber, Model.TotalItemCount, new { controller = "PhanCaCongNhan", action = "Index", qSearch = ViewBag.Search }))
+    </ul>
+</div>*@

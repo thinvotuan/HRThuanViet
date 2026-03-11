@@ -1,0 +1,68 @@
+﻿@using BatDongSan.Models.DanhMuc;
+
+<table class="table table-striped table-hover table-condensed" id="maintable">
+    <thead>
+        <tr>
+            <th style="text-align: center; width: 45px">STT</th>
+            <th style="width: 90px">Mã máy</th>
+            <th style="width: 120px">Tên máy</th>
+            <th style="width: 120px">Tên công trường</th>
+            <th style="width: 60px">Trạng thái</th>
+            <th style="width: 200px">Ghi chú</th>
+            <th style="width: 100px">
+                <button data-toggle="modal" data-target="#customModal" type="button" id="btnAddMCC" class="btn btn-primary btn-xs">
+                    <span class="glyphicon glyphicon-plus"></span>
+                </button>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @{   
+            var danhSach = ViewData["lsDanhSach"] as List<sp_DanhSachMayChamCong_IndexResult>;
+            if (danhSach != null)
+            {
+                int stt = 1;
+                foreach (var data in danhSach)
+                {                            
+            <tr>
+                <td style="text-align: center">
+                    @stt
+                </td>
+                <td style="text-align: left">
+                    <span style="color: blue; font-weight: bold;">@data.maMay</span>
+                    <br />
+                    <i class="fa fa-user" aria-hidden="true"></i>@data.hoTenNL
+                </td>
+                <td style="text-align: left">
+                    @data.tenMay
+                </td>
+                <td></td>
+                @*  <td>
+
+                    @if ((data.trangThai ?? true) == true)
+                    {
+                        <input type="checkbox" checked="checked" id="isSuDung@(data.maMay)" name="isSuDung" value="@data.maMay" />
+                    }
+                    else
+                    {
+                        <input type="checkbox" id="isSuDung@(data.maMay)" name="isSuDung" value="@data.maMay" />
+                    }
+                </td>*@
+                <td style="text-align: center">@Html.CheckBox("trangThaiSuDung", data.trangThai == true ? true : false, new { @style = "pointer-events: none;" })</td>
+                <td style="text-align: left">
+                    @data.ghiChu
+                </td>
+                <td style="text-align: center;">
+                    <a  data-toggle="modal" data-target="#customModal"  onclick="CapNhatMayChamCong('@data.maMay')" title ="Sửa máy chấm công"><i class="fa fa-pencil-square-o" style="font-size: 30px; color: orange;" aria-hidden="true">|</i></a>
+                    <a class="btnDelete" alt="@data.maMay" title ="Xoá máy chấm công"><i class="fa fa-trash" style="font-size: 30px; color: red; cursor: pointer;" aria-hidden="true"></i></a>
+                </td>
+
+            </tr>
+                    stt++;
+                }
+            }                           
+        }
+
+    </tbody>
+
+</table>

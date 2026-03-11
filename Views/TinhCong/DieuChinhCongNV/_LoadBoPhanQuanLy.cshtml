@@ -1,0 +1,273 @@
+﻿@using BatDongSan.Models.NhanSu
+@model tbl_NS_BangTongHopCongThang_CauHinh
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+   
+   
+}
+<input type="hidden" value="@ViewBag.btnDuyet" name="btnDuyet" id="btnDuyet" />
+@{
+                                
+    int stt = 1;
+    int page_ = Convert.ToInt32(ViewBag.page);
+    int total_ = Convert.ToInt32(ViewBag.total);
+    string flash = ViewBag.flash;
+    var ls = ViewData["lsDanhSach"] as List<sp_NS_BangDieuChinhCong_BoPhanResult>;
+
+    foreach (var item in ls.ToList())
+    {
+
+        if (flash == "true" && Model.thang == item.thang && Model.nam == item.nam)
+        {
+            string maNVString = "NV_" + item.maNhanVien + "_" + item.thang;
+    <tr class="@maNVString">
+
+        <td style="text-align: center" rowspan="2">
+            @(stt++)
+        </td>
+
+        <td  attrMNV="@item.maNhanVien" attrThang="@item.thang" attrNam="@item.nam" class="xemBangChiTietCong">@item.maNhanVien
+            <br />
+            <i class="fa fa-user" aria-hidden="true"></i>@item.hoTen
+            <div class="clsXCT"><i class="fa fa-sort-desc"></i>Xem chi tiết</div>
+        </td>
+
+
+        <td style="text-align: center">@item.congChuan</td>
+        <td style="text-align: center"><b>@item.tongCong</b></td>
+        @* <td style="max-width:100px; text-align:right">
+          
+                @item.congDieuChinh
+        
+
+        </td>*@
+        <td style="text-align: left">
+            <div class="tongCongSauKhiDC" style="text-align: center">@item.tongcongDCNhanVien</div>
+        </td>
+        <td style="text-align: left">
+            @item.lyDoNhanVien
+        </td>
+        @*<td style="text-align: center">
+          
+                <i class="fa fa-check" aria-hidden="true" style="color: #3198a3; font-size: 15px;"></i> 
+      
+
+        </td>*@
+        <td>
+            @{
+            if (item.xacNhanQuanLy == 0 || item.xacNhanQuanLy == null)
+            {
+                <input type="text" value="@item.tongcongDCQuanLy" class="txttongCongQuanLy numberinputNega" attrMaNV="@item.maNhanVien" placeholder="" style="text-align:right"/>
+            }
+            else
+            {
+                <div class="numberinputNega" style="text-align: right">@item.tongcongDCQuanLy</div>
+        
+            }
+            }
+        </td>
+        <td style="text-align: center">
+
+            <i class="fa fa-check" aria-hidden="true" style="color: #3198a3; font-size: 15px;"></i>
+
+
+        </td>
+        <td style="text-align: center">
+            @{
+            if (item.xacNhanQuanLy == 0 || item.xacNhanQuanLy == null)
+            {
+                <input name="checkeds" type="checkbox" value="@item.maNhanVien" checked="checked"/>                
+@*<button class="btn btn-info GuiDuyet" type="button" attrThang="@item.thang" attrMaNV="@item.maNhanVien" attrHoTen="@item.hoTen"><i class="fa fa-paper-plane"></i>Xác nhận</button>*@
+                
+            }
+            else
+            {
+                <i class="fa fa-check" aria-hidden="true" style="color: #3198a3; font-size: 15px;"></i> 
+            }
+            }
+        </td>
+        <td style="text-align: center">
+            @{
+            if (item.xacNhanNhanSu == 0 || item.xacNhanNhanSu == null)
+            {
+                 <span><i class="fa fa-spinner" aria-hidden="true"></i></span>
+                
+            }
+            else
+            {
+                <i class="fa fa-check" aria-hidden="true" style="color: #3198a3; font-size: 15px;"></i> 
+            }
+            }
+           
+        </td>
+        @*<td style="text-align:left">@item.ghiChu</td>*@
+
+
+
+
+
+
+    </tr>
+    <tr  class="@maNVString">
+        <td style="text-align: left" colspan="9">
+            @{
+            if (item.xacNhanQuanLy == 0 || item.xacNhanQuanLy == null)
+            { 
+                <textarea class="textLyDo" attrMaNV="@item.maNhanVien" placeholder="Lý do cấp quản lý điều chỉnh">@item.lyDoQuanLy</textarea>
+            }
+            else
+            {
+                <div class="lblCapQuanLy"><span>@item.HoTenQL </span>: @item.lyDoQuanLy</div>
+            }
+            }
+
+
+        </td>
+
+    </tr>       
+    <tr class="@maNVString loadChiTietNV">
+        <td colspan="2"></td>
+        <td colspan="8" class="loadTD"></td>
+    </tr>   
+        }
+        else
+        {
+            string maNVString = "NV_" + item.maNhanVien + "_" + item.thang;
+            <tr class="@maNVString">
+
+        <td style="text-align: center" rowspan="2">
+            @(stt++)
+        </td>
+
+        <td  attrMNV="@item.maNhanVien" attrThang="@item.thang" attrNam="@item.nam" class="xemBangChiTietCong">@item.maNhanVien
+            <br />
+            <i class="fa fa-user" aria-hidden="true"></i>@item.hoTen
+            <div class="clsXCT"><i class="fa fa-sort-desc"></i>Xem chi tiết</div>
+        </td>
+
+
+        <td style="text-align: center">@item.congChuan</td>
+        <td style="text-align: center"><b>@item.tongCong</b></td>
+        @* <td style="max-width:100px; text-align:right">
+          
+                @item.congDieuChinh
+        
+
+        </td>*@
+        <td style="text-align: left">
+            @item.tongcongDCNhanVien
+        </td>
+        <td style="text-align: left">
+            @item.lyDoNhanVien
+        </td>
+     
+        <td>
+            @{
+            if (item.xacNhanQuanLy == 0 || item.xacNhanQuanLy == null)
+            {
+            }
+            else
+            {
+                <div class="numberinputNega" style="text-align: right">@item.tongcongDCQuanLy</div>
+        
+            }
+            }
+        </td>
+        <td style="text-align: center">
+
+            <i class="fa fa-check" aria-hidden="true" style="color: #3198a3; font-size: 15px;"></i>
+
+
+        </td>
+        <td style="text-align: center">
+            @{
+            if (item.xacNhanQuanLy == 0 || item.xacNhanQuanLy == null)
+            {
+                          
+            }
+            else
+            {
+                <i class="fa fa-check" aria-hidden="true" style="color: #3198a3; font-size: 15px;"></i> 
+            }
+            }
+        </td>
+        <td style="text-align: center">
+            <span><i class="fa fa-spinner" aria-hidden="true"></i></span>
+        </td>
+        @*<td style="text-align:left">@item.ghiChu</td>*@
+
+
+
+
+
+
+    </tr>
+    <tr class="@maNVString">
+        <td style="text-align: left" colspan="9">
+            @{
+            if (item.xacNhanQuanLy == 0 || item.xacNhanQuanLy == null)
+            { 
+             
+            }
+            else
+            {
+                <div class="lblCapQuanLy"><span>@item.HoTenQL </span>: @item.lyDoQuanLy</div>
+            }
+            }
+
+
+        </td>
+
+    </tr>
+    <tr class="@maNVString loadChiTietNV">
+        <td colspan="2"></td>
+        <td colspan="8" class="loadTD"></td>
+    </tr>   
+        }
+
+
+
+
+
+    }
+}
+
+<tr>
+    <td colspan="12" align="left">
+        @{
+                
+            if (page_ > 1)
+            {
+        
+            <a class="pageFirst" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(1);">First</a> <a class="pagePrevious" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ - 1));">
+                Previous</a>
+       
+            }
+
+
+            if (page_ - 2 >= 1)
+            { 
+            <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ - 2));">
+                @(page_ - 2) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ - 1));">
+                    @(page_ - 1) </a>
+            } <span class="pageActive">@page_</span>
+            if (page_ + 2 <= total_)
+            { 
+            <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ + 1) );">
+                @(page_ + 1) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ + 2));">
+                    @(page_ + 2) </a>
+            }
+
+            if (page_ < total_)
+            { 
+        
+            <a class="pageNext" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ + 1));">Next</a> <a class="pageLast" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@total_);">
+                Last</a>
+        
+            }
+        
+            <span>Tổng số dòng :</span><strong>@ViewBag.totalRow</strong>
+        }
+    </td>
+</tr>

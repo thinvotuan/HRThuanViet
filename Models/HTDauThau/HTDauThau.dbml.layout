@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 19" name="HTDauThau">
+  <DataContextMoniker Name="/HTDauThauDataContext" />
+  <nestedChildShapes>
+    <classShape Id="78205949-46fc-4605-8342-9cb9d58d6195" absoluteBounds="2.625, 3.75, 2, 15.039695638020833">
+      <DataClassMoniker Name="/HTDauThauDataContext/tbl_NS_NhanVien" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0e1d5703-0141-4058-bf55-98f8bdbd5222" absoluteBounds="2.64, 4.21, 1.9700000000000002, 14.479695638020832" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2ada4ad2-c299-40f2-a642-6141e38eb49f" absoluteBounds="0.875, 1.25, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/HTDauThauDataContext/tbl_NS_NhanVienChucDanh" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f2ac40eb-5ed3-4c28-b1bf-cb9f87d8d96f" absoluteBounds="0.89000000000000012, 1.71, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(3.4062505 : 3.75); (3.4062505 : 1.34375); (2.875 : 1.34375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/HTDauThauDataContext/tbl_NS_NhanVien/tbl_NS_NhanVien_tbl_NS_NhanVienChucDanh" />
+      <nodes>
+        <classShapeMoniker Id="78205949-46fc-4605-8342-9cb9d58d6195" />
+        <classShapeMoniker Id="2ada4ad2-c299-40f2-a642-6141e38eb49f" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="6c41b559-12a6-4c24-80a0-3898054eecc9" absoluteBounds="4, 1.5, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/HTDauThauDataContext/tbl_NS_NhanVienPhongBan" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6e2fdd3d-6144-430d-a3c5-3049a2162559" absoluteBounds="4.0150000000000006, 1.96, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(4.3125 : 3.75); (4.3125 : 3.27089680989583)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/HTDauThauDataContext/tbl_NS_NhanVien/tbl_NS_NhanVien_tbl_NS_NhanVienPhongBan" />
+      <nodes>
+        <classShapeMoniker Id="78205949-46fc-4605-8342-9cb9d58d6195" />
+        <classShapeMoniker Id="6c41b559-12a6-4c24-80a0-3898054eecc9" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="0b1ab294-257d-48a6-b8cb-61459de4973b" absoluteBounds="5.375, 4.375, 2, 2.7324039713541666">
+      <DataClassMoniker Name="/HTDauThauDataContext/Sys_ChucDanh" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7b9d173c-34b2-41a8-9ed7-b249e6b2c594" absoluteBounds="5.39, 4.835, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0acaa655-137c-4f72-8b65-634f3a0e8466" absoluteBounds="0.5, 4.5, 2, 2.7324039713541666">
+      <DataClassMoniker Name="/HTDauThauDataContext/tbl_DM_PhongBan" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b93c1130-5084-4941-b92e-1d3c17d2d0a0" absoluteBounds="0.51500000000000012, 4.96, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

@@ -1,0 +1,117 @@
+﻿@using BatDongSan.Models.DanhMuc;
+@model tbl_DM_LoaiCongViecCongNhat
+
+@*<link rel="stylesheet" href="~/Content/bootstrap-datetimepicker.min.css" />
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/Scripts/vi.js"></script>
+<script src="~/Scripts/bootstrap-datetimepicker.min.js"></script>
+<script src="~/Scripts/autoNumeric.js"></script>
+<script src="~/Scripts/batdongsan.uploadfile.js"></script>*@
+<style>
+    .successOk {
+        color: green;
+    }
+</style>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#tenMay").on("input", function () {
+            $.ajax({
+                type: "POST",
+                url: "/QuanLyMayChamCong/CheckTeMayChamCong",
+                data: {
+                    tenMay: $("#tenMay").val()
+                },
+                error: function () {
+                    alert("Error");
+                    return false;
+                },
+                success: function (result) {
+                    if (result == 1) {
+                        $(".tenMayInfor").html('Mã  máy chấm công này đã tồn tại').addClass('error').removeClass("successOk");
+                        $("#tenMay").addClass("error");
+                        $("#btnSubmit").hide();
+                    }
+                    else {
+                        $(".tenMayInfor").html('Mã chấm công này có thể sử dụng').removeClass('error').addClass("successOk");
+                        $("#tenMay").removeClass("error");
+                        if ($("#tenMay").hasClass("error") == false && $("#maMay").hasClass("error") == false) {
+                            $("#btnSubmit").show();
+                        }
+                    }
+                }
+            });
+
+        });
+        $("#MaLoaiCongViec").on("input", function () {
+            $.ajax({
+                type: "POST",
+                url: "/DMLoaiCongViecCongNhat/CheckMaLoaiCongViec",
+                data: {
+                    maCongViec: $("#MaLoaiCongViec").val()
+                },
+                error: function () {
+                    alert("Error");
+                    return false;
+                },
+                success: function (result) {
+                    if (result == "TT") {
+                        $(".maCCInfor").html('Mã công việc này đã tồn tại').addClass('error').removeClass("successOk");
+                        $("#MaLoaiCongViec").addClass("error");
+                        $("#btnSubmit").hide();
+
+                    }
+                    else {
+                        $(".maCCInfor").html('Mã công việc này có thể sử dụng').removeClass('error').addClass("successOk");
+                        $("#MaLoaiCongViec").removeClass("error");
+                        if ($("#MaLoaiCongViec").hasClass("error") == false) {
+                            $("#btnSubmit").show();
+                        }
+                    }
+                }
+            });
+
+        });
+
+    })
+</script>
+<div class="bs-callout bs-callout-info" id="callout-glyphicons-location">
+    <h4 style="color: #1b809e; margin-left: 10px">Thêm danh mục công việc</h4>
+</div>
+<div style="margin-top: 15px">
+    <table class="table table-responsive" id="tbl-create">
+        <tr>
+            <td class="tdtitle">Mã cha</td>
+            <td>@Html.DropDownListFor(model => model.MaLoaiCha, ViewBag.CongViecs as SelectList, new { @class = "form-control" })</td>
+        </tr>
+        <tr>
+            <td class="tdtitle">Mã công việc<span style="font-style: italic; color: red">*</span></td>
+            <td>@Html.TextBoxFor(model => model.MaLoaiCongViec, new { @class = "form-control", required = "required" })
+                <span class="maCCInfor"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="tdtitle">Tên công việc  <span style="font-style: italic; color: red">*</span></td>
+            <td>@Html.TextBoxFor(model => model.TenLoaiCongViec, new { @class = "form-control", required = "required" })
+                <span class="tenMayInfor"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="tdtitle">Ghi chú </td>
+            <td>@Html.TextBoxFor(model => model.GhiChu, new { @style = "text-align:left", @class = "form-control" })
+            </td>
+        </tr>
+    </table>
+</div>
+<style>
+    #tbl-create td {
+        border: none;
+    }
+
+    #tbl-create {
+        margin: 0;
+    }
+
+    #tbl-mota td {
+        border: none;
+    }
+</style>

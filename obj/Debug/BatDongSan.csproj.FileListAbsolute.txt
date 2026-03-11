@@ -1,0 +1,746 @@
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\BatDongSan.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\BatDongSan.pdb
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\Antlr3.Runtime.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\DotNetOpenAuth.AspNet.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\DotNetOpenAuth.Core.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\DotNetOpenAuth.OAuth.Consumer.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\DotNetOpenAuth.OAuth.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\DotNetOpenAuth.OpenId.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\DotNetOpenAuth.OpenId.RelyingParty.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\EntityFramework.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\Microsoft.Web.Infrastructure.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\Newtonsoft.Json.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Net.Http.Formatting.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.Helpers.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.Http.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.Http.WebHost.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.Mvc.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.Optimization.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.Razor.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.WebPages.Deployment.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.WebPages.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.WebPages.Razor.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\WebGrease.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\WebMatrix.Data.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\WebMatrix.WebData.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\EntityFramework.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\Newtonsoft.Json.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Net.Http.Formatting.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.Helpers.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.Http.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.Http.WebHost.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.Mvc.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.Razor.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.WebPages.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.WebPages.Deployment.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\System.Web.WebPages.Razor.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\WebMatrix.Data.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\WebMatrix.WebData.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\DotNetOpenAuth.AspNet.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\DotNetOpenAuth.Core.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\DotNetOpenAuth.OAuth.Consumer.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\DotNetOpenAuth.OAuth.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\DotNetOpenAuth.OpenId.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\bin\DotNetOpenAuth.OpenId.RelyingParty.xml
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\obj\Debug\BatDongSan.dll
+D:\CodeLapTrinh\BatDongSan\BatDongSan\BatDongSan\obj\Debug\BatDongSan.pdb
+D:\Viet2\BatDongSan\bin\BatDongSan.dll
+D:\Viet2\BatDongSan\bin\BatDongSan.pdb
+D:\Viet2\BatDongSan\bin\DotNetOpenAuth.AspNet.dll
+D:\Viet2\BatDongSan\bin\DotNetOpenAuth.Core.dll
+D:\Viet2\BatDongSan\bin\DotNetOpenAuth.OAuth.Consumer.dll
+D:\Viet2\BatDongSan\bin\DotNetOpenAuth.OAuth.dll
+D:\Viet2\BatDongSan\bin\DotNetOpenAuth.OpenId.dll
+D:\Viet2\BatDongSan\bin\DotNetOpenAuth.OpenId.RelyingParty.dll
+D:\Viet2\BatDongSan\bin\EntityFramework.dll
+D:\Viet2\BatDongSan\bin\Microsoft.Web.Infrastructure.dll
+D:\Viet2\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.dll
+D:\Viet2\BatDongSan\bin\System.Net.Http.Formatting.dll
+D:\Viet2\BatDongSan\bin\System.Web.Helpers.dll
+D:\Viet2\BatDongSan\bin\System.Web.Http.dll
+D:\Viet2\BatDongSan\bin\System.Web.Http.WebHost.dll
+D:\Viet2\BatDongSan\bin\System.Web.Mvc.dll
+D:\Viet2\BatDongSan\bin\System.Web.Optimization.dll
+D:\Viet2\BatDongSan\bin\System.Web.Razor.dll
+D:\Viet2\BatDongSan\bin\System.Web.WebPages.Deployment.dll
+D:\Viet2\BatDongSan\bin\System.Web.WebPages.dll
+D:\Viet2\BatDongSan\bin\System.Web.WebPages.Razor.dll
+D:\Viet2\BatDongSan\bin\WebGrease.dll
+D:\Viet2\BatDongSan\bin\WebMatrix.Data.dll
+D:\Viet2\BatDongSan\bin\WebMatrix.WebData.dll
+D:\Viet2\BatDongSan\bin\Org.Mentalis.Security.Cryptography.dll
+D:\Viet2\BatDongSan\bin\Mono.Math.dll
+D:\Viet2\BatDongSan\bin\DotNetOpenAuth.AspNet.xml
+D:\Viet2\BatDongSan\bin\DotNetOpenAuth.Core.xml
+D:\Viet2\BatDongSan\bin\DotNetOpenAuth.OAuth.xml
+D:\Viet2\BatDongSan\bin\DotNetOpenAuth.OAuth.Consumer.xml
+D:\Viet2\BatDongSan\bin\DotNetOpenAuth.OpenId.xml
+D:\Viet2\BatDongSan\bin\DotNetOpenAuth.OpenId.RelyingParty.xml
+D:\Viet2\BatDongSan\bin\System.Web.Optimization.xml
+D:\Viet2\BatDongSan\bin\EntityFramework.xml
+D:\Viet2\BatDongSan\bin\System.Net.Http.Formatting.xml
+D:\Viet2\BatDongSan\bin\System.Web.Helpers.xml
+D:\Viet2\BatDongSan\bin\System.Web.Http.xml
+D:\Viet2\BatDongSan\bin\System.Web.Http.WebHost.xml
+D:\Viet2\BatDongSan\bin\System.Web.Mvc.xml
+D:\Viet2\BatDongSan\bin\System.Web.Razor.xml
+D:\Viet2\BatDongSan\bin\System.Web.WebPages.xml
+D:\Viet2\BatDongSan\bin\System.Web.WebPages.Deployment.xml
+D:\Viet2\BatDongSan\bin\System.Web.WebPages.Razor.xml
+D:\Viet2\BatDongSan\bin\WebMatrix.Data.xml
+D:\Viet2\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.xml
+D:\Viet2\BatDongSan\bin\WebMatrix.WebData.xml
+D:\Viet2\BatDongSan\bin\Org.Mentalis.Security.Cryptography.xml
+D:\Viet2\BatDongSan\bin\Mono.Math.xml
+D:\Viet2\BatDongSan\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+D:\Viet2\BatDongSan\obj\Debug\BatDongSan.dll
+D:\Viet2\BatDongSan\obj\Debug\BatDongSan.pdb
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\BatDongSan.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\BatDongSan.pdb
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\DotNetOpenAuth.AspNet.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\DotNetOpenAuth.Core.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\DotNetOpenAuth.OAuth.Consumer.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\DotNetOpenAuth.OAuth.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\DotNetOpenAuth.OpenId.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\DotNetOpenAuth.OpenId.RelyingParty.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\EntityFramework.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\Microsoft.Web.Infrastructure.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\PagedList.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Net.Http.Formatting.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.Helpers.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.Http.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.Http.WebHost.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.Mvc.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.Optimization.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.Razor.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.WebPages.Deployment.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.WebPages.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.WebPages.Razor.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\WebGrease.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\WebMatrix.Data.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\WebMatrix.WebData.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\Org.Mentalis.Security.Cryptography.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\Mono.Math.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\DotNetOpenAuth.AspNet.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\DotNetOpenAuth.Core.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\DotNetOpenAuth.OAuth.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\DotNetOpenAuth.OAuth.Consumer.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\DotNetOpenAuth.OpenId.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\DotNetOpenAuth.OpenId.RelyingParty.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\PagedList.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.Optimization.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\EntityFramework.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Net.Http.Formatting.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.Helpers.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.Http.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.Http.WebHost.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.Mvc.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.Razor.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.WebPages.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.WebPages.Deployment.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\System.Web.WebPages.Razor.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\WebMatrix.Data.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\WebMatrix.WebData.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\Org.Mentalis.Security.Cryptography.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\bin\Mono.Math.xml
+D:\QuocHuy\QLBatDongSan\BatDongSan\obj\Debug\BatDongSan.dll
+D:\QuocHuy\QLBatDongSan\BatDongSan\obj\Debug\BatDongSan.pdb
+D:\QuocHuy\QLBatDongSan\BatDongSan\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\BatDongSan.dll
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\BatDongSan.pdb
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\Microsoft.Web.Infrastructure.dll
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.dll
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Net.Http.Formatting.dll
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Web.Helpers.dll
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Web.Http.dll
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Web.Http.WebHost.dll
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Web.Mvc.dll
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Web.Razor.dll
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Web.WebPages.Deployment.dll
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Web.WebPages.dll
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Web.WebPages.Razor.dll
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\WebMatrix.Data.dll
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\WebMatrix.WebData.dll
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\Microsoft.Web.Infrastructure.xml
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Net.Http.Formatting.xml
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Web.Helpers.xml
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Web.Http.xml
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Web.Http.WebHost.xml
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Web.Mvc.xml
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Web.Razor.xml
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Web.WebPages.xml
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Web.WebPages.Deployment.xml
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\System.Web.WebPages.Razor.xml
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\WebMatrix.Data.xml
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.xml
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\bin\WebMatrix.WebData.xml
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\obj\Debug\BatDongSan.dll
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\obj\Debug\BatDongSan.pdb
+D:\CodeLapTrinh\QLBatDongSan\BatDongSan\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\BatDongSan.dll
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\BatDongSan.pdb
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\log4net.dll
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\Microsoft.Web.Infrastructure.dll
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.dll
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Net.Http.Formatting.dll
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Web.Helpers.dll
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Web.Http.dll
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Web.Http.WebHost.dll
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Web.Mvc.dll
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Web.Razor.dll
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Web.WebPages.Deployment.dll
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Web.WebPages.dll
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Web.WebPages.Razor.dll
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\WebMatrix.Data.dll
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\WebMatrix.WebData.dll
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\log4net.xml
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\Microsoft.Web.Infrastructure.xml
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Net.Http.Formatting.xml
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Web.Helpers.xml
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Web.Http.xml
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Web.Http.WebHost.xml
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Web.Mvc.xml
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Web.Razor.xml
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Web.WebPages.xml
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Web.WebPages.Deployment.xml
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\System.Web.WebPages.Razor.xml
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\WebMatrix.Data.xml
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.xml
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\bin\WebMatrix.WebData.xml
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\obj\Debug\BatDongSan.dll
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\obj\Debug\BatDongSan.pdb
+D:\CodeLapTrinh\BatDongSan_New\BatDongSan\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\BatDongSan.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\BatDongSan.pdb
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\CKFinder.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\EPPlus.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\log4net.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\Microsoft.Web.Infrastructure.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Net.Http.Formatting.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Web.Helpers.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Web.Http.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Web.Http.WebHost.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Web.Mvc.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Web.Razor.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Web.WebPages.Deployment.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Web.WebPages.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Web.WebPages.Razor.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\WebMatrix.Data.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\WebMatrix.WebData.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\CKFinder.pdb
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\log4net.xml
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\Microsoft.Web.Infrastructure.xml
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Net.Http.Formatting.xml
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Web.Helpers.xml
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Web.Http.xml
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Web.Http.WebHost.xml
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Web.Mvc.xml
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Web.Razor.xml
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Web.WebPages.xml
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Web.WebPages.Deployment.xml
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\System.Web.WebPages.Razor.xml
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\WebMatrix.Data.xml
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.xml
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\bin\WebMatrix.WebData.xml
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\obj\Debug\BatDongSan.dll
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\obj\Debug\BatDongSan.pdb
+D:\CodeLapTrinh\12_07\NhanSuNew\BatDongSan\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+E:\NhanSu_Cienco6_MVC4\BatDongSan\obj\Debug\BatDongSan.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\obj\Debug\BatDongSan.pdb
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\BatDongSan.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\BatDongSan.pdb
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\EPPlus.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\log4net.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\Microsoft.Web.Infrastructure.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Net.Http.Formatting.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Web.Helpers.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Web.Http.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Web.Http.WebHost.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Web.Mvc.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Web.Razor.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Web.WebPages.Deployment.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Web.WebPages.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Web.WebPages.Razor.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\WebMatrix.Data.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\WebMatrix.WebData.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\log4net.xml
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\Microsoft.Web.Infrastructure.xml
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Net.Http.Formatting.xml
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Web.Helpers.xml
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Web.Http.xml
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Web.Http.WebHost.xml
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Web.Mvc.xml
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Web.Razor.xml
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Web.WebPages.xml
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Web.WebPages.Deployment.xml
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\System.Web.WebPages.Razor.xml
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\WebMatrix.Data.xml
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.xml
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\WebMatrix.WebData.xml
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\ICSharpCode.SharpZipLib.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\Ionic.Zip.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\bin\NPOI.dll
+E:\NhanSu_Cienco6_MVC4\BatDongSan\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\BatDongSan.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\BatDongSan.pdb
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\Ionic.Zip.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\log4net.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\Microsoft.Web.Infrastructure.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\NPOI.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Net.Http.Formatting.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Web.Helpers.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Web.Http.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Web.Http.WebHost.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Web.Mvc.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Web.Razor.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Web.WebPages.Deployment.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Web.WebPages.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Web.WebPages.Razor.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\WebMatrix.Data.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\WebMatrix.WebData.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\log4net.xml
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\Microsoft.Web.Infrastructure.xml
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Net.Http.Formatting.xml
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Web.Helpers.xml
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Web.Http.xml
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Web.Http.WebHost.xml
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Web.Mvc.xml
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Web.Razor.xml
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Web.WebPages.xml
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Web.WebPages.Deployment.xml
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\System.Web.WebPages.Razor.xml
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\WebMatrix.Data.xml
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.xml
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\WebMatrix.WebData.xml
+D:\CodeLapTrinh\HRCienco6\BatDongSan\obj\Debug\BatDongSan.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\obj\Debug\BatDongSan.pdb
+D:\CodeLapTrinh\HRCienco6\BatDongSan\bin\ICSharpCode.SharpZipLib.dll
+D:\CodeLapTrinh\HRCienco6\BatDongSan\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\BatDongSan.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\BatDongSan.pdb
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\EPPlus.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\ICSharpCode.SharpZipLib.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\Ionic.Zip.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\log4net.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\Microsoft.Web.Infrastructure.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\NPOI.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Net.Http.Formatting.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Web.Helpers.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Web.Http.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Web.Http.WebHost.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Web.Mvc.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Web.Razor.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Web.WebPages.Deployment.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Web.WebPages.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Web.WebPages.Razor.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\WebMatrix.Data.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\WebMatrix.WebData.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\log4net.xml
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\Microsoft.Web.Infrastructure.xml
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Net.Http.Formatting.xml
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Web.Helpers.xml
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Web.Http.xml
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Web.Http.WebHost.xml
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Web.Mvc.xml
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Web.Razor.xml
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Web.WebPages.xml
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Web.WebPages.Deployment.xml
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Web.WebPages.Razor.xml
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\WebMatrix.Data.xml
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.xml
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\WebMatrix.WebData.xml
+C:\SourceCode\HR_ThuanViet\BatDongSan\obj\Debug\BatDongSan.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\obj\Debug\BatDongSan.pdb
+C:\SourceCode\HR_ThuanViet\BatDongSan\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\mscorlib.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Net.Http.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Net.Http.WebRequest.dll
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Net.Http.xml
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\System.Net.Http.WebRequest.xml
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\normidna.nlp
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\normnfc.nlp
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\normnfd.nlp
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\normnfkc.nlp
+C:\SourceCode\HR_ThuanViet\BatDongSan\bin\normnfkd.nlp
+C:\Source\HRThuanViet\BatDongSan\bin\BatDongSan.dll
+C:\Source\HRThuanViet\BatDongSan\bin\BatDongSan.pdb
+C:\Source\HRThuanViet\BatDongSan\bin\Ionic.Zip.dll
+C:\Source\HRThuanViet\BatDongSan\bin\log4net.dll
+C:\Source\HRThuanViet\BatDongSan\bin\Microsoft.Web.Infrastructure.dll
+C:\Source\HRThuanViet\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.dll
+C:\Source\HRThuanViet\BatDongSan\bin\NPOI.dll
+C:\Source\HRThuanViet\BatDongSan\bin\System.Net.Http.Formatting.dll
+C:\Source\HRThuanViet\BatDongSan\bin\System.Web.Helpers.dll
+C:\Source\HRThuanViet\BatDongSan\bin\System.Web.Http.dll
+C:\Source\HRThuanViet\BatDongSan\bin\System.Web.Http.WebHost.dll
+C:\Source\HRThuanViet\BatDongSan\bin\System.Web.Mvc.dll
+C:\Source\HRThuanViet\BatDongSan\bin\System.Web.Razor.dll
+C:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.Deployment.dll
+C:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.dll
+C:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.Razor.dll
+C:\Source\HRThuanViet\BatDongSan\bin\WebMatrix.Data.dll
+C:\Source\HRThuanViet\BatDongSan\bin\WebMatrix.WebData.dll
+C:\Source\HRThuanViet\BatDongSan\bin\log4net.xml
+C:\Source\HRThuanViet\BatDongSan\bin\Microsoft.Web.Infrastructure.xml
+C:\Source\HRThuanViet\BatDongSan\bin\System.Net.Http.Formatting.xml
+C:\Source\HRThuanViet\BatDongSan\bin\System.Web.Helpers.xml
+C:\Source\HRThuanViet\BatDongSan\bin\System.Web.Http.xml
+C:\Source\HRThuanViet\BatDongSan\bin\System.Web.Http.WebHost.xml
+C:\Source\HRThuanViet\BatDongSan\bin\System.Web.Mvc.xml
+C:\Source\HRThuanViet\BatDongSan\bin\System.Web.Razor.xml
+C:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.xml
+C:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.Deployment.xml
+C:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.Razor.xml
+C:\Source\HRThuanViet\BatDongSan\bin\WebMatrix.Data.xml
+C:\Source\HRThuanViet\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.xml
+C:\Source\HRThuanViet\BatDongSan\bin\WebMatrix.WebData.xml
+C:\Source\HRThuanViet\BatDongSan\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+C:\Source\HRThuanViet\BatDongSan\obj\Debug\BatDongSan.dll
+C:\Source\HRThuanViet\BatDongSan\obj\Debug\BatDongSan.pdb
+E:\Source\HRThuanViet\BatDongSan\bin\BatDongSan.dll
+E:\Source\HRThuanViet\BatDongSan\bin\BatDongSan.pdb
+E:\Source\HRThuanViet\BatDongSan\bin\Ionic.Zip.dll
+E:\Source\HRThuanViet\BatDongSan\bin\log4net.dll
+E:\Source\HRThuanViet\BatDongSan\bin\Microsoft.Web.Infrastructure.dll
+E:\Source\HRThuanViet\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.dll
+E:\Source\HRThuanViet\BatDongSan\bin\NPOI.dll
+E:\Source\HRThuanViet\BatDongSan\bin\System.Net.Http.Formatting.dll
+E:\Source\HRThuanViet\BatDongSan\bin\System.Web.Helpers.dll
+E:\Source\HRThuanViet\BatDongSan\bin\System.Web.Http.dll
+E:\Source\HRThuanViet\BatDongSan\bin\System.Web.Http.WebHost.dll
+E:\Source\HRThuanViet\BatDongSan\bin\System.Web.Mvc.dll
+E:\Source\HRThuanViet\BatDongSan\bin\System.Web.Razor.dll
+E:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.Deployment.dll
+E:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.dll
+E:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.Razor.dll
+E:\Source\HRThuanViet\BatDongSan\bin\WebMatrix.Data.dll
+E:\Source\HRThuanViet\BatDongSan\bin\WebMatrix.WebData.dll
+E:\Source\HRThuanViet\BatDongSan\bin\log4net.xml
+E:\Source\HRThuanViet\BatDongSan\bin\Microsoft.Web.Infrastructure.xml
+E:\Source\HRThuanViet\BatDongSan\bin\System.Net.Http.Formatting.xml
+E:\Source\HRThuanViet\BatDongSan\bin\System.Web.Helpers.xml
+E:\Source\HRThuanViet\BatDongSan\bin\System.Web.Http.xml
+E:\Source\HRThuanViet\BatDongSan\bin\System.Web.Http.WebHost.xml
+E:\Source\HRThuanViet\BatDongSan\bin\System.Web.Mvc.xml
+E:\Source\HRThuanViet\BatDongSan\bin\System.Web.Razor.xml
+E:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.xml
+E:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.Deployment.xml
+E:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.Razor.xml
+E:\Source\HRThuanViet\BatDongSan\bin\WebMatrix.Data.xml
+E:\Source\HRThuanViet\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.xml
+E:\Source\HRThuanViet\BatDongSan\bin\WebMatrix.WebData.xml
+E:\Source\HRThuanViet\BatDongSan\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+E:\Source\HRThuanViet\BatDongSan\obj\Debug\BatDongSan.dll
+E:\Source\HRThuanViet\BatDongSan\obj\Debug\BatDongSan.pdb
+F:\Source\HRThuanViet\BatDongSan\bin\BatDongSan.dll
+F:\Source\HRThuanViet\BatDongSan\bin\BatDongSan.pdb
+F:\Source\HRThuanViet\BatDongSan\bin\Ionic.Zip.dll
+F:\Source\HRThuanViet\BatDongSan\bin\log4net.dll
+F:\Source\HRThuanViet\BatDongSan\bin\Microsoft.Web.Infrastructure.dll
+F:\Source\HRThuanViet\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.dll
+F:\Source\HRThuanViet\BatDongSan\bin\NPOI.dll
+F:\Source\HRThuanViet\BatDongSan\bin\System.Net.Http.Formatting.dll
+F:\Source\HRThuanViet\BatDongSan\bin\System.Web.Helpers.dll
+F:\Source\HRThuanViet\BatDongSan\bin\System.Web.Http.dll
+F:\Source\HRThuanViet\BatDongSan\bin\System.Web.Http.WebHost.dll
+F:\Source\HRThuanViet\BatDongSan\bin\System.Web.Mvc.dll
+F:\Source\HRThuanViet\BatDongSan\bin\System.Web.Razor.dll
+F:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.Deployment.dll
+F:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.dll
+F:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.Razor.dll
+F:\Source\HRThuanViet\BatDongSan\bin\WebMatrix.Data.dll
+F:\Source\HRThuanViet\BatDongSan\bin\WebMatrix.WebData.dll
+F:\Source\HRThuanViet\BatDongSan\bin\log4net.xml
+F:\Source\HRThuanViet\BatDongSan\bin\Microsoft.Web.Infrastructure.xml
+F:\Source\HRThuanViet\BatDongSan\bin\System.Net.Http.Formatting.xml
+F:\Source\HRThuanViet\BatDongSan\bin\System.Web.Helpers.xml
+F:\Source\HRThuanViet\BatDongSan\bin\System.Web.Http.xml
+F:\Source\HRThuanViet\BatDongSan\bin\System.Web.Http.WebHost.xml
+F:\Source\HRThuanViet\BatDongSan\bin\System.Web.Mvc.xml
+F:\Source\HRThuanViet\BatDongSan\bin\System.Web.Razor.xml
+F:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.xml
+F:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.Deployment.xml
+F:\Source\HRThuanViet\BatDongSan\bin\System.Web.WebPages.Razor.xml
+F:\Source\HRThuanViet\BatDongSan\bin\WebMatrix.Data.xml
+F:\Source\HRThuanViet\BatDongSan\bin\Microsoft.Web.WebPages.OAuth.xml
+F:\Source\HRThuanViet\BatDongSan\bin\WebMatrix.WebData.xml
+F:\Source\HRThuanViet\BatDongSan\obj\Debug\BatDongSan.dll
+F:\Source\HRThuanViet\BatDongSan\obj\Debug\BatDongSan.pdb
+F:\Source\HRThuanViet\BatDongSan\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+F:\SourceMoi\NhanSu\HRThuanViet\bin\BatDongSan.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\BatDongSan.pdb
+F:\SourceMoi\NhanSu\HRThuanViet\bin\Ionic.Zip.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\log4net.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\Microsoft.Web.Infrastructure.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\Microsoft.Web.WebPages.OAuth.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\NPOI.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Net.Http.Formatting.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Web.Helpers.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Web.Http.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Web.Http.WebHost.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Web.Mvc.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Web.Razor.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Web.WebPages.Deployment.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Web.WebPages.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Web.WebPages.Razor.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\WebMatrix.Data.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\WebMatrix.WebData.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\log4net.xml
+F:\SourceMoi\NhanSu\HRThuanViet\bin\Microsoft.Web.Infrastructure.xml
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Net.Http.Formatting.xml
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Web.Helpers.xml
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Web.Http.xml
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Web.Http.WebHost.xml
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Web.Mvc.xml
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Web.Razor.xml
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Web.WebPages.xml
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Web.WebPages.Deployment.xml
+F:\SourceMoi\NhanSu\HRThuanViet\bin\System.Web.WebPages.Razor.xml
+F:\SourceMoi\NhanSu\HRThuanViet\bin\WebMatrix.Data.xml
+F:\SourceMoi\NhanSu\HRThuanViet\bin\Microsoft.Web.WebPages.OAuth.xml
+F:\SourceMoi\NhanSu\HRThuanViet\bin\WebMatrix.WebData.xml
+F:\SourceMoi\NhanSu\HRThuanViet\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+F:\SourceMoi\NhanSu\HRThuanViet\obj\Debug\BatDongSan.dll
+F:\SourceMoi\NhanSu\HRThuanViet\obj\Debug\BatDongSan.pdb
+F:\SourceMoi\NhanSu\HRThuanViet\bin\Xceed.Words.NET.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\CKFinder.dll
+F:\SourceMoi\NhanSu\HRThuanViet\bin\CKFinder.pdb
+F:\SourceSVN\NhanSu\HRThuanViet\bin\BatDongSan.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\BatDongSan.pdb
+F:\SourceSVN\NhanSu\HRThuanViet\bin\Ionic.Zip.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\log4net.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\Microsoft.Web.Infrastructure.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\Microsoft.Web.WebPages.OAuth.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\NPOI.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Net.Http.Formatting.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Web.Helpers.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Web.Http.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Web.Http.WebHost.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Web.Mvc.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Web.Razor.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Web.WebPages.Deployment.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Web.WebPages.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Web.WebPages.Razor.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\WebMatrix.Data.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\WebMatrix.WebData.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\Xceed.Words.NET.dll
+F:\SourceSVN\NhanSu\HRThuanViet\bin\log4net.xml
+F:\SourceSVN\NhanSu\HRThuanViet\bin\Microsoft.Web.Infrastructure.xml
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Net.Http.Formatting.xml
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Web.Helpers.xml
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Web.Http.xml
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Web.Http.WebHost.xml
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Web.Mvc.xml
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Web.Razor.xml
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Web.WebPages.xml
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Web.WebPages.Deployment.xml
+F:\SourceSVN\NhanSu\HRThuanViet\bin\System.Web.WebPages.Razor.xml
+F:\SourceSVN\NhanSu\HRThuanViet\bin\WebMatrix.Data.xml
+F:\SourceSVN\NhanSu\HRThuanViet\bin\Microsoft.Web.WebPages.OAuth.xml
+F:\SourceSVN\NhanSu\HRThuanViet\bin\WebMatrix.WebData.xml
+F:\SourceSVN\NhanSu\HRThuanViet\obj\Debug\BatDongSan.dll
+F:\SourceSVN\NhanSu\HRThuanViet\obj\Debug\BatDongSan.pdb
+F:\SourceSVN\NhanSu\HRThuanViet\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+F:\SourceSVN\NhanSu\HRThuanViet\bin\CKFinder.pdb
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\BatDongSan.dll
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\BatDongSan.pdb
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\Ionic.Zip.dll
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\log4net.dll
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\Microsoft.Web.Infrastructure.dll
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\Microsoft.Web.WebPages.OAuth.dll
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\NPOI.dll
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\System.Web.Helpers.dll
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\System.Web.Razor.dll
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\System.Web.WebPages.Deployment.dll
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\System.Web.WebPages.dll
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\System.Web.WebPages.Razor.dll
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\WebMatrix.Data.dll
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\WebMatrix.WebData.dll
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\Xceed.Words.NET.dll
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\CKFinder.pdb
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\log4net.xml
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\Microsoft.Web.Infrastructure.xml
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\System.Web.Helpers.xml
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\System.Web.Mvc.xml
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\System.Web.Razor.xml
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\System.Web.WebPages.xml
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\System.Web.WebPages.Deployment.xml
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\System.Web.WebPages.Razor.xml
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\WebMatrix.Data.xml
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\Microsoft.Web.WebPages.OAuth.xml
+E:\Code NhanSu\NhanSu\HRThuanViet\bin\WebMatrix.WebData.xml
+E:\Code NhanSu\NhanSu\HRThuanViet\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+E:\Code NhanSu\NhanSu\HRThuanViet\obj\Debug\BatDongSan.dll
+E:\Code NhanSu\NhanSu\HRThuanViet\obj\Debug\BatDongSan.pdb
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\BatDongSan.dll
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\BatDongSan.pdb
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\Ionic.Zip.dll
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\log4net.dll
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\Microsoft.Web.Infrastructure.dll
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\Microsoft.Web.WebPages.OAuth.dll
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\NPOI.dll
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.Helpers.dll
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.Razor.dll
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.WebPages.Deployment.dll
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.WebPages.dll
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.WebPages.Razor.dll
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\WebMatrix.Data.dll
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\WebMatrix.WebData.dll
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\Xceed.Words.NET.dll
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\log4net.xml
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\Microsoft.Web.Infrastructure.xml
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.Helpers.xml
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.Razor.xml
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.WebPages.xml
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.WebPages.Deployment.xml
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.WebPages.Razor.xml
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\WebMatrix.Data.xml
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\Microsoft.Web.WebPages.OAuth.xml
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\WebMatrix.WebData.xml
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\obj\Debug\BatDongSan.dll
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\obj\Debug\BatDongSan.pdb
+E:\Tổng hợp code Thuận Việt\Code NhanSu\2.NHAN_SU\HRThuanViet\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\BatDongSan.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\BatDongSan.pdb
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\Ionic.Zip.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\log4net.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\Microsoft.Web.Infrastructure.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\Microsoft.Web.WebPages.OAuth.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\NPOI.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Net.Http.Formatting.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.Helpers.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.Http.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.Http.WebHost.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.Mvc.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.Razor.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.WebPages.Deployment.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.WebPages.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.WebPages.Razor.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\WebMatrix.Data.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\WebMatrix.WebData.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\Xceed.Words.NET.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\log4net.xml
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\Microsoft.Web.Infrastructure.xml
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Net.Http.Formatting.xml
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.Helpers.xml
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.Http.xml
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.Http.WebHost.xml
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.Mvc.xml
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.Razor.xml
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.WebPages.xml
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.WebPages.Deployment.xml
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\System.Web.WebPages.Razor.xml
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\WebMatrix.Data.xml
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\Microsoft.Web.WebPages.OAuth.xml
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\bin\WebMatrix.WebData.xml
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\obj\Debug\BatDongSan.dll
+D:\Tổng hợp hệ thống Thuận Việt\Tổng hợp code Thuận Việt 2020\Code NhanSu\2.NHAN_SU\HRThuanViet\obj\Debug\BatDongSan.pdb
+D:\Code Nhân Sự 1811\HRThuanViet\bin\BatDongSan.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\BatDongSan.pdb
+D:\Code Nhân Sự 1811\HRThuanViet\bin\Ionic.Zip.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\log4net.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\Microsoft.Web.Infrastructure.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\Microsoft.Web.WebPages.OAuth.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\NPOI.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Net.Http.Formatting.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Web.Helpers.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Web.Http.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Web.Http.WebHost.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Web.Mvc.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Web.Razor.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Web.WebPages.Deployment.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Web.WebPages.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Web.WebPages.Razor.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\WebMatrix.Data.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\WebMatrix.WebData.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\Xceed.Words.NET.dll
+D:\Code Nhân Sự 1811\HRThuanViet\bin\log4net.xml
+D:\Code Nhân Sự 1811\HRThuanViet\bin\Microsoft.Web.Infrastructure.xml
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Net.Http.Formatting.xml
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Web.Helpers.xml
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Web.Http.xml
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Web.Http.WebHost.xml
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Web.Mvc.xml
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Web.Razor.xml
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Web.WebPages.xml
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Web.WebPages.Deployment.xml
+D:\Code Nhân Sự 1811\HRThuanViet\bin\System.Web.WebPages.Razor.xml
+D:\Code Nhân Sự 1811\HRThuanViet\bin\WebMatrix.Data.xml
+D:\Code Nhân Sự 1811\HRThuanViet\bin\Microsoft.Web.WebPages.OAuth.xml
+D:\Code Nhân Sự 1811\HRThuanViet\bin\WebMatrix.WebData.xml
+D:\Code Nhân Sự 1811\HRThuanViet\obj\Debug\BatDongSan.dll
+D:\Code Nhân Sự 1811\HRThuanViet\obj\Debug\BatDongSan.pdb
+D:\Code Nhân Sự 1811\HRThuanViet\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+E:\CodeNhanSu\HRThuanViet\bin\BatDongSan.dll
+E:\CodeNhanSu\HRThuanViet\bin\BatDongSan.pdb
+E:\CodeNhanSu\HRThuanViet\bin\Ionic.Zip.dll
+E:\CodeNhanSu\HRThuanViet\bin\log4net.dll
+E:\CodeNhanSu\HRThuanViet\bin\Microsoft.Web.Infrastructure.dll
+E:\CodeNhanSu\HRThuanViet\bin\Microsoft.Web.WebPages.OAuth.dll
+E:\CodeNhanSu\HRThuanViet\bin\NPOI.dll
+E:\CodeNhanSu\HRThuanViet\bin\System.Web.Helpers.dll
+E:\CodeNhanSu\HRThuanViet\bin\System.Web.Razor.dll
+E:\CodeNhanSu\HRThuanViet\bin\System.Web.WebPages.Deployment.dll
+E:\CodeNhanSu\HRThuanViet\bin\System.Web.WebPages.dll
+E:\CodeNhanSu\HRThuanViet\bin\System.Web.WebPages.Razor.dll
+E:\CodeNhanSu\HRThuanViet\bin\WebMatrix.Data.dll
+E:\CodeNhanSu\HRThuanViet\bin\WebMatrix.WebData.dll
+E:\CodeNhanSu\HRThuanViet\bin\Xceed.Words.NET.dll
+E:\CodeNhanSu\HRThuanViet\bin\log4net.xml
+E:\CodeNhanSu\HRThuanViet\bin\Microsoft.Web.Infrastructure.xml
+E:\CodeNhanSu\HRThuanViet\bin\System.Web.Helpers.xml
+E:\CodeNhanSu\HRThuanViet\bin\System.Web.Razor.xml
+E:\CodeNhanSu\HRThuanViet\bin\System.Web.WebPages.xml
+E:\CodeNhanSu\HRThuanViet\bin\System.Web.WebPages.Deployment.xml
+E:\CodeNhanSu\HRThuanViet\bin\System.Web.WebPages.Razor.xml
+E:\CodeNhanSu\HRThuanViet\bin\WebMatrix.Data.xml
+E:\CodeNhanSu\HRThuanViet\bin\Microsoft.Web.WebPages.OAuth.xml
+E:\CodeNhanSu\HRThuanViet\bin\WebMatrix.WebData.xml
+E:\CodeNhanSu\HRThuanViet\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+E:\CodeNhanSu\HRThuanViet\obj\Debug\BatDongSan.dll
+E:\CodeNhanSu\HRThuanViet\obj\Debug\BatDongSan.pdb
+D:\CodeNhanSu\HRThuanViet\bin\BatDongSan.dll
+D:\CodeNhanSu\HRThuanViet\bin\BatDongSan.pdb
+D:\CodeNhanSu\HRThuanViet\bin\Ionic.Zip.dll
+D:\CodeNhanSu\HRThuanViet\bin\log4net.dll
+D:\CodeNhanSu\HRThuanViet\bin\Microsoft.Web.Infrastructure.dll
+D:\CodeNhanSu\HRThuanViet\bin\Microsoft.Web.WebPages.OAuth.dll
+D:\CodeNhanSu\HRThuanViet\bin\NPOI.dll
+D:\CodeNhanSu\HRThuanViet\bin\System.Net.Http.Formatting.dll
+D:\CodeNhanSu\HRThuanViet\bin\System.Web.Helpers.dll
+D:\CodeNhanSu\HRThuanViet\bin\System.Web.Http.dll
+D:\CodeNhanSu\HRThuanViet\bin\System.Web.Http.WebHost.dll
+D:\CodeNhanSu\HRThuanViet\bin\System.Web.Mvc.dll
+D:\CodeNhanSu\HRThuanViet\bin\System.Web.Razor.dll
+D:\CodeNhanSu\HRThuanViet\bin\System.Web.WebPages.Deployment.dll
+D:\CodeNhanSu\HRThuanViet\bin\System.Web.WebPages.dll
+D:\CodeNhanSu\HRThuanViet\bin\System.Web.WebPages.Razor.dll
+D:\CodeNhanSu\HRThuanViet\bin\WebMatrix.Data.dll
+D:\CodeNhanSu\HRThuanViet\bin\WebMatrix.WebData.dll
+D:\CodeNhanSu\HRThuanViet\bin\Xceed.Words.NET.dll
+D:\CodeNhanSu\HRThuanViet\bin\log4net.xml
+D:\CodeNhanSu\HRThuanViet\bin\Microsoft.Web.Infrastructure.xml
+D:\CodeNhanSu\HRThuanViet\bin\System.Net.Http.Formatting.xml
+D:\CodeNhanSu\HRThuanViet\bin\System.Web.Helpers.xml
+D:\CodeNhanSu\HRThuanViet\bin\System.Web.Http.xml
+D:\CodeNhanSu\HRThuanViet\bin\System.Web.Http.WebHost.xml
+D:\CodeNhanSu\HRThuanViet\bin\System.Web.Mvc.xml
+D:\CodeNhanSu\HRThuanViet\bin\System.Web.Razor.xml
+D:\CodeNhanSu\HRThuanViet\bin\System.Web.WebPages.xml
+D:\CodeNhanSu\HRThuanViet\bin\System.Web.WebPages.Deployment.xml
+D:\CodeNhanSu\HRThuanViet\bin\System.Web.WebPages.Razor.xml
+D:\CodeNhanSu\HRThuanViet\bin\WebMatrix.Data.xml
+D:\CodeNhanSu\HRThuanViet\bin\Microsoft.Web.WebPages.OAuth.xml
+D:\CodeNhanSu\HRThuanViet\bin\WebMatrix.WebData.xml
+D:\CodeNhanSu\HRThuanViet\obj\Debug\BatDongSan.csprojResolveAssemblyReference.cache
+D:\CodeNhanSu\HRThuanViet\obj\Debug\BatDongSan.dll
+D:\CodeNhanSu\HRThuanViet\obj\Debug\BatDongSan.pdb

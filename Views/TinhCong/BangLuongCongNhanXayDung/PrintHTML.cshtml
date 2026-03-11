@@ -1,0 +1,60 @@
+﻿@using BatDongSan.Models.PhieuDeNghi;
+@model BangLuongCongNhanXayDungModel
+@{
+    ViewBag.Title = "Bảng chấm công chi tiết theo ngày xây dựng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/additional-methods.min.js"></script>
+<script src="~/Scripts/autoNumeric.js"></script>
+<script src="~/Scripts/batdongsan.validate.js"></script>
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/Scripts/vi.js"></script>
+<script src="~/Scripts/bootstrap-datetimepicker.min.js"></script>
+<link rel="stylesheet" href="~/Content/bootstrap-datetimepicker.min.css" />
+<script src="~/Scripts/batdongsan.utils.js"></script>
+<link rel="stylesheet" href="~/Content/batdongsan-alert.css" />
+<script type="text/javascript" src="~/Scripts/Jquery.treeview/jquery.treeview.js"></script>
+<link rel="stylesheet" href="~/Scripts/Jquery.treeview/jquery.treeview.css" />
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $(document).on('click', '#btnTroVe', function () {
+            var url = '@Url.Action("Edit/", "BangLuongCongNhanXayDung")' + $("#maPhieuLuong").val();
+            location.href = url;
+        });
+
+    });
+    function PrintView() {
+        var tt = $('#PrintHTMLContent').html();
+
+        var t = window;
+        t.document.write(tt);
+        t.print();
+        var url = window.location.href;
+
+        location.href = url;
+    }
+
+</script>
+
+<style>  
+    .table > tbody > tr > td, .table > tbody > tr > th, .table > tfoot > tr > td, .table > tfoot > tr > th, .table > thead > tr > td, .table > thead > tr > th {
+        border: 1px solid #ddd!important;
+    }
+</style>
+<div class="wrapperPrint" style="clear: both; float: none; padding-top: 20px;">
+    <div style="clear: both; float: none; text-align: right">
+        <button class="btn btn-info customeButtonStyle" type="button" onclick="PrintView()"><i class="fa fa-print" aria-hidden="true"></i>Print </button>
+        <button class="btn btn-info customeButtonStyle" type="button" id="btnTroVe">Trở về</button>
+    </div>
+    <div class="printHTML" id="PrintHTMLContent">       
+        <fieldset class="removeBorderFieldset">
+            <div id="reload">
+                @{ Html.RenderPartial("PartialPrint", Model); }
+            </div>
+        </fieldset>
+    </div>
+</div>
+
+

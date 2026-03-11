@@ -1,0 +1,130 @@
+﻿@using BatDongSan.Models.PhieuDeNghi;
+@model PhieuTiemVacVacXinModel
+@{
+    
+    string anHien = string.Empty;
+    if (Model.TrangThaiTimVacXin == false)
+    {
+        anHien = "display:none";
+    }
+}
+<table class="table table-striped table-hover table-condensed  TableCreatePNP TableMobileChild" id="tbl-create" style="position: relative">
+
+    <tr class="fullTDTRMobile">
+        <td style="width: 15%" class="tdtitle">Mã phiếu </td>
+        <td style="width: 35%">@Html.TextBoxFor(model => model.MaPhieu, new { @class = "form-control", @readonly = true })</td>
+        <td style="width: 15%" class="tdtitle">Ngày lập</td>
+        <td style="width: 35%">
+            @Html.TextBoxFor(model => model.NgayLap, "{0: dd/MM/yyyy}", new { @readonly = true, @class = "form-control datepicker" })
+        </td>
+    </tr>
+
+    <tr class="fullTDTRMobile">
+        <td style="width: 15%" class="tdtitle">Nhân viên</td>
+        <td style="width: 35%">@Html.TextBoxFor(model => model.MaNhanVienKk, new { @class = "form-control", @readonly = true, required = "required" })</td>
+        <td style="width: 15%" class="tdtitle">Tên nhân viên</td>
+        <td style="width: 35%">
+            @Html.TextBoxFor(model => model.TenNhanVienKK, new { @class = "form-control", @readonly = true, @style = "width:86%;float:left;margin-right: 5px;", required = "required" })
+            <button class="btn btn-info" id="ChooseNV" style="margin-top: 4px;" type="button">...</button>
+        </td>
+    </tr>
+
+    <tr>
+        <td class="tdtitle">A/C đồng ý tiêm vắc xin phòng Covid 19 không ?</td>
+        <td>
+            @*@Html.CheckBox("TrangThaiTimVacXin", (Model.TrangThaiTimVacXin), new { @class = "form-control" })*@
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.TrangThaiTimVacXin, true) <span style="color: red">Đồng ý</span>
+            </label>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.TrangThaiTimVacXin, false) <span style="color: red">Không đồng ý</span>
+            </label>
+        </td>
+        <td class="tdtitle">Lý do</td>
+        <td>@Html.TextBoxFor(model => model.NoiDung, new { @class = "form-control" })</td>
+    </tr>
+    <tr class="classAnHien" style="@(anHien)">
+        <td colspan="4">
+            <div id="tabs" style="width: 30%; height: auto; border: none; float: left; box-sizing: border-box; overflow: hidden; clear: none;" class="ui-tabs ui-widget ui-widget-content ui-corner-all">
+                <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+                    <li class="ui-state-default ui-corner-top ui-tabs-selected ui-state-active ">
+                        <a><span><i class="fa fa-yelp" aria-hidden="true"></i>THÔNG TIN CÁ NHÂN</span></a></li>
+                </ul>
+            </div>
+
+        </td>
+    </tr>
+    <tr class="fullTDTRMobile classAnHien" style="@(anHien)">
+        <td class="tdtitle">Giới tính</td>
+        <td>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.GioiTinh, true) Nam
+            </label>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.GioiTinh, false) Nữ
+            </label>
+        </td>
+        <td class="tdtitle">Nghề nghiệp/ vị trí công việc </td>
+        <td>@Html.TextBoxFor(model => model.NgheNghiep, new { @class = "form-control" })</td>
+    </tr>
+
+    <tr class="classAnHien" style="@(anHien)">
+        <td class="tdtitle">Điện thoại </td>
+        <td>@Html.TextBoxFor(model => model.SoDienThoai, new { @class = "form-control" })</td>
+        <td class="tdtitle">Ngày sinh/Năm sinh</td>
+        <td>@Html.TextBoxFor(model => model.NamSinh, "{0:dd/MM/yyyy}", new { @class = "form-control datepicker" })</td>
+    </tr>
+    <tr class="classAnHien" style="@(anHien)">
+        <td class="tdtitle">Số CMT/CCCD</td>
+        <td>@Html.TextBoxFor(model => model.CMND, new { @class = "form-control" })</td>
+        <td class="tdtitle">Số thẻ BHYT</td>
+        <td>@Html.TextBoxFor(model => model.SoTheBHYT, new { @class = "form-control" })</td>
+    </tr>
+    <tr class="classAnHien" style="@(anHien)">
+        <td class="tdtitle">Dân tộc</td>
+        <td>@Html.TextBoxFor(model => model.DanToc, new { @class = "form-control" })</td>
+        <td class="tdtitle">Quốc tịch</td>
+        <td>@Html.TextBoxFor(model => model.QuocTich, new { @class = "form-control" })</td>
+    </tr>
+    <tr class="classAnHien" style="@(anHien)">
+        <td class="tdtitle">Số nhà/ Tổ</td>
+        <td>@Html.TextBoxFor(model => model.SoNha, new { @class = "form-control" })</td>
+        <td class="tdtitle">Xã/ Phường</td>
+        <td>@Html.TextBoxFor(model => model.XaPhuong, new { @class = "form-control" })</td>
+    </tr>
+
+    <tr class="classAnHien" style="@(anHien)">
+        <td class="tdtitle">Quận/ Huyện</td>
+        <td>@Html.TextBoxFor(model => model.QuanHuyen, new { @class = "form-control" })</td>
+        <td class="tdtitle">Tỉnh/ TP</td>
+        <td>@Html.TextBoxFor(model => model.TinhTP, new { @class = "form-control" })</td>
+    </tr>
+    <tr class="classAnHien" style="@(anHien)">
+        <td colspan="4">
+            <div id="tabs" style="width: 30%; height: auto; border: none; float: left; box-sizing: border-box; overflow: hidden; clear: none;" class="ui-tabs ui-widget ui-widget-content ui-corner-all">
+                <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+                    <li class="ui-state-default ui-corner-top ui-tabs-selected ui-state-active ">
+                        <a><span><i class="fa fa-yelp" aria-hidden="true"></i>ThÔNG TIN NƠI  LÀM VIỆC</span></a></li>
+                </ul>
+            </div>
+        </td>
+    </tr>
+    <tr class="classAnHien" style="@(anHien)">
+        <td class="tdtitle">Địa chỉ làm việc (số nhà, đường)</td>
+        <td colspan="3">@Html.TextBoxFor(model => model.DiaChiLamViec, new { @class = "form-control" })</td>
+    </tr>
+
+    <tr class="classAnHien" style="@(anHien)">
+        <td class="tdtitle">Phường xã làm việc</td>
+        <td colspan="3">@Html.TextBoxFor(model => model.PhuongXaLamViec, new { @class = "form-control" })</td>
+    </tr>
+
+    <tr class="classAnHien" style="@(anHien)">
+        <td class="tdtitle">Quận huyện làm việc</td>
+        <td colspan="3">@Html.TextBoxFor(model => model.QuanHuyenLamViec, new { @class = "form-control" })</td>
+    </tr>
+
+</table>
+@*<div style="font-weight: bold; font-style: italic; color: red; margin-top: 10px;">
+    Tôi cam kết thông tin trên là đúng sự thật và Tôi sẽ chịu trách nhiệm hoàn toàn về thông tin đã cung cấp.
+</div>*@

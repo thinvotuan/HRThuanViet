@@ -1,0 +1,66 @@
+﻿@using BatDongSan.Models.DanhMuc;
+@model IPagedList<sp_NS_DanhSachCongNhanBaoHanh_IndexResult>
+@{
+    string[] parameters = TempData["Params"].ToString().Split(',');
+    int i = 1;
+}
+<div id="container">
+    <div id="content">
+        <table class="table table-striped table-hover table-condensed TableMobile ParSanPhamKhoMobile ShowCheckMoBile">
+            <thead>
+                <tr id="trtop">
+                    <th style="width: 30px;">STT
+                    </th>
+                    <th style="width: 250px;">Tên công nhân
+                    </th>
+                    <th style="width: 250px;">CMND
+                    </th>
+                    <th style="width: 250px;">Mã chấm công
+                    </th>
+                    <th style="width: 35px" class="showMeCheck">
+                        <input type="checkbox" name="check-allCN" id="check-allCN">
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    string hoTen = item.ho + " " + item.ten;                
+                    <tr>
+                        <td style="text-align: center" class="sothutu">@item.rownumber</td>
+                        <td>
+                            @hoTen
+                        </td>
+                        <td>@item.CMNDSo</td>
+                        <td style="text-align: center">
+                            @Html.Hidden("MaCongNhanPopup", item.maCongNhan)
+                            @Html.Hidden("TenCongNhanPopup", hoTen)
+                            @Html.Hidden("MaChamCongPopup", item.maChamCong)
+                            @item.maChamCong
+                        </td>
+                        <td style="text-align: center">
+                            <input type="checkbox" class="sanphamcb" name="ChekChonCN" value="@item.maCongNhan" />
+                        </td>
+                    </tr>   
+                    i++;
+                }
+            </tbody>
+        </table>
+        <div>
+            Trang @Model.PageNumber của @Model.PageCount / @ViewBag.Count
+        </div>
+    </div>
+    <div class="form-group">
+        <ul class="pagination">
+            @Html.Raw(Ajax.Pager(new AjaxOptions { UpdateTargetId = "congNhat-panel", OnBegin = "beginPagingCN", OnSuccess = "successPagingCN", OnFailure = "failurePaging" }, Model.PageSize, Model.PageNumber, Model.TotalItemCount,
+            new
+            {
+                controller = "PhieuTangCaCongNhan",
+                action = "LoadDanhSachCongNhat",
+                qSearch = parameters[0],
+                maPhongBan = parameters[1],
+                loaiCN = parameters[2]
+            }))
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,77 @@
+﻿@model BatDongSan.Models.DanhMuc.PhongBanModel
+@{
+    Layout = null;
+    int i = 1;
+    string lstTagPB = ViewData["phongban"].ToString();
+    
+}
+@*<script>
+    $(document).ready(function () {
+        $("#ListTag").select2({
+            placeholder: "Chọn Tag"
+        });
+        $("#btnSave").click(function () {
+            alert();
+        });
+    });
+</script>*@
+
+<table width="100%" class="table table-striped table-hover table-condensed">
+    <tr>
+        <td class="tdtitle">Tag</td>
+        <td style="border: 1px solid #ccc !important;" colspan="3">
+            <select class="form-control selectpicker" id="ListTag" name="ListTag" multiple="multiple" style="min-width: 300px;">
+                @{
+                    if (lstTagPB != null && lstTagPB != string.Empty)
+                    {
+                        foreach (var itemNV in ViewData["lstTag"] as List<BatDongSan.Models.NhanSu.tbl_NS_Tag>)
+                        {
+
+                            if (lstTagPB.Contains(Convert.ToString(itemNV.maTag ?? String.Empty)))
+                            {
+                    <option value="@itemNV.maTag" selected>@itemNV.ten</option>
+                            }
+                            else
+                            {
+                    <option value="@itemNV.maTag">@itemNV.ten</option>                                    }
+                        }
+
+
+                    }
+                    else
+                    {
+                        foreach (var itemNV in ViewData["lstTag"] as List<BatDongSan.Models.NhanSu.tbl_NS_Tag>)
+                        {
+                               
+                    <option value="@itemNV.maTag">@itemNV.ten</option>                                      }
+
+                    }
+                }
+            </select>
+        </td>
+
+    </tr>
+    <tr>
+        <td class="tdtitle">Mã Tag</td>
+        <td>
+            <input type="text" name="maTag" class="form-control"/></td>
+        <td class="tdtitle">Tên Tag</td>
+        <td>
+            <input type="text" name="tenTag" class="form-control" />
+
+        </td>
+    </tr>
+    <tr>
+        <td class="tdtitle">Công trình </td>
+        <td colspan="3">
+            <label class="radio-inline" style="font-size: 13px">
+                @Html.RadioButtonFor(model => model.isVanPhong, true, new { style = "width:auto" }) Công trình
+            </label>
+            <label class="radio-inline" style="font-size: 13px">
+                @Html.RadioButtonFor(model => model.isVanPhong, false, new { style = "width:auto" }) Văn phòng
+            </label>
+        </td>
+    </tr>
+</table>
+
+

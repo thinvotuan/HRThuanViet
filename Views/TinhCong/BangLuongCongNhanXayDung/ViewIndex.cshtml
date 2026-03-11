@@ -1,0 +1,123 @@
+﻿@using BatDongSan.Models.NhanSu;
+@model IPagedList<sp_NS_BangLuongCongNhanXayDungTheoNgay_IndexResult>
+@{
+    int i = 1;
+    int page_ = Convert.ToInt32(ViewBag.page);
+    int total_ = Convert.ToInt32(ViewBag.total);
+
+    BatDongSan.Models.HeThong.Sys_User user1 = new BatDongSan.Models.HeThong.Sys_User();
+    if (Session["User"] != null)
+    {
+        user1 = (BatDongSan.Models.HeThong.Sys_User)Session["User"];
+    }
+}
+
+<table class="table table-striped table-hover table-condensed" id="maintable">
+    <thead>
+        <tr>
+            <th style="width: 45px">STT</th>
+            <th style="width: 125px">Số phiếu</th>
+            <th style="width: 120px">Công trình</th>
+            <th style="width: 120px">Kỳ tính lương</th>
+            <th style="width: 100px">Tháng - Năm</th>
+            <th style="width: 120px">Tổng thực nhận</th>
+            <th style="width: 250px">Nội dung</th>
+            <th style="width: 80px">Trạng thái</th>
+            <th style="width: 100px"></th>
+        </tr>
+    </thead>
+    <tbody id="load">
+        @{
+            var ls = ViewData["lsDanhSach"] as List<sp_NS_BangLuongCongNhanXayDungTheoNgay_IndexResult>;
+        }
+        @if (ls != null && ls.Count > 0)
+        {
+            foreach (var item in ls)
+            {
+            <tr>
+                <td style="text-align: center">@i</td>
+                <td><i class="fa fa-clipboard"></i><a style="color:blue" href="@Url.Action("Edit", "BangLuongCongNhanXayDung", new { id = item.maPhieu })">@item.maPhieu</a>
+                    <br />
+                    <i class="fa fa-calendar" aria-hidden="true"></i>@String.Format("{0: dd/MM/yyyy}", item.ngaylap)
+                </td>
+                <td>@item.tenCongTrinh</td>
+                @* <td style="text-align: right">@String.Format("{0: dd/MM/yyyy}", item.ngayBatDauTinh)</td>
+                <td style="text-align: right">@String.Format("{0: dd/MM/yyyy}", item.ngayKetThucTinh)</td>*@
+                <td>@item.tenKyTinhLuong</td>
+                <td style="text-align: center">@item.thang - @item.nam</td>
+                <td style="text-align: right">@String.Format("{0:#,##0}", item.tongLuongTN)</td>
+                <td>
+                    <div style="max-width: 350px; clear: both; float: none; text-align: left" class="responTangCa">
+                        @Html.Raw(item.ghiChu)
+                    </div>
+                </td>
+                <td style="text-align: center">
+                    <a href="javascript:void(0);" onclick="ViewDetailHistory('@item.maPhieu','@item.maQuiTrinhDuyet')">
+                        @item.tenTrangThaiDuyet</a>
+                </td>
+                <td style="text-align: center; font-size: 18px">
+                    @if ((item.trangThai == 0 && item.nguoiLap == user1.manv) || ((string)ViewBag.Administrator == "true" || (string)ViewBag.AdminNhanSu == "true" || (string)ViewBag.QLChamCong == "true"))
+                    { 
+                        <a href="@Url.Action("Edit", "BangLuongCongNhanXayDung", new { id = item.maPhieu })" title ="Sửa phiếu"><i class="fa fa-pencil-square-o" style="font-size: 30px; color: orange;" aria-hidden="true">|</i></a>                                                 
+                    }
+                    @if ((item.trangThai == 0 && item.nguoiLap == user1.manv) || ((string)ViewBag.Administrator == "true"))
+                    {  
+                        <a class="btnDelete"  onclick="Delete('@item.maPhieu')"  alt="@item.maPhieu" title ="Xoá phiếu"><i class="fa fa-trash" style="font-size: 30px; color: red; cursor: pointer;" aria-hidden="true"></i></a>                      
+                    }
+@*   <a class="btnEdit"  onclick="Update('@item.maPhanCa')"  alt="@item.maPhanCa"  title ="Sửa phiếu"><i class="fa fa-pencil-square-o" style="font-size: 30px; color: orange; cursor: pointer;" aria-hidden="true">| </i></a>
+                    <a class="btnDelete"  onclick="Delete('@item.maPhanCa')" alt="@item.maPhanCa" title ="Xoá phiếu"><i class="fa fa-trash" style="font-size: 30px; color: red; cursor: pointer;" aria-hidden="true"></i></a>            *@
+
+                </td>
+            </tr> 
+                    i++;
+            }
+        }
+        <tr>
+            <td colspan="9" style="text-align: left" class="clrBeforeMobile">
+                @{
+                
+                    if (page_ > 1)
+                    {
+        
+                    <a class="pageFirst" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(1);">First</a> <a class="pagePrevious" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ - 1));">
+                Previous</a>
+       
+                    }
+
+
+                    if (page_ - 2 >= 1)
+                    { 
+                    <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ - 2));">
+                        @(page_ - 2) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ - 1));">
+                            @(page_ - 1) </a>
+                    } <span class="pageActive">@page_</span>
+                    if (page_ + 2 <= total_)
+                    { 
+                    <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ + 1) );">
+                        @(page_ + 1) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ + 2));">
+                            @(page_ + 2) </a>
+                    }
+
+                    if (page_ < total_)
+                    { 
+        
+                    <a class="pageNext" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ + 1));">Next</a> <a class="pageLast" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@total_);">
+                Last</a>
+        
+                    }
+        
+                    <span>Tổng số dòng :</span><strong>@ViewBag.totalRow</strong>
+                }
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+@*<div>
+    Trang @Model.PageNumber của @Model.PageCount / @ViewBag.Count
+</div>
+<div>
+    <ul class="pagination">
+        @Html.Raw(Ajax.Pager(new AjaxOptions { UpdateTargetId = "content", OnBegin = "beginPaging", OnSuccess = "successPaging", OnFailure = "failurePaging" }, Model.PageSize, Model.PageNumber, Model.TotalItemCount, new { controller = "PhanCaCongNhan", action = "Index", qSearch = ViewBag.Search }))
+    </ul>
+</div>*@

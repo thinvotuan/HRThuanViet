@@ -1,0 +1,47 @@
+﻿@using BatDongSan.Models.DanhMuc;
+@{
+    var listPC = ViewBag.ListPC as List<tbl_NS_PhanCa_CongNhat>;
+    int i = 1;
+}
+<div id="container">
+    <div id="content">
+        <table class="table table-striped table-hover table-condensed TableMobile ParSanPhamKhoMobile ShowCheckMoBile">
+            <thead>
+                <tr id="trtop">
+                    <th style="width: 30px;">STT
+                    </th>
+                    <th style="width: 250px;">Mã phân ca
+                    </th>
+                    <th style="width: 250px;">Tên phân ca
+                    </th>                 
+                    <th style="width: 35px" class="showMeCheck">
+                        <input type="checkbox" name="check-allPCLV" id="check-allPCLV">
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (listPC != null && listPC.Count > 0)
+                {
+                    foreach (var item in listPC)
+                    {                   
+                    <tr>
+                        <td style="text-align: center" class="sothutu">@i</td>
+                        <td>
+                            @item.maPhanCa
+                        </td>
+                        <td>
+                            @Html.Hidden("maPhanCaPopup", item.maPhanCa)
+                            @Html.Hidden("tenPhanCaPopup", item.tenPhanCa)
+                            @item.tenPhanCa
+                        </td>
+                        <td style="text-align: center">
+                            <input type="checkbox" class="sanphamcb" name="ChekChonMCC" value="@item.maPhanCa" />
+                        </td>
+                    </tr>   
+                        i++;
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

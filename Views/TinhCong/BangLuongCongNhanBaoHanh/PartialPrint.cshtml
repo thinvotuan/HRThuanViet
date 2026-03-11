@@ -1,0 +1,104 @@
+﻿@using BatDongSan.Models.PhieuDeNghi;
+@model BangLuongCongNhanXayDungModel
+@{
+    var groupCN = ViewBag.GroupCN as List<BatDongSan.Models.NhanSu.sp_NS_BangLuongCongNhatBH_InChamCongResult>;
+    var listCN = ViewBag.ListCN as List<BatDongSan.Models.NhanSu.sp_NS_BangLuongCongNhatBH_InChamCongResult>;
+}
+
+
+
+<div id="load-nhathauinfo">
+    <div>
+        <div style="text-align: center; line-height: 23px; margin-bottom: 10px;">
+            <span style="text-transform: uppercase; font-weight: bold; font-size: 19px;">Bảng tổng hợp chấm công công nhật bảo hành tháng @(Model.NgayBatDauTinh.Value.Month)/@(Model.NgayBatDauTinh.Value.Year)</span><br />
+            <span style="font-size: 14px;">Từ ngày: <b>@string.Format("{0:dd/MM/yyyy}", Model.NgayBatDauTinh)</b></span>
+            <span style="font-size: 14px;">Đến ngày: <b>
+                @string.Format("{0:dd/MM/yyyy}", Model.NgayKetThucTinh)</b></span>
+            @Html.Hidden("maPhieuLuong", @Model.MaPhieu)
+        </div>
+        <div style="position: relative" id="container">
+            <table class="table table-striped table-hover table-condensed  TableMobile IndexNhanVienPNP " id="tbl-users" style="font-size: 12px; border-collapse: collapse; width: 100%">
+                <thead>
+                    <tr>
+                        <th style="width: 25px; text-align: center; vertical-align: middle!important; border: 1px solid #000;" rowspan="2">STT</th>
+                        <th style="width: 150px; text-align: center; vertical-align: middle!important; border-bottom: 1px solid #000; border-right: 1px solid #000; border-top: 1px solid #000" rowspan="2">Ngày làm</th>
+                        <th style="width: 25px; text-align: center; vertical-align: middle!important; border: 1px solid #000;" rowspan="2">Ca làm việc</th>
+                        <th style="width: 150px; text-align: center; vertical-align: middle!important; border-bottom: 1px solid #000; border-right: 1px solid #000; border-top: 1px solid #000" rowspan="2">Công trình</th>
+                        <th colspan="3" style="vertical-align: bottom!important; border-bottom: 1px solid #000; border-right: 1px solid #000; border-top: 1px solid #000">Thời gian làm việc trong ngày</th>
+                        <th style="width: 250px; text-align: center; vertical-align: middle!important; border-bottom: 1px solid #000; border-right: 1px solid #000; border-top: 1px solid #000" rowspan="2">Ghi chú</th>
+                    </tr>
+                    <tr>
+                        <th style="text-align: center; vertical-align: middle!important; width: 100px; border-bottom: 1px solid #000; border-right: 1px solid #000; border-top: 1px solid #000">Giờ bắt đầu
+                        </th>
+                        <th style="text-align: center; vertical-align: middle!important; width: 100px; border-bottom: 1px solid #000; border-right: 1px solid #000; border-top: 1px solid #000">Giờ kết thúc
+                        </th>
+                        <th style="text-align: center; vertical-align: middle!important; width: 100px; border-bottom: 1px solid #000; border-right: 1px solid #000; border-top: 1px solid #000">Số giờ chấm công
+                        </th>
+                        @*  <th style="text-align: center; vertical-align: middle!important; width: 100px; border-bottom: 1px solid #000; border-right: 1px solid #000; border-top: 1px solid #000">Số giờ tăng ca TT
+                        </th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (groupCN != null && groupCN.Count > 0)
+                    {
+                        foreach (var item in groupCN)
+                        {
+                            int stt = 0;
+                            var listItem = listCN.Where(d => d.maCongNhan == item.maCongNhan);
+                        <tr style="color: green; font-weight: bold">
+                            <td style="text-align: left; border: 1px solid #000;" colspan="7">@item.maCongNhan - @item.tenCongNhan</td>
+                        </tr>
+                            foreach (var itemCN in listItem)
+                            {
+                        <tr>
+                            <td style="text-align: center; border: 1px solid #000;">@(++stt)</td>
+                            <td style="text-align: center; border-bottom: 1px solid #000; border-right: 1px solid #000;">
+                                @string.Format("{0:dd/MM/yyyy}", itemCN.ngayTinhCong)
+                            </td>
+                            <td style="text-align: left; border-bottom: 1px solid #000; border-right: 1px solid #000;">
+                                @itemCN.maCaLamViec
+                            </td>
+                            <td style="text-align: left; border-bottom: 1px solid #000; border-right: 1px solid #000;">
+                                @itemCN.maCongTrinh
+                            </td>
+                            <td style="text-align: center; border-bottom: 1px solid #000; border-right: 1px solid #000;">
+                                @itemCN.gioBatDau
+                            </td>
+                            <td style="text-align: center; border-bottom: 1px solid #000; border-right: 1px solid #000;">
+                                @itemCN.gioKetThuc
+                            </td>
+                            <td style="text-align: right; border-bottom: 1px solid #000; border-right: 1px solid #000;">
+                                @itemCN.soGioChamCongTT
+                            </td>
+                           @* <td style="text-align: right; border-bottom: 1px solid #000; border-right: 1px solid #000;">
+                                @itemCN.soGioTangCaThucTe
+                            </td>*@
+                            <td style="text-align: left; border-bottom: 1px solid #000; border-right: 1px solid #000;">
+                                @itemCN.ghiChu
+                            </td>
+                        </tr>
+                            }
+                        <tr style="color: Navy; font-weight: bold">
+                            <td style="text-align: left; border: 1px solid #000;" colspan="3">Tổng cộng</td>
+                            <td style="text-align: right; border-bottom: 1px solid #000; border-right: 1px solid #000;"></td>
+                            <td style="text-align: right; border-bottom: 1px solid #000; border-right: 1px solid #000;"></td>
+                            <td style="text-align: right; border-bottom: 1px solid #000; border-right: 1px solid #000;"></td>
+                            <td style="text-align: right; border-bottom: 1px solid #000; border-right: 1px solid #000;">@String.Format("{0:#,##0.##}", listItem.Sum(s => s.soGioChamCongTT))</td>
+                            @*  <td style="text-align: right; border-bottom: 1px solid #000; border-right: 1px solid #000;">@String.Format("{0:#,##0.##}", listItem.Sum(s => s.soGioChamCongTT))</td>*@
+                            <td style="text-align: right; border-bottom: 1px solid #000; border-right: 1px solid #000;"></td>
+                        </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+            <br />
+        </div>
+        <style type="text/css">
+            @@media print {
+                body {
+                    -webkit-print-color-adjust: exact;
+                }
+            }
+        </style>
+    </div>
+</div>

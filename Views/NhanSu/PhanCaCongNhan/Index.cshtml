@@ -1,0 +1,390 @@
+﻿@using BatDongSan.Models.DanhMuc;
+@model IPagedList<sp_NS_PhanCa_CongNhan_IndexResult>
+@{
+    ViewBag.Title = "Phân ca công nhân";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/additional-methods.min.js"></script>
+<script src="~/Scripts/autoNumeric.js"></script>
+<script src="~/Scripts/batdongsan.validate.js"></script>
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/Scripts/vi.js"></script>
+<script src="~/Scripts/bootstrap-datetimepicker.min.js"></script>
+<link rel="stylesheet" href="~/Content/bootstrap-datetimepicker.min.css" />
+<script src="~/Scripts/batdongsan.utils.js"></script>
+<link rel="stylesheet" href="~/Content/batdongsan-alert.css" />
+<script type="text/javascript" src="~/Scripts/Jquery.treeview/jquery.treeview.js"></script>
+<link rel="stylesheet" href="~/Scripts/Jquery.treeview/jquery.treeview.css" />
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#btnTimKiem').click(function () {
+            LoadPhanCaXD();
+        });
+
+        $('#btnTimKiemBH').click(function () {
+            LoadPhanCaBH();
+        });
+
+        $('#btnSearchTC').click(function () {
+            SearchTC()
+        });
+
+        //setting phong ban//
+        $("#navigation1").treeview({
+            persist: "location",
+            unique: false,
+            collapsed: true
+        }).find(".expandable-hitarea").click();
+
+
+        $('ul.dropdown-menu .hitarea').on('click', function (event) {
+            event.stopPropagation();
+        });
+
+        $('#txtsearch').on("input", function () {
+
+            $('#navigation1').filterLink($('#txtsearch').val());
+        });
+
+        $("#phongban-dropdown-menu").removeAttr("style");
+
+        $("#customModal").on("hide.bs.modal", function () {
+            $("#custom-panel").html("");
+        });
+
+
+        $(document).on("click", "#phongban-dropdown-menu li a", function () {
+            $("#btnPhongBan").val(this.id);
+            $(this).parents(".dropdown").find('.btn').html($(this).text() + ' &nbsp;<span class="caret"></span>');
+            $("#btnSearchTC").click();
+        })
+        //End
+        $(".tabToggle").click(function () {
+            $(".tabToggle").removeClass("ui-tabs-selected ui-state-active activeColorTab");
+            $(".contentToggle").hide(300);
+            var index = $(".tabToggle").index(this);
+            $(".tabToggle").eq(index).addClass("ui-tabs-selected ui-state-active activeColorTab");
+            $(".contentToggle").eq(index).show(300);
+        });
+
+        $('#btnNhanVien_Tab3').click(function () {
+            var url = '@Url.Action("DanhSachNhanVien_Modal", "PhanCaCongNhan")';
+            showPopup(url, 980, 550);
+        });
+
+        $('#btnSearchTC_Tab3').click(function () {
+            SearchTC_Tab3()
+        });
+
+        $("#tab_3").click(function () {
+            SearchTC_Tab3();
+        });
+
+
+        $("#btnSearch").click(function () {
+            var qsearch = $("#pref-search").val().replace(/ /gi, '+');
+            $('#customModal').modal();
+            var Url = '@Url.Action("LoadDanhSachCongNhatPhanCa", "PhanCaCongNhan")' + '?maPhanCa=' + $("#maPhanCaPopUp").val() + '&qSearch=' + qsearch;
+            beginPagingCN();
+            $('#congNhat-panel').load(Url, function () {
+                successPagingCN();
+            });
+        });
+    });
+
+    function ThemPhanCa(loaiPC) {
+        var Create = "@Url.Action("Create", "PhanCaCongNhan")" + '?loaiPC=' + loaiPC;
+        location.href = Create;
+    }
+
+
+    function Update(maPhanCa) {
+        var url = "@Url.Action("Edit", "PhanCaCongNhan")" + "/" + maPhanCa;
+        location.href = url;
+    }
+    function UpdateNhanVien(maPhanCa) {
+        var url = "@Url.Action("EditNhanVien", "PhanCaCongNhan")" + "/" + maPhanCa;
+        location.href = url;
+    }
+    function QuyDinhGio(maPhanCa) {
+        var url = "@Url.Action("Details", "PhanCaCongNhan")" + "/" + maPhanCa;
+        location.href = url;
+    }
+    function Delete(maPhanCa) {
+        var url = "@Url.Action("Delete", "PhanCaCongNhan")" + "/" + maPhanCa;
+        bootbox.confirm("Bạn có muốn xóa phân ca này hay không", function (result) {
+            if (result) {
+                var form = document.getElementById("form-listview");
+                form.method = "post";
+                form.action = url;
+                form.submit();
+            }
+        });
+    }
+    function enterToSeacrh(event) {
+        if (event.keyCode == 13)
+            $("#btnTimKiem").click();
+    }
+
+    function enterToSeacrhBH(event) {
+        if (event.keyCode == 13) {
+            LoadPhanCaBH();
+        }
+    }
+
+    function enterToSearchCN(event) {
+        if (event.keyCode == 13)
+            $("#btnSearch").click();
+    }
+
+
+    function XemDanhSach(maPhanCa) {
+        var qsearch = $("#pref-search").val().replace(/ /gi, '+');
+        $('#customModal').modal();
+        var Url = '@Url.Action("LoadDanhSachCongNhatPhanCa", "PhanCaCongNhan")' + '?maPhanCa=' + maPhanCa + '&qSearch=' + qsearch;
+        beginPagingCN();
+        $('#congNhat-panel').load(Url, function () {
+            successPagingCN();
+        });
+    }
+
+    function beginPagingCN(args) {
+        $('#congNhat-panel').fadeOut('fast');
+    }
+
+    function successPagingCN() {
+        $('#congNhat-panel').fadeIn('fast');
+    }
+
+    function enterToSeacrh(event) {
+        if (event.keyCode == 13)
+            $("#btnTimKiem").click();
+    }
+
+    function OnCriteriaPCTC(page) {
+        var giatri = $("#qSearchTC").val().trim();
+        giatri = giatri.replace(/ /gi, '+');
+        var valPhongBan = $("#btnPhongBan").val().replace(/ /gi, '+');
+        var url = '@Url.Action("LoadPhanCaNhanVienChiTiet", "PhanCaCongNhan")' + "?maPhongBan=" + valPhongBan + "&qSearch=" + giatri + "&_page=" + page;
+        var imageUrl = '<div id="divMsgTC" align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+        $('#contentPC').html(imageUrl);
+        $('#contentPC').load(url, function () {
+        });
+    }
+
+    function enterToSeacrhTC(event) {
+        if (event.keyCode == 13)
+            $("#btnSearchTC").click();
+    }
+    function SearchTC() {
+
+        var giatri = $("#qSearchTC").val().trim();
+        giatri = giatri.replace(/ /gi, '+');
+        var valPhongBan = $("#btnPhongBan").val().replace(/ /gi, '+');
+
+        var url = '@Url.Action("LoadPhanCaNhanVienChiTiet", "PhanCaCongNhan")' + "?maPhongBan=" + valPhongBan + "&qSearch=" + giatri + "&_page=0";
+
+        var imageUrl = '<div id="divMsgTC" align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+        $('#contentPC').html(imageUrl);
+        $('#contentPC').load(url, function () {
+        });
+    }
+
+    function SearchTC_Tab3() {
+        OnCriteriaPCTC_Tab3(1);
+    }
+
+    function OnCriteriaPCTC_Tab3(page) {
+        var giatri = $("#qSearchTC_Tab3").val().trim();
+        giatri = giatri.replace(/ /gi, '+');
+
+        var url = '@Url.Action("_LoadNhanVienThuocCheDoCongThemGio", "PhanCaCongNhan")' + "?qSearch=" + giatri + "&_page=" + page;
+        var imageUrl = '<div id="divMsgTC_Tab3" align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+
+        $('#contentPC_Tab3').html(imageUrl);
+        $('#contentPC_Tab3').load(url, function () {
+        });
+    }
+
+    function XoaNhanVienThuocCheDoThemGio(maNhanVien) {
+        bootbox.confirm("Bạn có muốn xóa nhân viên này?", function (result) {
+            if (result) {
+                var url = "@Url.Action("XoaNhanVienThuocCheDoCongThemGio", "PhanCaCongNhan")";
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data: {
+                        'maNhanVien': maNhanVien
+                    },
+                    success: function (result) {
+                        if (result == '') {
+                            Alert.success("Xóa thành công", "Thông báo", { displayDuration: 2000 });
+                            SearchTC_Tab3();
+                        }
+                        else {
+                            Alert.success(result, "Thông báo", { displayDuration: 2000 });
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    function LoadPCBH(loaiPC) {
+        $("#loaiPhanCa").val(loaiPC);
+        if (loaiPC == 2) {
+            LoadPhanCaBH();
+        }
+    }
+
+
+    function LoadPhanCaXD() {
+        var searchText = $('#searchString').val().replace(/\ /g, '+');
+        var url = "@Url.Action("Index", "PhanCaCongNhan")" + "?qSearch=" + searchText + "&loaiPhanCa=" + $("#loaiPhanCa").val();
+        beginPaging();
+        $('#content').load(url);
+        successPaging();
+    }
+
+    function LoadPhanCaBH() {
+        var searchText = $('#searchStringBH').val().replace(/\ /g, '+');
+        var url = "@Url.Action("ViewIndexBH", "PhanCaCongNhan")" + "?qSearch=" + searchText + "&loaiPhanCa=" + $("#loaiPhanCa").val();
+        var imageUrl = '<div  align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+        $('#contentBH').html('<tr><td colspan="6">' + imageUrl + '</td></tr>');
+        $('#contentBH').load(url, function () {
+
+        });
+    }
+</script>
+<style>
+    #content td, #contentPC td {
+        border-bottom: 1px inset #ADC2D6;
+        position: relative;
+    }
+
+    #content th, #contentPC th {
+        text-align: center;
+    }
+
+    #filter-panel td {
+        border: none;
+    }
+
+    #navigation1 {
+        overflow: auto;
+        height: 600px;
+    }
+
+    .pageActive, .pageCurrent:hover, .pageNext:hover, .pageLast:hover, .pageFirst:hover, .pagePrevious:hover {
+        padding: 7px 11px;
+        background-color: #4D8AFF;
+        color: #FFFFFF;
+        display: inline-block;
+        border: 1px solid #80ABFF;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .pageCurrent, .pageNext, .pageLast, .pageFirst, .pagePrevious {
+        padding: 7px 11px;
+        background-color: #fff;
+        display: inline-block;
+        border: 1px solid #80ABFF;
+        border-radius: 20px;
+        font-weight: bold;
+    }
+</style>
+<form id="form-listview">
+    @Html.Hidden("loaiPhanCa", "1")
+    <div id="container">
+        <fieldset class="removeBorderFieldset">
+            <div id="tabs" style="" class="ui-tabs ui-widget ui-widget-content ui-corner-all">
+                <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+                    <li class="ui-state-default ui-corner-top ui-tabs-selected ui-state-active activeColorTab tabToggle" onclick="LoadPCBH(1)"><a><span>Phân ca xây dựng</span></a></li>
+                    <li class="ui-state-default ui-corner-top tabToggle" onclick="LoadPCBH(2)">
+                        <a href="#"><span>Phân ca bảo hành</span></a></li>
+                </ul>
+            </div>
+            <div class="contentToggle">
+                <div id="filter-panel" class="collapse filter-panel" style="display: block; position: relative">
+                    <div class="panel panel-default background_top">
+                        <div class="panel-body">
+                            <div>
+                                <input type="text" id="searchString" value="@ViewBag.Search" class="form-control" style="width:300px;float:left" placeholder="Nhập giá trị tìm kiếm" onkeypress="enterToSeacrh(event);" />
+                                <button class="btn btn-info" id="btnTimKiem" type="button" style="float: left; margin-left: 5px">Tìm kiếm</button>
+                                <button class="btn btn-info" id="btnThem" onclick="ThemPhanCa(1)" type="button" style="float: right">Thêm</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    @{Html.RenderPartial("ViewIndex");}
+                </div>
+            </div>
+            <div class="contentToggle" style="display: none">
+                <div id="filter-panel-bh" class="collapse filter-panel" style="display: block; position: relative">
+                    <div class="panel panel-default background_top">
+                        <div class="panel-body">
+                            <div>
+                                <input type="text" id="searchStringBH" value="@ViewBag.Search" class="form-control" style="width:300px;float:left" placeholder="Nhập giá trị tìm kiếm" onkeypress="enterToSeacrhBH(event);" />
+                                <button class="btn btn-info" id="btnTimKiemBH" type="button" style="float: left; margin-left: 5px">Tìm kiếm</button>
+                                <button class="btn btn-info" id="btnThem" onclick="ThemPhanCa(2)" type="button" style="float: right">Thêm</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="contentBH">
+                    @* @{Html.RenderPartial("ViewIndexBH");}*@
+                </div>
+            </div>
+        </fieldset>
+    </div>
+</form>
+
+
+<div id="customModal" class="modal fade" role="dialog">
+    <style>
+        #tbl-sanpham td {
+            border: 0 !important;
+        }
+    </style>
+    <div class="modal-dialog modal-lg">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header" style="cursor: move; background-color: #f8f8e4; padding: 11px; min-height: 40px;">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                @* <h4 class="modal-title">Chọn công nhật</h4>*@
+            </div>
+            <div class="modal-body">
+                <div class="container" style="width: 90%">
+                    <div class="row">
+                        <table class="table table-condensed TableMobile TableHeaderMobile MinWithSelect" id="tbl-sanpham">
+                            <tr class="background_tr">
+                                <td><b>Tìm kiếm</b></td>
+                                <td>
+                                    <div style="display: inline-flex; width: 100%">
+                                        <input type="text" class="form-control input-sm" style="width: 100%" id="pref-search" value="" onkeypress="enterToSearchCN(event)">
+                                        <div style="width: 71px; float: right">
+                                            <button id="btnSearch" type="button" class="btn btn-primary btn-sm" style="border: 1px double; margin-left: 5px">
+                                                <span class="glyphicon glyphicon-search"></span>Tìm kiếm
+                                            </button>
+                                        </div>
+                                        @Html.Hidden("maPhanCaPopUp", string.Empty)
+                                    </div>
+                                </td>
+                                <td colspan="4"></td>
+                            </tr>
+                        </table>
+                        <div id="congNhat-panel">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

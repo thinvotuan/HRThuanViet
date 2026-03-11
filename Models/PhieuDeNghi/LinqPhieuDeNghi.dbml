@@ -1,0 +1,825 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="NhanSuTVConStruction" Class="LinqPhieuDeNghiDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Table Name="dbo.tbl_NS_PhieuTangCa_DSNhanVien" Member="tbl_NS_PhieuTangCa_DSNhanViens">
+    <Type Name="tbl_NS_PhieuTangCa_DSNhanVien">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="soPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maNhanVien" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="userId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_NS_PhieuNghiPhep" Member="tbl_NS_PhieuNghiPheps">
+    <Type Name="tbl_NS_PhieuNghiPhep">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="maPhieu" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="maNhanVien" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="soNgayNamVien" Type="System.Decimal" DbType="Decimal(3,1)" CanBeNull="true" />
+      <Column Name="loaiThoiGianNghi" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="ngayBatDau" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="loaiNgayBatDau" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ngayKetThuc" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="loaiNgayKetThuc" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="loaiNghiPhep" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="lyDo" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="phanTramHuongNamVien" Type="System.Decimal" DbType="Decimal(4,1)" CanBeNull="true" />
+      <Column Name="soNgayNghiThucTe" Type="System.Decimal" DbType="Decimal(4,1)" CanBeNull="true" />
+      <Column Name="trangThai" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="ghiChu" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="NVarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="ngaylap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="soNgayNghiPhepThucTe" Type="System.Decimal" DbType="Decimal(4,1)" CanBeNull="true" />
+      <Column Name="phanTramHuongLuong" Type="System.Decimal" DbType="Decimal(4,1)" CanBeNull="true" />
+      <Column Name="loaiNghiTrucTuyen" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_NS_PhieuDiLamLai" Member="tbl_NS_PhieuDiLamLais">
+    <Type Name="tbl_NS_PhieuDiLamLai">
+      <Column Name="soPhieu" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="maNhanVien" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ngayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ngayDiLamLai" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ghiChu" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_NS_PhieuDieuChuyen" Member="tbl_NS_PhieuDieuChuyens">
+    <Type Name="tbl_NS_PhieuDieuChuyen">
+      <Column Name="soPhieu" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="nguoiLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ngayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="maNhanVien" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ngayChuyen" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="maPhongBanMoi" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maChucDanhMoi" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="boPhanTinhLuongMoi" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="noiDung" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="maPhongBanCu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maChucDanhCu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="boPhanTinhLuongCu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="loaiDieuChuyen" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="tiLePhuCapCu" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="tiLePhuCapMoi" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="maPhanCaMoi" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maPhanCaCu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_NS_PhieuCongTac" Member="tbl_NS_PhieuCongTacs">
+    <Type Name="tbl_NS_PhieuCongTac">
+      <Column Name="maPhieu" Type="System.String" DbType="VarChar(20) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="maNhanVien" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="ngayBatDau" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ngayKetThuc" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="gioBatDau" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="gioKetThuc" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="loaiCongTac" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="noiCongTac" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="quocGiaCongTac" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="lyDo" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="phuongTien" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="phuCap" Type="System.Decimal" DbType="Decimal(10,0)" CanBeNull="true" />
+      <Column Name="trangThai" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="ghiChu" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ngayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="soNgayCongTac" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="phongBanCongTac" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="congTacNgoai" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="noiDenCongTacNgoai" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_NS_PhieuThoiViec" Member="tbl_NS_PhieuThoiViecs">
+    <Type Name="tbl_NS_PhieuThoiViec">
+      <Column Name="soPhieu" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="maNhanVien" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="ngayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ngayThoiViec" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="maLyDoThoiViec" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ghiChu" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="choPhepVaoERPKhac" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_NS_PhieuDieuChuyen_NhanVien" Member="tbl_NS_PhieuDieuChuyen_NhanViens">
+    <Type Name="tbl_NS_PhieuDieuChuyen_NhanVien">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="soPhieu" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="maNhanVien" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="maPhongBanCu" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="maChucDanhCu" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="boPhanTinhLuongCu" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="maPhanCaCu" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="tiLePhuCapCu" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="maPhongBanMoi" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="maChucDanhMoi" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="boPhanTinhLuongMoi" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="maPhanCaMoi" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="tiLePhuCapMoi" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="ngayChuyen" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_NS_PhieuDeNghi_ViPham" Member="tbl_NS_PhieuDeNghi_ViPhams">
+    <Type Name="tbl_NS_PhieuDeNghi_ViPham">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="maPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maNhanVien" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maCongViec" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="soNgayRangBuoc" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ngayBatDau" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ngayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_DN_NghiPhepNhanVien" Member="tbl_DN_NghiPhepNhanViens">
+    <Type Name="tbl_DN_NghiPhepNhanVien">
+      <Column Name="maNhanVien" Type="System.String" DbType="NVarChar(20) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="nam" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="maPhongBan" Type="System.String" DbType="NVarChar(24)" CanBeNull="true" />
+      <Column Name="capBacQuanLy" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="soNgayPhepConLaiNamCu" Type="System.Decimal" DbType="Decimal(3,1)" CanBeNull="true" />
+      <Column Name="soNgayPhepTonDuocDuyet" Type="System.Decimal" DbType="Decimal(3,1)" CanBeNull="true" />
+      <Column Name="soNgayPhepQuiDinh" Type="System.Decimal" DbType="Decimal(3,1)" CanBeNull="true" />
+      <Column Name="soNgayPhepThamNien" Type="System.Decimal" DbType="Decimal(3,1)" CanBeNull="true" />
+      <Column Name="soNgayPhepNamHienTai" Type="System.Decimal" DbType="Decimal(3,1)" CanBeNull="true" />
+      <Column Name="ngayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="soNgayPhepDacBiet" Type="System.Decimal" DbType="Decimal(3,1)" CanBeNull="true" />
+      <Column Name="isDauKy" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="soNgayPhepBoSung" Type="System.Double" DbType="Float" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_NS_KhaiBaoYTe" Member="tbl_NS_KhaiBaoYTes">
+    <Type Name="tbl_NS_KhaiBaoYTe">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="MaNhanVienLapPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NgayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="MaNhanVien" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MaPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="TrangThaiLamViecTuXa" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrangThaiTiepXuc" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="NgayTiepXuc" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="TrangThaiPhongToaTaiKhuVucMinhSong" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TuNgayPhongToa" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DenNgayPhongToa" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="GhiChuPhongToa" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TrangThaiPhongToaGan" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="GhiChuPhongToaGan" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TrangThaiLayMauXetNghiem" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="SoLanXetNghiem" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NgayLayMau" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="TrangThaiHo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrangThaiSotTren37" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrangThaiKhoTho" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrangThaiDauHong" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrangThaiMatViGiac" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrangThaiMatKhuuGiac" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrieuChungKhac" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="GioiTinh" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="DienThoai" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="DiaChiHienNay" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="MaTinhThanh" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IDQuanHuyen" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TrangThaiNguoiKhai" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="XacNhan" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TenPhuongXa" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TuNgayPhongToaGan" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DenNgayPhongToaGan" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_NS_TiemVacXin" Member="tbl_NS_TiemVacXins">
+    <Type Name="tbl_NS_TiemVacXin">
+      <Column Name="MaPhieu" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="NgayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="NguoiLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="GioiTinh" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="NgheNghiep" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="NamSinh" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CMND" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="SoTheBHYT" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DanToc" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="QuocTich" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="SoNha" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="XaPhuong" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="QuanHuyen" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TinhTP" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DiaChiLamViec" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="PhuongXaLamViec" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="QuanHuyenLamViec" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="MaNhanVien" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NoiDung" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TrangThaiTimVacXin" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="XacNhan" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="SoDienThoai" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_NS_PhieuDanhGiaNhanVien_LamViecTaiNha_ChiTiet" Member="tbl_NS_PhieuDanhGiaNhanVien_LamViecTaiNha_ChiTiets">
+    <Type Name="tbl_NS_PhieuDanhGiaNhanVien_LamViecTaiNha_ChiTiet">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="MaPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MaNhanVien" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="GhiChu" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TyLeHoanThanhCongViec" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="keHoachLamViec" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_NS_PhieuDanhGiaNhanVien_LamViecTaiNha" Member="tbl_NS_PhieuDanhGiaNhanVien_LamViecTaiNhas">
+    <Type Name="tbl_NS_PhieuDanhGiaNhanVien_LamViecTaiNha">
+      <Column Name="MaPhieu" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="MaNVLPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="TuNgay" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DenNgay" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="NgayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="NoiDung" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="XacNhan" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_NS_PhieuCapNhatNgayCong" Member="tbl_NS_PhieuCapNhatNgayCongs">
+    <Type Name="tbl_NS_PhieuCapNhatNgayCong">
+      <Column Name="maPhieuCapNhatNgayCong" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ngayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="noiDung" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="thang" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="nam" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="trangThaiDuyet" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_NS_PhieuCapNhatNgayCong_NhanVien" Member="tbl_NS_PhieuCapNhatNgayCong_NhanViens">
+    <Type Name="tbl_NS_PhieuCapNhatNgayCong_NhanVien">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="maPhieuCapNhatNgayCong" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maNhanVien" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="soNgayCong" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="soNgayNghiPhep" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="soNgayLe" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="ngayQuyet" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="congTac" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="nghiPhep" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="nghiLe" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="luyKeThanhTruoc" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="tongCong" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="thang" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="nam" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_NS_ThongKeTiemVacXin" Member="tbl_NS_ThongKeTiemVacXins">
+    <Type Name="tbl_NS_ThongKeTiemVacXin">
+      <Column Name="MaPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NgayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="NguoiLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MaNhanVien" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="TrangThaiTiemMui1" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="LoaiVacXinMui1" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NgayTiemMui1" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DaCoThongTinTrenSSKDTMui1" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT1" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="CoGiayXacNhanMui1NhungChuaCoSSKDT" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrangThaiTiemMui2" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="LoaiVacXinMui2" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NgayTiemMui2" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DaCoThongTinTrenSSKDTMui2" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="CoGiayXacNhanMui1NhungChuaCoSSKDT2" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT2" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrangThaiChuaNhiemCovid" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrangThaiDangDieuTri" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrangThaiDaKhoiBenhCoGiayXacNhanCQYT" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrangThaiDaKhoiBenhKhongGiayXacNhanCQYT" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="DaGuiCapNhatThongTin" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="ChuaCapNhat" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="KhongBitCachCapNhatThongTin" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="GhiChu" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TrangThaiXacNhan" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="LanCapNhat" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_NS_ThuNhapKhac_DSNhanVien" Member="tbl_NS_ThuNhapKhac_DSNhanViens">
+    <Type Name="tbl_NS_ThuNhapKhac_DSNhanVien">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="soPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maNhanVien" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="soTien" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="lyDoNV" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="soTienDN" Type="System.Double" DbType="Float" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_NS_PhieuTangCa" Member="tbl_NS_PhieuTangCas">
+    <Type Name="tbl_NS_PhieuTangCa">
+      <Column Name="soPhieu" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="nguoiLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ngayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="maNhanVien" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ngayTangCa" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="gioBatDau" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="gioKetThuc" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="loaiTangCa" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="batDauNghiGiuaCa" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ketThucNghiGiuaCa" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="soGioTangCa" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="noiDungTangCa" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="heSoTangCa" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="thoiGianNghiGiuaCa" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="hinhThucTangCa" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ngayKetThuc" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Function Name="dbo.sp_NS_PhieuDeNghiThoiViec_Index" Method="sp_NS_PhieuDeNghiThoiViec_Index">
+    <Parameter Name="trangThaiDuyet" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="tuNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="denNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="qSearch" Type="System.String" DbType="NVarChar(150)" />
+    <Parameter Name="maNhanVien" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="sp_NS_PhieuDeNghiThoiViec_IndexResult">
+      <Column Name="soPhieu" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="maNhanVien" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="maNVNL" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="hoTen" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="ngaylap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ngayThoiViec" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ghiChu" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="trangThai" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="tenPhongBan" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="TenChucDanh" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenLyDoThoiViec" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="tenTrangThaiDuyet" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="maBuocDuyet" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_NS_PhieuQuyetDinhDiLamLai_Index" Method="sp_NS_PhieuQuyetDinhDiLamLai_Index">
+    <Parameter Name="trangThaiDuyet" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="tuNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="denNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="qSearch" Type="System.String" DbType="NVarChar(150)" />
+    <Parameter Name="maNhanVien" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="sp_NS_PhieuQuyetDinhDiLamLai_IndexResult">
+      <Column Name="soPhieu" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="maNhanVien" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="hoTen" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="maNVLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="ngaylap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ngayDiLamLai" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ghiChu" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="trangThai" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="tenPhongBan" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="TenChucDanh" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenTrangThaiDuyet" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="maBuocDuyet" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_NS_PhieuDangKyDieuChuyen_Index" Method="sp_NS_PhieuDangKyDieuChuyen_Index">
+    <Parameter Name="trangThaiDuyet" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="tuNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="denNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="qSearch" Type="System.String" DbType="NVarChar(150)" />
+    <Parameter Name="maNhanVien" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="loaiDieuChuyen" Type="System.String" DbType="NVarChar(100)" />
+    <ElementType Name="sp_NS_PhieuDangKyDieuChuyen_IndexResult">
+      <Column Name="soPhieu" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="maNhanVien" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maNVLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="hoTen" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="ngaylap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ngayChuyen" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="noiDung" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="trangThai" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="phongMoi" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="phongCu" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenChucDanhMoi" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenChucDanhCu" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenTrangThaiDuyet" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="maBuocDuyet" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_PhieuDeNghi_DanhSachNhanVienTheoPhongBan_Index" Method="sp_PhieuDeNghi_DanhSachNhanVienTheoPhongBan_Index">
+    <Parameter Name="maPhongBan" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="qseach" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="page" Type="System.Int32" DbType="Int" />
+    <Parameter Name="rowNumber" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_PhieuDeNghi_DanhSachNhanVienTheoPhongBan_IndexResult">
+      <Column Name="maNhanVien" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="hoTen" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="telephone" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="userName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="userId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="tenPhongBan" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="TenChucDanh" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="email" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="rownumber" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="tongSoDong" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_NS_PhieuCapNhatNgayCong_Index" Method="sp_NS_PhieuCapNhatNgayCong_Index">
+    <Parameter Name="trangThaiDuyet" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="tuNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="denNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="qSearch" Type="System.String" DbType="NVarChar(150)" />
+    <Parameter Name="maNhanVien" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="sp_NS_PhieuCapNhatNgayCong_IndexResult">
+      <Column Name="maPhieuCapNhatNgayCong" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="nguoiLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="hoTen" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="ngaylap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="noiDung" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="nam" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="thang" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TenChucDanh" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenPhongBan" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenTrangThaiDuyet" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="trangThai" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="maBuocDuyet" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_NS_PhieuDangKyTangCaTheoNhom_Index" Method="sp_NS_PhieuDangKyTangCaTheoNhom_Index">
+    <Parameter Name="trangThaiDuyet" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="tuNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="denNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="qSearch" Type="System.String" DbType="NVarChar(150)" />
+    <Parameter Name="maNhanVien" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="sp_NS_PhieuDangKyTangCaTheoNhom_IndexResult">
+      <Column Name="soPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="hoTen" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="ngayTangCa" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ngaylap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="gioBatDau" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="gioKetThuc" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="soGioTangCa" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="noiDungTangCa" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TenChucDanh" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenPhongBan" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="loaiTangCa" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="heSoTangCa" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="tenTrangThaiDuyet" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="trangThai" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="maBuocDuyet" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="maNhanVienTC" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_NS_PhieuDangKyTangCa_Index" Method="sp_NS_PhieuDangKyTangCa_Index">
+    <Parameter Name="trangThaiDuyet" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="tuNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="denNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="qSearch" Type="System.String" DbType="NVarChar(150)" />
+    <Parameter Name="maNhanVien" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="page" Type="System.Int32" DbType="Int" />
+    <Parameter Name="rowNumber" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_NS_PhieuDangKyTangCa_IndexResult">
+      <Column Name="soPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="hoTen" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="ngayTangCa" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ngaylap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="gioBatDau" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="gioKetThuc" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="soGioTangCa" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="noiDungTangCa" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TenChucDanh" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenPhongBan" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="loaiTangCa" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="heSoTangCa" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="tenTrangThaiDuyet" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="trangThai" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="maBuocDuyet" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="maNhanVienTC" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="rownumber" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="tongSoDong" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_NS_LichSuLamViecNhanVien" Method="sp_NS_LichSuLamViecNhanVien">
+    <Parameter Name="maNhanVien" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="sp_NS_LichSuLamViecNhanVienResult">
+      <Column Name="tenNhanVien" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenPhongBan" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="ngayVaoPhongBan" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="nguoiDuaVaoPhongBan" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenChucDanh" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="thongTinQuyenHang" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_PB_DanhSachNhanVien_DieuChuyen_View" Method="sp_PB_DanhSachNhanVien_DieuChuyen_View">
+    <Parameter Name="soPhieu" Type="System.String" DbType="NVarChar(200)" />
+    <ElementType Name="sp_PB_DanhSachNhanVien_DieuChuyen_ViewResult">
+      <Column Name="maNhanVien" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="hoVaTen" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="ngayVaoLam" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="phongBan" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="chucDanh" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="maChucDanh" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="stt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="departmentId" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="soCapBac" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="maChiNhanh" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="tenChiNhanh" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="maPhanCa" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="tenPhanCa" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="tyLePhuCapBanDau" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="maKhoiTinhLuong" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="tenKhoiTinhLuong" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="phongBanMoi" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="chucDanhMoi" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="maChucDanhMoi" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="departmentIdMoi" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="soCapBacMoi" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="maPhanCaMoi" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="tenPhanCaMoi" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="tyLePhuCapMoi" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="maKhoiTinhLuongMoi" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="tenKhoiTinhLuongMoi" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="ngayChuyen" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_NS_PhieuDangKyDieuChuyenNhieuNhanVien_Index" Method="sp_NS_PhieuDangKyDieuChuyenNhieuNhanVien_Index">
+    <Parameter Name="trangThaiDuyet" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="tuNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="denNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="qSearch" Type="System.String" DbType="NVarChar(150)" />
+    <Parameter Name="maNhanVien" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="loaiDieuChuyen" Type="System.String" DbType="NVarChar(100)" />
+    <ElementType Name="sp_NS_PhieuDangKyDieuChuyenNhieuNhanVien_IndexResult">
+      <Column Name="soPhieu" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="maNVLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="ngaylap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="noiDung" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="trangThai" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="tenTrangThaiDuyet" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="maBuocDuyet" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_DN_rptThongKePhepNam_PhieuNghiPhep" Method="sp_DN_rptThongKePhepNam_PhieuNghiPhep">
+    <Parameter Name="maNhanVien" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="sp_DN_rptThongKePhepNam_PhieuNghiPhepResult">
+      <Column Name="maNhanVien" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="hoTen" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="soPhepTonCon" Type="System.Decimal" DbType="Decimal(3,1)" CanBeNull="true" />
+      <Column Name="soPhepNamCon" Type="System.Double" DbType="Float" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_NS_TongSoGioTangCa" Method="sp_NS_TongSoGioTangCa">
+    <Parameter Name="qSearch" Type="System.String" DbType="NVarChar(100)" />
+    <ElementType Name="sp_NS_TongSoGioTangCaResult">
+      <Column Name="maNhanVien" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="hoTen" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="TenChucDanh" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenPhongBan" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="soGioTangCa" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+      <Column Name="soNgayNghiBu" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+      <Column Name="soGioConLai" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_NS_PhieuDangKyCongTac_Index" Method="sp_NS_PhieuDangKyCongTac_Index">
+    <Parameter Name="tuNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="denNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="maNhanVien" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="trangThai" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="qSearch" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="page" Type="System.Int32" DbType="Int" />
+    <Parameter Name="rowNumber" Type="System.Int32" DbType="Int" />
+    <Parameter Name="trangThaiViPham" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_NS_PhieuDangKyCongTac_IndexResult">
+      <Column Name="maPhieu" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="maNhanVien" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="ghiChu" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="tenNhanVien" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenPhongBan" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="tenChucDanh" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ngayTao" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ngayBatDau" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ngayKetThuc" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="loaiCongTac" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="quocGiaCongTac" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tinhCongTac" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="trangThai" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="tenTrangThaiDuyet" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="maBuocDuyet" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="soTT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="tongSoDong" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_NS_PhieuDangKyNghiPhep_Index" Method="sp_NS_PhieuDangKyNghiPhep_Index">
+    <Parameter Name="trangThaiDuyet" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="loaiNghi" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="tuNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="denNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="qSearch" Type="System.String" DbType="NVarChar(150)" />
+    <Parameter Name="maNhanVien" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="page" Type="System.Int32" DbType="Int" />
+    <Parameter Name="rowNumber" Type="System.Int32" DbType="Int" />
+    <Parameter Name="trangThaiViPham" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_NS_PhieuDangKyNghiPhep_IndexResult">
+      <Column Name="maPhieu" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="maNhanVien" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="nguoiLap" Type="System.String" DbType="NVarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="hoTen" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="tenLoaiNghiPhep" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="ngaylap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ngayBatDau" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ngayKetThuc" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="soNgayNghiPhepThucTe" Type="System.Decimal" DbType="Decimal(4,1)" CanBeNull="true" />
+      <Column Name="lyDo" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="trangThai" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TenChucDanh" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenPhongBan" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenTrangThaiDuyet" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="maBuocDuyet" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maQuiTrinhDuyet" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="rownumber" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="tongSoDong" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.NS_KhaiBaoYTe_Index" Method="NS_KhaiBaoYTe_Index">
+    <Parameter Name="tuNgay" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="denNgay" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="maNV" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="qSearch" Type="System.String" DbType="NVarChar(250)" />
+    <ElementType Name="NS_KhaiBaoYTe_IndexResult">
+      <Column Name="MaPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NgayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="tenNhanVien" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="TrangThaiLamViecTuXa" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="tenTinhThanh" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenQuanHuyen" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="TenPhuongXa" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="XacNhan" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.NS_KhaiBaoYTe_Index_Group" Method="NS_KhaiBaoYTe_Index_Group">
+    <Parameter Name="tuNgay" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="denNgay" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="maNV" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="qSearch" Type="System.String" DbType="NVarChar(250)" />
+    <Parameter Name="maTinhThanh" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="idQuanHuyen" Type="System.Int32" DbType="Int" />
+    <ElementType Name="NS_KhaiBaoYTe_Index_GroupResult">
+      <Column Name="MaPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NgayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="NguoiLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="TenNhanVien" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TrangThaiLamViecTuXa" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TenTinhThanh" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TenQuanHuyen" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TenPhuongXa" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="XacNhan" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="LV" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IsCapCon" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.NS_KhaiBaoYTe_XuatFileExcel" Method="NS_KhaiBaoYTe_XuatFileExcel">
+    <Parameter Name="tuNgay" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="denNgay" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="maNV" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="qSearch" Type="System.String" DbType="NVarChar(250)" />
+    <Parameter Name="maTinhThanh" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="idQuanHuyen" Type="System.Int32" DbType="Int" />
+    <ElementType Name="NS_KhaiBaoYTe_XuatFileExcelResult">
+      <Column Name="MaPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NgayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="MaNhanVien" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="tenNhanVien" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="TrangThaiLamViecTuXa" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TenTinhThanh" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="TenQuanHuyen" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="TenPhuongXa" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="XacNhan" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="TrangThaiLamViecTuXa1" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="TrangThaiTiepXuc" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="NgayTiepXuc" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="TrangThaiPhongToaTaiKhuVucMinhSong" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="TuNgayPhongToa" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DenNgayPhongToa" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="GhiChuPhongToa" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TrangThaiPhongToaGan" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="GhiChuPhongToaGan" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TuNgayPhongToaGan" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DenNgayPhongToaGan" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="TrangThaiLayMauXetNghiem" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="SoLanXetNghiem" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NgayLayMau" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="TrangThaiHo" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="TrangThaiSotTren37" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="TrangThaiKhoTho" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="TrangThaiDauHong" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="TrangThaiMatViGiac" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="TrangThaiMatKhuuGiac" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="TrieuChungKhac" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="GioiTinh" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="DienThoai" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="DiaChiHienNay" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="MaTinhThanh" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IDQuanHuyen" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TenNhanVienKeKhaiDum" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.NS_TiemVacXin_Index" Method="NS_TiemVacXin_Index">
+    <Parameter Name="tuNgay" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="denNgay" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="maNV" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="qSearch" Type="System.String" DbType="NVarChar(250)" />
+    <ElementType Name="NS_TiemVacXin_IndexResult">
+      <Column Name="MaPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NgayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="NguoiLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="TenNhanVien" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="GioiTinh" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="NgheNghiep" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="NamSinh" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CMND" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="SoTheBHYT" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DanToc" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="QuocTich" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SoNha" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="XaPhuong" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="QuanHuy" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TinhThanh" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DiaChiLamViec" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="PhuongXaLamViec" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="QuanHuyenLamViec" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="NoiDung" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TrangThaiTim" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="XacNhan" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="SoDienThoai" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_NS_PhieuDanhGia_LamViecTaiNha_Index" Method="sp_NS_PhieuDanhGia_LamViecTaiNha_Index">
+    <Parameter Name="maNhanVien" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="tuNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="denNgay" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="qSearch" Type="System.String" DbType="NVarChar(150)" />
+    <Parameter Name="page" Type="System.Int32" DbType="Int" />
+    <Parameter Name="rowNumber" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_NS_PhieuDanhGia_LamViecTaiNha_IndexResult">
+      <Column Name="MaPhieu" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="MaNVLPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="hoTen" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="TuNgay" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DenNgay" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="XacNhan" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NgayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="NoiDung" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="Rownumber" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="TongSoDong" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TenChucDanh" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="TenPhongBan" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.NS_ThongKeTiemVacXin_Index" Method="NS_ThongKeTiemVacXin_Index">
+    <Parameter Name="tuNgay" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="denNgay" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="maNV" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="qSearch" Type="System.String" DbType="NVarChar(250)" />
+    <Parameter Name="trangThaiTiemMui1" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="trangThaiTiemMui2" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="trangThaiNhiem" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="NS_ThongKeTiemVacXin_IndexResult">
+      <Column Name="tenPhongBan" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenNhanVienLP" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="tenNhanVien" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="MaPhieu" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NgayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="NguoiLap" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MaNhanVien" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="TrangThaiTiemMui1" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="LoaiVacXinMui1" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NgayTiemMui1" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DaCoThongTinTrenSSKDTMui1" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT1" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="CoGiayXacNhanMui1NhungChuaCoSSKDT" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrangThaiTiemMui2" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="LoaiVacXinMui2" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NgayTiemMui2" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DaCoThongTinTrenSSKDTMui2" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="CoGiayXacNhanMui1NhungChuaCoSSKDT2" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT2" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrangThaiChuaNhiemCovid" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrangThaiDangDieuTri" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrangThaiDaKhoiBenhCoGiayXacNhanCQYT" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TrangThaiDaKhoiBenhKhongGiayXacNhanCQYT" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="DaGuiCapNhatThongTin" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="ChuaCapNhat" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="KhongBitCachCapNhatThongTin" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="GhiChu" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TrangThaiXacNhan" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="LanCapNhat" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+</Database>

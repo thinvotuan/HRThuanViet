@@ -1,0 +1,17 @@
+﻿@using BatDongSan.Models.NhanSu
+@model IList<tbl_NS_NhanVien>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Index</h2>
+<div>
+    <ul>
+    @{
+        foreach(var item in Model){
+         <li>@item.ten</li>
+        }
+        }
+        </ul>
+</div>

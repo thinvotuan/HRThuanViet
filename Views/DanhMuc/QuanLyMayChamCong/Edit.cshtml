@@ -1,0 +1,93 @@
+﻿@using BatDongSan.Models.DanhMuc;
+@model HT_MayChamCong
+
+<link rel="stylesheet" href="~/Content/bootstrap-datetimepicker.min.css" />
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/Scripts/vi.js"></script>
+<script src="~/Scripts/bootstrap-datetimepicker.min.js"></script>
+<script src="~/Scripts/autoNumeric.js"></script>
+<script src="~/Scripts/batdongsan.uploadfile.js"></script>
+<style>
+    .successOk {
+        color: green;
+    }
+</style>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#tenMay").on("input", function () {
+            $.ajax({
+                type: "POST",
+                url: "/QuanLyMayChamCong/CheckTeMayChamCong",
+                data: {
+                    tenMay: $("#tenMay").val(), maMay: $("#maMay").val()
+                },
+                error: function () {
+                    alert("Error");
+                    return false;
+                },
+                success: function (result) {
+                    if (result == 1) {
+                        $(".tenMayInfor").html('Tên  máy chấm công này đã tồn tại').addClass('error').removeClass("successOk");
+                        $("#tenMay").addClass("error");
+                        $("#btnSubmit").hide();
+                    }
+                    else {
+                        $(".tenMayInfor").html('Tên máy chấm công này có thể sử dụng').removeClass('error').addClass("successOk");
+                        $("#tenMay").removeClass("error");
+                        if ($("#tenMay").hasClass("error") == false) {
+                            $("#btnSubmit").show();
+                        }
+                    }
+                }
+            });
+
+        });
+    })
+</script>
+<div class="bs-callout bs-callout-info" id="callout-glyphicons-location">
+    <h4 style="color: #1b809e; margin-left: 10px">Cập nhật máy chấm công</h4>
+</div>
+<div style="margin-top: 15px">
+    <table class="table table-responsive" id="tbl-create">
+        <tr>
+            <td class="tdtitle">Mã máy<span style="font-style: italic; color: red">*</span></td>
+            <td>@Html.TextBoxFor(model => model.maMay, new { @class = "form-control", required = "required", @readonly = "readonly" })
+            </td>
+        </tr>
+        <tr>
+            <td class="tdtitle">Tên máy  <span style="font-style: italic; color: red">*</span></td>
+            <td>@Html.TextBoxFor(model => model.tenMay, new { @class = "form-control", required = "required" })
+                <span class="tenMayInfor"></span>
+            </td>
+        </tr>
+         <tr>
+            <td class="tdtitle">Tên công trình  <span style="font-style: italic; color: red">*</span></td>
+            <td>@Html.TextBoxFor(model => model.tenCongTrinh, new { @class = "form-control", required = "required" })
+            </td>
+        </tr>
+        <tr>
+            <td class="tdtitle">Trạng thái sử dụng</td>
+            <td>
+                @Html.CheckBox("trangThai", Model.trangThai == true ? true : false)
+            </td>
+        </tr>
+        <tr>
+            <td class="tdtitle">Ghi chú </td>
+            <td>@Html.TextBoxFor(model => model.ghiChu, new { @style = "text-align:left", @class = "form-control" })
+            </td>
+        </tr>
+    </table>
+</div>
+<style>
+    #tbl-create td {
+        border: none;
+    }
+
+    #tbl-create {
+        margin: 0;
+    }
+
+    #tbl-mota td {
+        border: none;
+    }
+</style>

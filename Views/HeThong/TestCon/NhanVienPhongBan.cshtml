@@ -1,0 +1,15 @@
+﻿@using BatDongSan.Models.NhanSu
+@model MTestModel
+@{
+    ViewBag.Title = "NhanVienPhongBan";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>NhanVienPhongBan</h2>
+@{
+    if(Model.nhanViens.Count >0){
+    foreach(var item in Model.nhanViens){
+    <p>@item.ten</p>
+    }
+    }
+    }

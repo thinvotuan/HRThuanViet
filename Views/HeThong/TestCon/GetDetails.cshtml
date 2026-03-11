@@ -1,0 +1,25 @@
+﻿@using BatDongSan.Models.NhanSu
+@model MTestModel
+@{
+    ViewBag.Title = "GetDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>GetDetails</h2>
+@{
+    <ul>
+        <li>@Model.tenNhanVien</li>
+        
+        <li>@Model.maNhanVien</li>
+        
+        <li>@Model.chucDanh</li>
+    </ul>
+    <ul>
+        @{
+            foreach (var item in Model.mhopDongs)
+            {
+             <li>@item.maQuiTrinhDuyet</li>
+            }
+            }
+    </ul>
+    }

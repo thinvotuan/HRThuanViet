@@ -1,0 +1,39 @@
+﻿@using BatDongSan.Models.NhanSu
+@{
+    ViewBag.Title = "Quyết toán thuế";
+    Layout = "";
+    var ls = ViewBag.List as List<sp_NS_QuyetToanThueChiTietResult>;
+}
+@{
+    if (ls != null && ls.Count() > 0)
+    {
+        int stt = 1;
+        foreach (var item in ls.ToList())
+        {
+                           
+    <tr>
+        <td align="center" data-label="STT">
+            @stt
+        </td>
+       
+        <td>
+            @item.maNhanVien
+        </td>
+        <td style="text-align: left">
+            @item.tenNhanVien
+        </td>
+         <td>
+            @item.tenPhongBan
+        </td>
+        <td style="text-align: right">
+            @String.Format("{0:#,##0}", item.soTien)
+        </td>
+        <td style="text-align: center">
+            @item.ghiChu
+        </td>
+        
+    </tr>
+            stt++;
+        }
+    }
+}

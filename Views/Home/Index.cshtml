@@ -1,0 +1,68 @@
+﻿@{
+    ViewBag.Title = "Nhân sự";
+}
+@section featured {
+    @*<section class="featured">
+        <div class="content-wrapper">
+            <hgroup class="title">
+                <h1>@ViewBag.Title.</h1>
+                <h2>@ViewBag.Message</h2>
+            </hgroup>
+            <p>
+                To learn more about ASP.NET MVC visit
+                <a href="http://asp.net/mvc" title="ASP.NET MVC Website">http://asp.net/mvc</a>.
+                The page features <mark>videos, tutorials, and samples</mark> to help you get the most from ASP.NET MVC.
+                If you have any questions about ASP.NET MVC visit
+                <a href="http://forums.asp.net/1146.aspx/1?MVC" title="ASP.NET MVC Forum">our forums</a>.
+            </p>
+        </div>
+    </section>*@
+}
+
+<div id="content-home">
+    @{
+        if ((string)Session["viewThongBao"] == "show")
+        {
+            var tblThongBao = Session["tblThongBao"] as List<BatDongSan.Models.HeThong.Sys_ThongBao>;
+            if (tblThongBao != null)
+            {
+                Session["viewThongBao"] = "hide";
+        <div style="width: 100%; margin: 70px auto; height: 100%; padding: 20px; box-shadow: 0 1px 3px #ccc7c7; border-radius: 4px;">
+            <div class="pgwSlider">
+                @{               
+                foreach (var item in tblThongBao)
+                {
+                    <div>
+                        <p>@Html.Raw(item.noiDungThongBao)</p>
+                    </div>                        
+                }
+                }
+            </div>
+        </div>
+            }
+        }
+        else
+        {
+        <img src="/Images/img-main.png" class="rotate_logo">
+        }
+    }
+    @* <img src="/Images/img-main.png" class="rotate_logo">*@
+</div>
+
+<style>
+    .pgwSlider > div img {
+        margin: 0 auto;
+        max-width: 100%!important;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        $(".pgwSlider").slick({
+        });
+    });
+</script>
+
+
+<link href="~/Scripts/slick/slick.css" rel="stylesheet" />
+<link href="~/Scripts/slick/slick-theme.css" rel="stylesheet" />
+<script src="~/Scripts/slick/slick.js"></script>

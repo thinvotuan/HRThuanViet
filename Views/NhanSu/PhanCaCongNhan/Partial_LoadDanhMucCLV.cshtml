@@ -1,0 +1,42 @@
+﻿@using BatDongSan.Models.DanhMuc;
+@{  
+    int i = 1;
+    var listCVL = ViewBag.ListDMCLV as List<tbl_DM_CaLamViec>;
+}
+<div id="container">
+    <div id="content">
+        <table class="table table-striped table-hover table-condensed TableMobile ParSanPhamKhoMobile ShowCheckMoBile">
+            <thead>
+                <tr id="trtop">
+                    <th style="width: 30px;">STT
+                    </th>
+                    <th style="width: 250px;">Mã ca làm việc
+                    </th>
+                    <th style="width: 250px;">Tên ca làm việc
+                    </th>
+                    <th style="width: 35px" class="showMeCheck">
+                        <input type="checkbox" name="check-allCLV" id="check-allCLV">
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in listCVL)
+                {                        
+                    <tr>
+                        <td style="text-align: center" class="sothutu">@i</td>
+                        <td>
+                            @item.maCaLamViec
+                            @Html.Hidden("MaCaLamViecPopup", item.maCaLamViec)
+                            @Html.Hidden("TenCaLamViecPopup", item.tenCaLamViec)
+                        </td>
+                        <td>@item.tenCaLamViec</td>
+                        <td style="text-align: center">
+                            <input type="checkbox" class="sanphamcb" name="ChekChonCN" value="@item.maCaLamViec" />
+                        </td>
+                    </tr>   
+                    i++;
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,230 @@
+﻿@using BatDongSan.Models.DanhMuc
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int i = 1;    
+}
+<link rel="stylesheet" href="~/Content/batdongsan-alert.css" />
+<script src="~/Scripts/batdongsan.generals.js"></script>
+<link rel="stylesheet" href="~/Content/bootstrap-switch/bootstrap3/bootstrap-switch.min.css" />
+<script src="~/Scripts/bootstrap-switch.min.js"></script>
+<style>
+    #content td, th {
+        border-bottom: 1px inset #ADC2D6;
+        position: relative;
+        text-align: center;
+    }
+</style>
+<script type="text/javascript">
+    $(document).ready(function () {
+     @*   $(".isSuDung").attr("data-size", "mini").bootstrapSwitch();
+        $('.isSuDung').on('switchChange.bootstrapSwitch', function (event, state) {
+            var maPhongBan = ($(this).attr("data-sudung"));
+            var url = '@Url.Action("CapNhatTrangThaiSuDng", "PhongBanCongNhat")';
+            $.post(url, { maPhongBan: maPhongBan, isPublic: state }, function () {
+                Alert.success("Cập nhật thành công.", "Thông báo", { displayDuration: 4000 });
+
+            }).fail(function () {
+                Alert.error("Có lỗi xảy ra trong quá trình xử lý.", "Thông báo", { displayDuration: 4000 });
+            })
+        });*@
+
+        $("#btnModalCreate").click(function () {
+            location.href = "@Url.Action("Create", "PhongBanCongNhat")";
+        })
+
+        $("#customModal").on("hide.bs.modal", function () {
+            $("#custom-panel").html("");
+        });
+
+        $(document).on("click", ".btnEdit", function () {
+            var url = "@Url.Action("Edit", "PhongBanCongNhat")" + "/" + $(this).attr("alt");
+            location.href = url;
+        })
+
+        $(document).on("click", ".btnDelete", function () {
+            var url = "@Url.Action("Delete", "PhongBanCongNhat")" + "/" + $(this).attr("alt");
+            bootbox.confirm("Bạn có muốn xóa không", function (result) {
+                if (result) {
+                    var form = document.getElementById("form-listview");
+                    form.method = "post";
+                    form.action = url;
+                    form.submit();
+                }
+            });
+        });
+        $('#btnTimKiem').click(function () {
+            OnCriteriaPC(1);
+        });
+
+        $("#loai").change(function () {
+            OnCriteriaPC(1);
+        });
+
+        $(document).on("click", "[name=isSuDung]", function () {
+            var maPhongBan = ($(this).attr("data-sudung"));
+            var stateSuDung = "0";
+            if ($(this).prop("checked") == true) {
+                stateSuDung = "1";
+            }          
+            $.ajax({
+                url: "@Url.Action("CapNhatTrangThaiSuDng", "PhongBanCongNhat")",
+                type: "POST",
+                dataType: "json",
+                data: $.param({ maPhongBan: maPhongBan, isPublic: stateSuDung }, true),
+                success: function (data) {
+                    Alert.success("Cập nhật thành công.", "Thông báo", { displayDuration: 4000 });
+                },
+                error: function () {
+                    Alert.error("Có lỗi xãy ra trong quá trình xử lý!", "Thông báo", { displayDuration: 2000 });
+                }
+            });
+        });
+
+        OnCriteriaPC(1);
+    });
+    function OnCriteriaPC(page) {
+        var searchText = $('#searchString').val().replace(/\ /g, '+');
+
+        var url = "@Url.Action("ViewIndex", "PhongBanCongNhat")" + "?searchString=" + searchText
+            + "&isSuDung=" + $("#loai").val() + "&_page=" + page;
+        var imageUrl = '<div id="divMsg" align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+        $('#content').html(imageUrl);
+        $('#content').load(url, function () {
+        });
+
+    }
+    function XemDanhSach(maChucDanh) {
+        var qsearch = $("#pref-search").val().replace(/ /gi, '+');
+        $('#customModal').modal();
+        var Url = '@Url.Action("LoadDanhSachCongNhat", "PhongBanCongNhat")' + '?maPhongBan=' + maChucDanh + '&qSearch=' + qsearch;
+        beginPagingCN();
+        $('#congNhat-panel').load(Url, function () {
+            successPagingCN();
+        });
+    }
+
+    function beginPagingCN(args) {
+        $('#congNhat-panel').fadeOut('fast');
+    }
+
+    function successPagingCN() {
+        $('#congNhat-panel').fadeIn('fast');
+    }
+
+    function enterToSeacrh(event) {
+        if (event.keyCode == 13)
+            $("#btnTimKiem").click();
+    }
+</script>
+<style>
+    .pageActive, .pageCurrent:hover, .pageNext:hover, .pageLast:hover, .pageFirst:hover, .pagePrevious:hover {
+        padding: 7px 11px;
+        background-color: #4D8AFF;
+        color: #FFFFFF;
+        display: inline-block;
+        border: 1px solid #80ABFF;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .pageCurrent, .pageNext, .pageLast, .pageFirst, .pagePrevious {
+        padding: 7px 11px;
+        background-color: #fff;
+        display: inline-block;
+        border: 1px solid #80ABFF;
+        border-radius: 20px;
+        font-weight: bold;
+    }
+</style>
+<form id="form-listview">
+    <div id="container">
+        <fieldset class="removeBorderFieldset">
+            <div id="tabs" class="ui-tabs">
+                <ul class="ui-tabs-nav" style="text-align: center">
+
+                    <li class="ui-tabs-selected ui-state-active"><a><span><i class="fa fa-list" aria-hidden="true">Danh sách phòng ban</i></span></a></li>
+                    <span style="color: red">@TempData["TonTai"]</span>
+                </ul>
+            </div>
+            <div id="filter-panel" class="collapse filter-panel" style="display: block; position: relative">
+                <div class="panel panel-default background_top">
+                    <div class="panel-body">
+                        <div style="float: left">
+                        </div>
+
+
+
+                    </div>
+                </div>
+            </div>
+            <div class="panel-body background_top">
+                <div style="float: left">
+                    <select id="loai" name="loai" class="form-control">
+                        <option value="" selected>Tất cả</option>
+                        <option value="True">Đang sử dụng</option>
+                        <option value="False">Không sử dụng</option>
+                    </select>
+                </div>
+                <div style="float: left; width: 300px;">
+                    <input type="text" id="searchString" value="@ViewBag.Search" class="form-control" style="width:200px;float:left" placeholder="Nhập giá trị tìm kiếm" onkeypress="enterToSeacrh(event);" />
+                    <button class="btn btn-info" id="btnTimKiem" type="button" style="margin-top: 2px; margin-left: 2px; float: left">Tìm kiếm</button>
+                </div>
+                <div class="form-inline">
+                    <div class="form-group" style="float: right">
+                        <button class="btn btn-info" id="btnModalCreate" type="button" data-toggle="modal" data-target="#customModal">Thêm </button>
+                    </div>
+                </div>
+            </div>
+            <div id="content">
+                @{Html.RenderPartial("ViewIndex");}
+            </div>
+        </fieldset>
+    </div>
+</form>
+
+<div id="customModal" class="modal fade" role="dialog">
+    <style>
+        #tbl-sanpham td {
+            border: 0 !important;
+        }
+    </style>
+    <div class="modal-dialog modal-lg">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header" style="cursor: move; background-color: #f8f8e4; padding: 11px; min-height: 40px;">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                @* <h4 class="modal-title">Chọn công nhật</h4>*@
+            </div>
+            <div class="modal-body">
+                <div class="container" style="width: 90%">
+                    <div class="row">
+                        <table class="table table-condensed TableMobile TableHeaderMobile MinWithSelect" id="tbl-sanpham">
+                            <tr class="background_tr">
+                                <td><b>Tìm kiếm</b></td>
+                                <td>
+                                    <div style="display: inline-flex; width: 100%">
+                                        <input type="text" class="form-control input-sm" style="width: 100%" id="pref-search" value="" onkeypress="enterToSearch(event)">
+                                        <div style="width: 71px; float: right">
+                                            <button id="btnSearch" type="button" class="btn btn-primary btn-sm" style="border: 1px double; margin-left: 5px">
+                                                <span class="glyphicon glyphicon-search"></span>Tìm kiếm
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                </td>
+                                <td colspan="4">
+                                    @*<button type="button" class="btn btn-primary btn-sm" onclick="chonCongNhat()" style="float: right">Đồng ý</button>*@
+                                </td>
+                            </tr>
+                        </table>
+                        <div id="congNhat-panel">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

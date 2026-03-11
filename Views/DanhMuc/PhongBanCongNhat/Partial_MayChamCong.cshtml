@@ -1,0 +1,52 @@
+﻿@{
+    var ListNV = ViewBag.ListMCC as List<BatDongSan.Models.DanhMuc.ListPhongBanMayChamCong>;
+    int i = 1;
+}
+
+<table class="table table-striped table-hover table-condensed tableDA tableDA1 HeadrowHiddenMobile EditTTThanhToanMobile" id="tbl-users">
+    <thead>
+        <tr class="headrow" id="trtop">
+            <th>STT</th>
+            <th>Mã máy chấm công</th>
+            <th>Tên máy chấm công</th>
+            <th>Loại máy</th>
+            <th>Ghi chú</th>
+            <th style="width: 40px">
+                <button type="button" class="btn btn-primary btn-xs btnAddRow" onclick="LoadDanhSachMCC()">
+                    <span class="glyphicon glyphicon-plus"></span>
+                </button>
+            </th>
+        </tr>
+    </thead>
+    <tbody id="tbodyMCC">
+        @if (ListNV != null)
+        {
+            foreach (var item in ListNV)
+            {
+            <tr>
+                <td style="text-align: center"><span class="sttMCC">@i</span></td>
+                <td>@item.MaMayChamCong
+                    <input type="hidden" id="MaMayChamCong@(i)" name="MaMayChamCong" value="@item.MaMayChamCong"/>
+                </td>
+                <td>
+                    @item.TenMayChamCong
+                </td>
+                <td>
+                    <select class="form-control" id="loaiMayChamCong" name="loaiMayChamCong" required="required">
+                        <option value="">Chọn loại máy</option>
+                        <option value="I"  @(item.MaLoaiMay == "I" ? "selected" : "")>Máy vào</option>
+                        <option value="O" @(item.MaLoaiMay == "O" ? "selected" : "")>Máy ra</option>
+                    </select>
+                </td>
+                <td>@item.GhiChu</td>
+                <td style="text-align: center">
+                    <a href="javascript:void(0);" onclick="DeleteRowMCC(this)" style="color: Blue">Xóa</a>
+                </td>
+            </tr> 
+                i++;
+            }
+        }
+    </tbody>
+</table>
+
+

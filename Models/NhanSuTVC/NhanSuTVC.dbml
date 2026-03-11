@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="NhanSuTVConStruction" Class="NhanSuTVCDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Table Name="dbo.tbl_NS_ChamCong" Member="tbl_NS_ChamCongs">
+    <Type Name="tbl_NS_ChamCong">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="checkTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="maMayChamCong" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maChamCong" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="idQuet" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_DM_PhongBan" Member="tbl_DM_PhongBans">
+    <Type Name="tbl_DM_PhongBan">
+      <Column Name="maPhongBan" Type="System.String" DbType="NVarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="tenPhongBan" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ghiChu" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="maCha" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="nguoiQuanLy" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="nguoiLap" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="ngayLap" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ngayCapNhat" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="maNhanVienDuyet" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="maPhanCa" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="maNhomCV" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="idMaPB" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="tag" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="isVanPhong" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="soThuTu" Type="System.Double" DbType="Float" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_PhongBan_MayChamCong" Member="tbl_PhongBan_MayChamCongs">
+    <Type Name="tbl_PhongBan_MayChamCong">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="maPhongBan" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="maMayChamCong" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="tenMay" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="tenCongTruongVp" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="ghiChu" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="ngayThem" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="nguoiThem" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Function Name="dbo.sp_SA_DangKySuatAn_CongChuanNhanVien_TVC" Method="sp_SA_DangKySuatAn_CongChuanNhanVien_TVC">
+    <Parameter Name="thang" Type="System.Int32" DbType="Int" />
+    <Parameter Name="nam" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_SA_DangKySuatAn_CongChuanNhanVien_TVCResult">
+      <Column Name="maNhanVien" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="tenNhanVien" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="tenPhongBan" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="congChuan" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

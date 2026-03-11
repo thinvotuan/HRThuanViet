@@ -1,0 +1,178 @@
+﻿@using BatDongSan.Models.PhieuDeNghi;
+@model BangLuongCongNhanXayDungModel
+@{
+    var ListNV = ViewBag.ListChiTiet as List<BatDongSan.Models.NhanSu.sp_NS_BangLuongCongNhanBaoHanh_TinhToanResult>;
+    if (ListNV == null)
+    {
+        ListNV = new List<BatDongSan.Models.NhanSu.sp_NS_BangLuongCongNhanBaoHanh_TinhToanResult>();
+    }
+    int i = 1;
+    DateTime? ngayBatDau = (DateTime?)ViewBag.NgayBatDauTinh;
+    DateTime? ngayKetThuc = (DateTime?)ViewBag.NgayKetThucTinh;
+    int? thang = ngayBatDau == null ? (int?)null : ngayBatDau.Value.Month;
+    string chuoiThang = "0";
+    if (thang < 10)
+    {
+        chuoiThang = chuoiThang + thang.ToString();
+    }
+    else
+    {
+        chuoiThang = thang.ToString();
+    }
+    var listGroupCN = ViewBag.ListGroupCN as List<BatDongSan.Models.PhieuDeNghi.GroupCongNhanChiTiet>;
+    var listGroupCT = ViewBag.ListGroupCT as List<BatDongSan.Models.PhieuDeNghi.GroupCongTrinhBL>;
+    int cosplan = 3;
+    int countNgay = 1;
+}
+
+<div id="load-nhathauinfo">
+    <div>
+        <div style="text-align: center; line-height: 23px; margin-bottom: 10px;">
+            <span style="text-transform: uppercase; font-weight: bold; font-size: 19px;">Bảng tổng hợp lương công nhân bảo hành tháng @(Model.NgayBatDauTinh.Value.Month)/@(Model.NgayBatDauTinh.Value.Year)</span><br />
+            <span style="font-size: 14px;">Từ ngày: <b>@string.Format("{0:dd/MM/yyyy}", Model.NgayBatDauTinh)</b></span>
+            <span style="font-size: 14px;">Đến ngày: <b>
+                @string.Format("{0:dd/MM/yyyy}", Model.NgayKetThucTinh)</b></span>
+            @Html.Hidden("maPhieuLuong", @Model.MaPhieu)
+        </div>
+        <div style="position: relative" id="container">
+            <table class="table table-striped table-hover table-condensed  TableMobile IndexNhanVienPNP " id="tbl-users" style="font-size: 12px; border-collapse: collapse; width: 100%">
+                <thead>
+                    <tr>
+                        <th style="width: 25px; text-align: center; vertical-align: middle!important; border: 1px solid #000;">STT</th>
+                        <th style="width: 150px; text-align: center; vertical-align: middle!important; border-bottom: 1px solid #000; border-right: 1px solid #000; border-top: 1px solid #000">Họ tên</th>
+                        <th style="vertical-align: bottom!important; border-bottom: 1px solid #000; border-right: 1px solid #000; border-top: 1px solid #000">ĐG lương/ĐG Tăng ca</th>
+                        <th style="vertical-align: bottom!important; border-bottom: 1px solid #000; border-right: 1px solid #000; border-top: 1px solid #000">Công trình</th>
+                        @if (ngayBatDau != null)
+                        {
+                            for (int ngay = ngayBatDau.Value.Day; ngay <= (ngayKetThuc.Value.Day); ngay++)
+                            {
+                                string chuoiHT = ngay.ToString();
+                                if (ngay < 10)
+                                {
+                                    chuoiHT = "0" + ngay.ToString();
+                                }               
+                            
+                            <th style="width: 10px; text-align: center; vertical-align: middle!important; border-bottom: 1px solid #000; border-right: 1px solid #000; border-top: 1px solid #000">@chuoiHT/@chuoiThang</th>
+                                countNgay++;
+                            }
+                        }
+                        <th style="width: 50px; text-align: center; vertical-align: middle!important; border-bottom: 1px solid #000; border-right: 1px solid #000; border-top: 1px solid #000">Ngày công</th>
+                        <th style="width: 100px; text-align: center; vertical-align: middle!important; border-bottom: 1px solid #000; border-right: 1px solid #000; border-top: 1px solid #000">Lương/Lương TC</th>
+                        @*<th style="width: 100px; text-align: center; vertical-align: middle!important; border-bottom: 1px solid #000; border-right: 1px solid #000; border-top: 1px solid #000">Thực nhận</th>*@
+                    </tr>
+
+                </thead>
+                <tbody>
+                    @if (listGroupCN != null && listGroupCN.Count > 0)
+                    {
+                        foreach (var item in listGroupCN)
+                        {
+                            var luongCN = listGroupCT.Where(d => d.MaCongNhan == item.MaCongNhan).ToList();
+                            int flagLCN = 0;
+                            foreach (var itemCT in luongCN)//Hiển thị tiền lương công nhân                    
+                            {
+                                DateTime? ngayBatDauXuLy = ngayBatDau;
+                                int? soLuongRowspan = item.SoLuongCongTrinh * 2;
+                        <tr>
+                            @if (flagLCN == 0)
+                            {
+                                double tienLuongCN = ListNV.Where(d => d.maCongTrinh == itemCT.MaCongTrinh && d.maCongNhan == itemCT.MaCongNhan && d.isGioHC==true).Select(d => d.lươngNgayCong).FirstOrDefault() ?? 0;
+                                flagLCN++;     
+                                <td style="text-align: center;border: 1px solid #000;" rowspan="@soLuongRowspan"><span class="stt">@i</span></td>
+                                <td style="text-align: center;border: 1px solid #000;" rowspan="@soLuongRowspan">@item.TenCongNhan</td>
+                                <td style="text-align: right; height: 30px;border: 1px solid #000;" rowspan="@item.SoLuongCongTrinh">@String.Format("{0:#,##0.##}", tienLuongCN)
+                                </td>
+                            }
+
+                            <td style="border-bottom: 1px solid #000; border-right: 1px solid #000;">@itemCT.TenCongTrinh</td>
+                            @if (ngayBatDau != null)
+                            {
+                                for (int ngay = ngayBatDau.Value.Day; ngay <= (ngayKetThuc.Value.Day); ngay++)
+                                {
+                                    var giaTriTN = ListNV.Where(d => d.maCongNhan ==  item.MaCongNhan && d.isGioHC==true && d.maCongTrinh == itemCT.MaCongTrinh && d.ngayTinhCong.Value.Day == ngayBatDauXuLy.Value.Day && d.ngayTinhCong.Value.Month == ngayBatDauXuLy.Value.Month && d.ngayTinhCong.Value.Year == ngayBatDauXuLy.Value.Year).FirstOrDefault();                            
+                                <td style="text-align: right; height: 30px; border-bottom: 1px solid #000; border-right: 1px solid #000;">
+                                    @if (giaTriTN == null)
+                                    {
+                                        <span>0</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@giaTriTN.tongNgayCong</span>                                                                                           
+                                    }
+                                </td>
+                                    ngayBatDauXuLy = ngayBatDauXuLy.Value.AddDays(1);
+                                }
+                            }
+                            <td style="text-align: right; height: 30px; border-bottom: 1px solid #000; border-right: 1px solid #000;">@String.Format("{0:#,##0.##}", ListNV == null ? 0 : ListNV.Where(d => d.maCongNhan == item.MaCongNhan && d.maCongTrinh == itemCT.MaCongTrinh && d.isGioHC==true).Sum(d => d.tongNgayCong) ?? 0)
+                            </td>
+                            <td style="text-align: right; height: 30px; border-bottom: 1px solid #000; border-right: 1px solid #000;">@String.Format("{0:#,##0.##}", ListNV == null ? 0 : ListNV.Where(d => d.maCongNhan == item.MaCongNhan && d.maCongTrinh == itemCT.MaCongTrinh && d.isGioHC==true).Sum(d => d.tienLuong) ?? 0)
+                            </td>
+                        </tr>
+                            }
+                            flagLCN = 0;
+                            int bienTang = 1;
+                            foreach (var itemCT in luongCN)//Hiển thị tiền tăng ca công nhân
+                            {
+                                int? soLuongRowspan = itemCT.SoLuongCongTrinh * 2;
+                                DateTime? ngayBatDauXuLy = ngayBatDau;
+                                bienTang++;             
+                        <tr>
+                            @if (flagLCN == 0)
+                            {
+                                double tienTangCa = ListNV.Where(d => d.maCongTrinh == itemCT.MaCongTrinh && d.maCongNhan == itemCT.MaCongNhan && d.isGioHC==false).Select(d => d.tienLuong).FirstOrDefault() ?? 0;                        
+                                <td style="text-align: right; height: 30px; border-bottom: 1px solid #000; border-right: 1px solid #000;" rowspan="@itemCT.SoLuongCongTrinh">@String.Format("{0:#,##0.##}", tienTangCa)
+                                </td>
+                            }
+
+                            <td style="border-bottom: 1px solid #000; border-right: 1px solid #000;">@itemCT.TenCongTrinh</td>
+                            @if (ngayBatDau != null)
+                            {
+                                for (int ngay = ngayBatDau.Value.Day; ngay <= (ngayKetThuc.Value.Day); ngay++)
+                                {
+                                    var giaTriTN = ListNV.Where(d => d.maCongNhan == item.MaCongNhan  && d.isGioHC==false && d.maCongTrinh == itemCT.MaCongTrinh && d.ngayTinhCong.Value.Day == ngayBatDauXuLy.Value.Day && d.ngayTinhCong.Value.Month == ngayBatDauXuLy.Value.Month && d.ngayTinhCong.Value.Year == ngayBatDauXuLy.Value.Year).FirstOrDefault();                            
+                                <td style="text-align: right; height: 30px; border-bottom: 1px solid #000; border-right: 1px solid #000;">
+                                    @if (giaTriTN == null)
+                                    {
+                                        <span>0</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@giaTriTN.tongNgayCong</span>                                                      
+                                    }
+                                </td>
+                                    ngayBatDauXuLy = ngayBatDauXuLy.Value.AddDays(1);
+                                }
+                            }
+
+                            <td style="text-align: right; height: 30px; border-bottom: 1px solid #000; border-right: 1px solid #000;">@String.Format("{0:#,##0.##}", ListNV == null ? 0 : ListNV.Where(d => d.maCongNhan == item.MaCongNhan && d.maCongTrinh == itemCT.MaCongTrinh && d.isGioHC==false).Sum(d => d.tongNgayCong) ?? 0)
+                            </td>
+                            <td style="text-align: right; height: 30px; border-bottom: 1px solid #000; border-right: 1px solid #000;">@String.Format("{0:#,##0.##}", ListNV == null ? 0 : ListNV.Where(d => d.maCongNhan == item.MaCongNhan && d.maCongTrinh == itemCT.MaCongTrinh  && d.isGioHC==false).Sum(d => d.tienLuong) ?? 0)
+                            </td>
+                            @* @if (bienTang == itemCT.soLuongCongTrinh)
+                {
+                    double luongTN = (ListNV == null ? 0 : ListNV.Where(d => d.maCongNhan == item.MaCongNhan).Sum(d => d.luongThucNhan) ?? 0);
+                    <td style="text-align: right" rowspan="@soLuongRowspan">@String.Format("{0:#,##0}", luongTN)</td>
+                }*@
+                        </tr>
+                            flagLCN++;
+                            }
+                            i++;
+                        }
+                        <tr>
+                            <td colspan="@(cosplan + countNgay)" style="color: red; font-weight: bold;height:30px; text-align: left; border: 1px solid #000;">Tổng thành tiền </td>
+                            <td style="color: red; font-weight: bold; text-align: left; border: 1px solid #000;"></td>
+                            <td style="color: red; font-weight: bold; text-align: right; border: 1px solid #000;"><span class="spLTN">@String.Format("{0:#,##0}", ListNV == null ? 0 : ListNV.Sum(d => d.tienLuong))</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <style type="text/css">
+            @@media print {
+                body {
+                    -webkit-print-color-adjust: exact;
+                }
+            }
+        </style>
+    </div>
+</div>

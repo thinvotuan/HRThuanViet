@@ -1,0 +1,86 @@
+﻿@using BatDongSan.Models.PhieuDeNghi;
+@{
+    int i = 1;
+}
+<style>
+    .listNghiPhep {
+    }
+
+        .listNghiPhep li {
+            display: block;
+            line-height: 1.7;
+            clear: both;
+            float: none;
+        }
+
+            .listNghiPhep li span {
+                float: left;
+            }
+
+                .listNghiPhep li span:nth-child(1) {
+                    color: green;
+                    min-width: 50px;
+                }
+
+    .formatTable table {
+        max-width: 100% !important;
+    }
+</style>
+<table class="table table-striped table-hover table-condensed TableMobile TablePhieuNghiPhep" id="maintable">
+    <thead>
+        <tr>
+            <th style="width: 40px">STT</th>
+            <th style="width: 150px">Số phiếu</th>
+            <th style="min-width: 200px;">Số thẻ BHYT</th>
+            <th style="max-width: 350px;">Số CMT/CCCD</th>
+            <th style="max-width: 350px;">Số điện thoại</th>
+            <th style="width: 100px"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            BatDongSan.Models.HeThong.Sys_User user1 = new BatDongSan.Models.HeThong.Sys_User();
+            if (Session["User"] != null)
+            {
+                user1 = (BatDongSan.Models.HeThong.Sys_User)Session["User"];
+            }
+        }
+
+
+        @{
+            var ls = ViewData["lsDanhSach"] as List<NS_TiemVacXin_IndexResult>;
+            foreach (var item in ls.ToList())
+            { 
+            <tr>
+
+                <td></td>
+                <td>
+                    <i class="fa fa-clipboard"></i><a style="color:blue" href="@Url.Action("Edit", "PhieuTiemVacXin", new { id = item.MaPhieu })">@item.MaPhieu</a><br />
+                    <i class="fa fa-user"></i>@item.TenNhanVien<br />
+                    <i class="fa fa-calendar" aria-hidden="true"></i>@String.Format("{0: dd/MM/yyyy}", item.NgayLap)
+                </td>
+
+                <td>
+                    @item.SoTheBHYT
+                </td>
+                <td>
+                    @item.CMND
+                </td>
+                <td>
+                    @item.SoDienThoai
+                </td>
+
+                <td style="text-align: center">
+                    @if (((item.XacNhan ?? false) == false) || (string)ViewBag.AdminNhanSu == "true")
+                    {
+                        <a href="@Url.Action("Edit", "PhieuTiemVacXin", new { id = item.MaPhieu })" title ="Sửa phiếu"><i class="fa fa-pencil-square-o" style="font-size: 30px; color: orange;" aria-hidden="true">| </i></a>                         
+                        <a class="btnDelete" alt="@item.MaPhieu" title ="Xoá phiếu"><i class="fa fa-trash" style="font-size: 30px; color: red; cursor: pointer;" aria-hidden="true"></i></a>                            
+                    }
+
+                </td>
+
+            </tr>  
+            }
+        }
+    </tbody>
+</table>

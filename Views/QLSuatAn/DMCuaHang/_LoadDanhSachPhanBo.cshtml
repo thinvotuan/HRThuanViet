@@ -1,0 +1,175 @@
+﻿@using BatDongSan.Models.NhanSu
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+   
+}
+@{
+    var nhanVienTatCas = ViewData["nhanVienTatCas"] as List<BatDongSan.Models.QLSuatAn.LuuVet.tbl_SA_NhanVienDangKySuatAnTrongThang>;
+
+    if (nhanVienTatCas == null)
+    {
+        nhanVienTatCas = new List<BatDongSan.Models.QLSuatAn.LuuVet.tbl_SA_NhanVienDangKySuatAnTrongThang>();
+    }
+
+    var congTys = nhanVienTatCas.GroupBy(d => new { d.thuocCongTy }).Select(d => new { maCongTy = d.Key.thuocCongTy, soNhanVien = d.Count() }).ToList();
+
+    string chuoiCty = string.Empty;
+    foreach (var cty in congTys)
+    {
+        chuoiCty += cty.maCongTy + ": số nhân viên là : " + cty.soNhanVien + ", ";
+    }
+
+    var congChuans = nhanVienTatCas.GroupBy(d => new { d.congChuan }).Select(d => new { congChuan = d.Key.congChuan, soNhanVien = d.Count() }).ToList();
+
+
+    string chuoiCc = string.Empty;
+    foreach (var cty in congChuans)
+    {
+        chuoiCc += cty.congChuan + ": số nhân viên là : " + cty.soNhanVien + ", ";
+    }
+
+
+
+    int stt = 1;
+    //int page_ = Convert.ToInt32(ViewBag.page);
+    //int total_ = Convert.ToInt32(ViewBag.total);
+
+    var ls = ViewData["lsDanhSach"] as List<BatDongSan.Models.QLSuatAn.LuuVet.sp_SA_PhanBoCuaHangCongChuan_IndexResult>;
+
+    var suatAnCuaHangs = ls.GroupBy(d => new { d.maCuaHang, d.soSuatAnNhanVienNhapTrongNgay, d.tyLePhanBo, d.soSuatAnTruDiTyLeHaoHutTungQuan }).Select(e => new { maCuaHang = e.Key.maCuaHang, soSuat = e.Key.soSuatAnNhanVienNhapTrongNgay, tyLe = e.Key.tyLePhanBo, soSuatAnTruDiTyLeHaoHutTungQuan = e.Key.soSuatAnTruDiTyLeHaoHutTungQuan }).ToList();
+
+    var nhaHangs = ls.Select(d => d.maCuaHang).Distinct().ToList();
+
+    var groupCongChuans = ls.OrderByDescending(d => d.congChuan).Select(d => d.congChuan).Distinct();
+
+    List<BatDongSan.Models.QLSuatAn.CuaHang_CongChuan_SoSuatAnDapUng> nhaHangSoSuatAnDapUngs = new List<BatDongSan.Models.QLSuatAn.CuaHang_CongChuan_SoSuatAnDapUng>();
+    BatDongSan.Models.QLSuatAn.CuaHang_CongChuan_SoSuatAnDapUng nhaHangSoSuatAnDapUng;
+
+    foreach (var nhaHang in nhaHangs)
+    {
+        foreach (var congChuan in groupCongChuans)
+        {
+            int soSuatTrongThangNhaHang = ls.Where(d => d.maCuaHang == nhaHang && d.congChuan == congChuan).Select(d => d.soLanAnPhanBo).FirstOrDefault() ?? 0;
+            int soNhanVienTheoCongChuan = congChuans.Where(d => d.congChuan == congChuan).Select(d => d.soNhanVien).FirstOrDefault();
+
+            nhaHangSoSuatAnDapUng = new BatDongSan.Models.QLSuatAn.CuaHang_CongChuan_SoSuatAnDapUng();
+
+            nhaHangSoSuatAnDapUng.MaCuaHang = nhaHang;
+            nhaHangSoSuatAnDapUng.SoSuatAnDapUng = Convert.ToDecimal(soSuatTrongThangNhaHang * soNhanVienTheoCongChuan * 1.0 / congChuan);
+            nhaHangSoSuatAnDapUng.SoCongChuan = congChuan ?? 0;
+
+            nhaHangSoSuatAnDapUngs.Add(nhaHangSoSuatAnDapUng);
+        }
+    }
+
+    foreach (var group in groupCongChuans)
+    {
+        
+    <tr>
+        <td colspan="9" style="font-weight: bold; color: blue;">Công chuẩn : @group
+        </td>
+    </tr>
+        
+        foreach (var item in ls.Where(d => d.congChuan == group).OrderBy(d => d.maCuaHang).ToList())
+        {
+
+            
+            
+      
+    <tr>
+        <td align="center">
+            @(stt++)
+        </td>
+        <td>@item.tenCuaHang
+        <td style="text-align: right">@String.Format("{0:###,##0.##}", nhaHangSoSuatAnDapUngs.Where(d => d.SoCongChuan == item.congChuan && d.MaCuaHang == item.maCuaHang).Select(d => d.SoSuatAnDapUng).FirstOrDefault())</td>
+        <td style="text-align: right">@item.soSuatAnNhanVienNhapTrongNgay</td>
+        <td style="text-align: center">@String.Format("{0:###,##0.##}", item.tyLeHaoHut)%</td>
+        <td style="text-align: right">@item.soSuatAnTruDiTyLeHaoHutTungQuan</td>
+        
+        <td style="text-align: right">@item.congChuan</td>
+        <td style="text-align: right">@item.tyLePhanBo</td>
+        <td style="text-align: right">@item.soLanAnPhanBo</td>
+
+    </tr>
+                           
+    
+        }
+    }
+    <tr>
+        <td colspan="2" style="text-align: right; font-style: italic;">Tổng cộng
+        </td>
+        <td style="text-align: right; font-weight: bold; color: blue;">
+            @String.Format("{0:###,##0.##}", nhaHangSoSuatAnDapUngs.Sum(d => d.SoSuatAnDapUng))
+        </td>
+        <td style="text-align: right; font-weight: bold; color: blue;">
+            @String.Format("{0:###,##0.##}", suatAnCuaHangs.Sum(d => d.soSuat))
+        </td>
+        <td></td>
+        <td style="text-align: right; font-weight: bold; color: blue;">
+            @String.Format("{0:###,##0.##}", suatAnCuaHangs.Sum(d => d.soSuatAnTruDiTyLeHaoHutTungQuan))
+        </td>
+        <td style="text-align: right; font-weight: bold; color: blue;" colspan="2">
+            @String.Format("{0:###,##0.##}", suatAnCuaHangs.Sum(d => d.tyLe))
+        </td>
+        <td></td>
+    </tr>
+    
+    
+}
+<tr>
+    <td colspan="9" style="color: blue;">
+        @("Tổng số nhân viên đăng ký trong ngày:" + nhanVienTatCas.Count().ToString() + ", chi tiết công ty : " + chuoiCty)
+        <br />
+        @("Tổng ngày công tất cả nhân viên trong tháng:" + (nhanVienTatCas.Select(d => d.congChuan).Sum() ?? 0).ToString() + ", chi tiết công chuẩn : " + chuoiCc)
+        <br />
+        @* @("Tổng số suất ăn tất cả cửa hàng trong ngày:" + (ls.FirstOrDefault().tongSoSuatAnTatCaCuaHang ?? 0).ToString())
+            
+            <br />*@
+        <br />
+        <span style="font-weight: bold;">Cách tính số suất ăn đáp ứng trong ngày : SUM  (tổng nhân viên * tổng số suất phân bổ / công chuẩn => trong tháng )</span>
+
+    </td>
+
+</tr>
+
+@*<tr>
+    <td colspan="5" align="left">
+        @{
+                
+            if (page_ > 1)
+            {
+        
+            <a class="pageFirst" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(1);">First</a> <a class="pagePrevious" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ - 1));">
+                Previous</a>
+       
+            }
+
+
+            if (page_ - 2 >= 1)
+            { 
+            <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ - 2));">
+                @(page_ - 2) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ - 1));">
+                    @(page_ - 1) </a>
+            } <span class="pageActive">@page_</span>
+            if (page_ + 2 <= total_)
+            { 
+            <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ + 1) );">
+                @(page_ + 1) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ + 2));">
+                    @(page_ + 2) </a>
+            }
+
+            if (page_ < total_)
+            { 
+        
+            <a class="pageNext" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@(page_ + 1));">Next</a> <a class="pageLast" href="javascript:void(0)" onclick="javascript:OnCriteriaPC(@total_);">
+                Last</a>
+        
+            }
+        
+            <span>Tổng số dòng :</span><strong>@ViewBag.totalRow</strong>
+        }
+    </td>
+</tr>*@
+@Html.Hidden("isDuyetPhanBo", ViewData["isDuyetPhanBo"])
+

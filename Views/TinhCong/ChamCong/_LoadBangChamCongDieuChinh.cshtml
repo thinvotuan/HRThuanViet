@@ -1,0 +1,218 @@
+﻿@using BatDongSan.Models.NhanSu
+@model tbl_NS_BangTongHopCongThang_CauHinh
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+    string flash = ViewBag.flash;
+   
+}
+@{
+                                
+    int stt = 1;
+    int monthCurrent = 0;
+    var ls = ViewData["lsDanhSach"] as List<sp_NS_BangDieuChinhCong_NVResult>;
+
+    foreach (var item in ls.OrderByDescending(d => d.thang).ToList())
+    {
+
+        if(flash == "true" && Model.thang == item.thang && Model.nam == item.nam){
+        string maNVString = "NV_" + item.maNhanVien + "_" + item.thang;
+        
+    <tr class="@maNVString">
+
+        <td style="text-align: center" rowspan="2">
+            @item.thang
+        </td>
+        <td rowspan="2" attrMNV="@item.maNhanVien" attrThang="@item.thang" attrNam="@item.nam" class="xemBangChiTietCong">@item.maNhanVien
+            <br />
+            <i class="fa fa-user" aria-hidden="true"></i>@item.hoTen
+
+         <div class="clsXCT"><i class="fa fa-sort-desc"></i>Xem chi tiết</div>
+        </td>
+
+
+
+        <td style="text-align: center">@item.congChuan</td>
+        <td style="text-align: center"><b>@item.tongCong</b></td>
+        <td style="max-width: 100px; text-align: right">
+            @{
+        if (item.xacNhanNhanVien == 0 || item.xacNhanNhanVien == null && (item.xacNhanNhanSu != 1))
+        {
+                <input type="text" value="@item.tongcongDCNhanVien" class="txtCongDieuChinh numberinputNega" attrThang="@item.thang" attrCongChuan="@item.congChuan" placeholder="Nhập công điều chỉnh" style="text-align:right"/>
+        }
+
+        else
+        {
+                @item.tongcongDCNhanVien
+        }
+                
+            }
+           
+        </td>
+       <td style="text-align: center">
+            @{
+        if (item.xacNhanNhanVien == 0 || item.xacNhanNhanVien == null)
+        {
+                <button class="btn btn-info GuiDuyet" type="button" attrThang="@item.thang"><i class="fa fa-paper-plane"></i>Gửi Duyệt</button>
+        }
+        else
+        {
+                <i class="fa fa-check" aria-hidden="true" style="color: #3198a3; font-size: 15px;"></i> 
+        }
+            }
+
+        </td>
+        <td>
+            <div class="numberinputNega" style="text-align: right">@item.tongcongDCQuanLy</div>
+        </td>
+        
+
+
+        <td style="text-align: center">
+            @if (item.xacNhanQuanLy == 1)
+            { 
+                <span><i class="fa fa-check" aria-hidden="true" style="color: #3198a3; font-size: 15px;"></i></span>
+            }
+            else
+            { 
+                @*<span><i class="fa fa-spinner" aria-hidden="true"></i></span>*@
+            }
+        </td>
+        <td style="text-align: center">
+            @if (item.xacNhanNhanSu == 1)
+            { 
+                <span><i class="fa fa-check" aria-hidden="true" style="color: #3198a3; font-size: 15px;"></i></span>
+            }
+            else
+            {
+               
+            }
+        </td>
+        @*<td style="text-align:left">@item.ghiChu</td>*@
+
+
+
+
+
+
+    </tr>
+    <tr class="@maNVString">
+        <td style="text-align: left" colspan="8">
+            @{
+            if (item.xacNhanNhanVien == 0 || item.xacNhanNhanVien == null)
+            {    
+                <textarea class="textLyDo" attrthang="@item.thang" placeholder="Nhập lý do điều chỉnh">@item.lyDoNhanVien</textarea>
+            }
+            else
+            {
+                <div class="lblNhanVien"><span>@item.hoTen </span>: @item.lyDoNhanVien</div>
+            }
+            }
+            @if (!string.IsNullOrWhiteSpace(item.lyDoQuanLy))
+            {
+               <div class="lblCapQuanLy"><span> @item.NVQL </span>: @item.lyDoQuanLy</div>
+            }
+        </td>
+
+    </tr>
+    <tr class="@maNVString loadChiTietNV">
+        <td colspan="2"></td>
+        <td colspan="7" class="loadTD"></td>
+    </tr>                       
+}
+else{
+    string maNVString = "NV_" + item.maNhanVien + "_" + item.thang;
+         <tr class="@maNVString">
+
+        <td style="text-align: center" rowspan="2">
+            @item.thang
+        </td>
+        <td rowspan="2"  attrMNV="@item.maNhanVien" attrThang="@item.thang" attrNam="@item.nam" class="xemBangChiTietCong">@item.maNhanVien
+            <br />
+            <i class="fa fa-user" aria-hidden="true"></i>@item.hoTen
+               <div class="clsXCT">Xem chi tiết</div>
+        </td>
+
+
+
+        <td style="text-align: center">@item.congChuan</td>
+        <td style="text-align: center"><b>@item.tongCong</b></td>
+        <td style="max-width: 100px; text-align: right">
+            
+                @item.tongcongDCNhanVien
+     
+        </td>
+       <td style="text-align: center">
+            @{
+        if (item.xacNhanNhanVien == 0 || item.xacNhanNhanVien == null)
+        {
+                
+        }
+        else
+        {
+                <i class="fa fa-check" aria-hidden="true" style="color: #3198a3; font-size: 15px;"></i> 
+        }
+            }
+
+        </td>
+        <td>
+            <div class="numberinputNega" style="text-align: right">@item.tongcongDCQuanLy</div>
+        </td>
+        
+
+
+        <td style="text-align: center">
+            @if (item.xacNhanQuanLy == 1)
+            { 
+                <span><i class="fa fa-check" aria-hidden="true" style="color: #3198a3; font-size: 15px;"></i></span>
+            }
+            else
+            { 
+                @*<span><i class="fa fa-spinner" aria-hidden="true"></i></span>*@
+            }
+        </td>
+        <td style="text-align: center">
+            @if (item.xacNhanNhanSu == 1)
+            { 
+                <span><i class="fa fa-check" aria-hidden="true" style="color: #3198a3; font-size: 15px;"></i></span>
+            }
+            else
+            {
+               
+            }
+        </td>
+        @*<td style="text-align:left">@item.ghiChu</td>*@
+
+
+
+
+
+
+    </tr>
+    <tr class="@maNVString">
+        <td style="text-align: left" colspan="8">
+            @{
+            if (item.xacNhanNhanVien == 0 || item.xacNhanNhanVien == null)
+            {    
+                
+            }
+            else
+            {
+                <div class="lblNhanVien"><span>@item.hoTen </span>: @item.lyDoNhanVien</div>
+            }
+            }
+            @if (!string.IsNullOrWhiteSpace(item.lyDoQuanLy))
+            {
+                <div class="lblCapQuanLy"><span> @item.NVQL </span>: @item.lyDoQuanLy</div>
+            }
+        </td>
+
+    </tr>     
+     <tr class="@maNVString loadChiTietNV">
+        <td colspan="2"></td>
+        <td colspan="7" class="loadTD"></td>
+    </tr>  
+        }
+    }
+}
+

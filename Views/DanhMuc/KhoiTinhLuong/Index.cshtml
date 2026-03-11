@@ -1,0 +1,233 @@
+﻿@{
+    ViewBag.Title = "Khối tính lương";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int i = 1;
+}
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/additional-methods.min.js"></script>
+<script src="~/Scripts/batdongsan.validate.js"></script>
+<link rel="stylesheet" href="~/Content/batdongsan-alert.css" />
+<script src="~/Scripts/batdongsan.generals.js"></script>
+@using BatDongSan.Models.DanhMuc
+@model IList<tbl_NS_KhoiTinhLuong>
+<style>
+    #tbl-create td {
+        border: none;
+    }
+
+    #tbl-create {
+        margin: 0;
+    }
+</style>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".numberinput").autoNumeric('init', { mDec: 1, mNum: 2, lZero: 'deny', aSep: ',', aDec: '.', pSign: 's', vMin: '0' });
+        $(document).on("click", ".btnEdit", function () {
+            var url = "@Url.Action("Edit", "KhoiTinhLuong")" + "/" + this.value;
+            var form = document.getElementById("form-submit");
+            form.action = url;
+            $("#custom-panel").load(url);
+        });
+
+        $(document).on("click", ".btnDelete", function () {
+            var maPhieu = this.value;
+            bootbox.confirm("Bạn có chắc chắn xóa không?", function (result) {
+                if (result) {
+                    var url = "@Url.Action("Delete", "KhoiTinhLuong")" + "/" + maPhieu;
+                    $.ajax({
+                        url: url,
+                        type: "POST",
+                        dataType: "html",
+                        success: function (html) {
+                            $("#ViewBody").html(html);
+                            Alert.success("Xóa thành công!", "Thông báo", { displayDuration: 2000 });
+                        },
+                        error: function () {
+                            Alert.error("Có lỗi xảy ra, Vui lòng kiểm tra lại!", "Thông báo", { displayDuration: 2000 });
+                        }
+                    });
+                }
+            });
+        });
+
+        $(document).on("click", ".btnPhanCa", function () {
+            var url = "@Url.Action("PhanCa", "KhoiTinhLuong")" + "/" + this.value;
+            location.href = url;
+        });
+
+        $("#btnSubmit").click(function () {
+            var url = $("#form-submit").attr("action");
+            $.ajax({
+                url: url,
+                type: "POST",
+                dataType: "html",
+                data: $('#form-submit').serialize(),
+                success: function (html) {
+                    $("#ViewBody").html(html);
+                    Alert.success("Lưu thành công!", "Thông báo", { displayDuration: 2000 });
+                },
+                error: function () {
+                    Alert.error("Có lỗi xảy ra, Vui lòng kiểm tra lại!", "Thông báo", { displayDuration: 2000 });
+                }
+            });
+            //$.post(url, $('#form-submit').serialize(), function (data) {
+            //    if (data == "") {
+            //        ReLoadGrid();
+
+            //    }
+            //    else {                    
+            //    }
+            //});
+        });
+
+        $("#btnModalCreate").click(function () {
+            $("#maCha").val("");
+            $("#tenKhoiTinhLuong").val("");
+            $("#ghiChu").val("");
+            var url = "@Url.Action("Create", "KhoiTinhLuong")";
+            var form = document.getElementById("form-submit");
+            form.action = url;
+            $("#custom-panel").load(url);
+        });
+
+        $("#customModal").on("hide.bs.modal", function () {
+            $("#nhanVien-panel").html("");
+        });
+
+        $(".soThuTuHienThi").change(function () {
+            var sttHienThi = parseFloat($(this).val());
+            var maKhoiTinhLuong = $(this).attr("maKhoiTinhLuong");
+            var url = '/KhoiTinhLuong/UpdateSTT';
+            $.ajax({
+                url: url,
+                data: {
+                    sttHienThi: sttHienThi,
+                    maKhoiTinhLuong: maKhoiTinhLuong
+                },
+                type: 'POST',
+                success: function (result) {
+                    console.log(result);
+                    if (result == "") {
+                        Alert.success('Cập nhật vị trí thành công', 'Thông báo', { displayDuration: 2000 });
+
+                    }
+                    else {
+                        Alert.error('Lưu không thành công thành công! Có lỗi xảy ra', 'Thông báo', { displayDuration: 2000 });
+                    }
+                }
+            })
+        });
+
+        $(".maCongTrinh").change(function () {
+            var maCongTrinh = ($(this).val());
+            var maKhoiTinhLuong = $(this).attr("maKhoiTinhLuong");
+            var url = '/KhoiTinhLuong/UpdateMaCongTrinh';
+            $.ajax({
+                url: url,
+                data: {
+                    maCongTrinh: maCongTrinh,
+                    maKhoiTinhLuong: maKhoiTinhLuong
+                },
+                type: 'POST',
+                success: function (result) {
+                    console.log(result);
+                    if (result == "") {
+                        Alert.success('Cập nhật mã công trình thành công', 'Thông báo', { displayDuration: 2000 });
+
+                    }
+                    else {
+                        Alert.error('Lưu không thành công thành công! Có lỗi xảy ra', 'Thông báo', { displayDuration: 2000 });
+                    }
+                }
+            });
+        });
+        $("#trangThaiSD,#khoiDeNghiChiLuong").change(function () {
+            var url = "@Url.Action("ViewIndex", "KhoiTinhLuong")" + "?trangThaiSD=" + $("#trangThaiSD").val() + "&khoiDeNghiChiLuong=" + $("#khoiDeNghiChiLuong").val();
+            $("#ViewBody").html('<h4>Loading...</h4>').load(url, function () {
+            })
+        });
+    });
+
+</script>
+<form>
+    <div id="container">
+        <fieldset class="removeBorderFieldset">
+            <div id="tabs" style="" class="ui-tabs ui-widget ui-widget-content ui-corner-all">
+                <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+                    <li class="ui-state-default ui-corner-top ui-tabs-selected ui-state-active"><a><span>Danh sách khối tính lương</span></a></li>
+                </ul>
+            </div>
+            <div id="filter-panel" class="collapse filter-panel" style="display: block">
+                <div id="dialog" class="alert alert-info" style="display: none">
+                    <strong>Thông báo!</strong> Vui lòng chọn nhóm người dùng để cập nhật.  
+                </div>
+                <div class="panel-body background_top" style="padding-bottom: 2px !important; padding-top: 2px !important;">
+                    <div class="form-inline">
+                        <div class="form-group" style="float: right">
+                            <button class="btn btn-info" id="btnModalCreate" type="button" data-toggle="modal" data-target="#customModal">Thêm </button>
+                        </div>
+                        <div style="float: left">
+                            <span>Trạng thái:</span>
+                            <select id="trangThaiSD" name="trangThaiSD" class="form-control">
+                                <option value="1">Đang sử dụng</option>
+                                <option value="0">Không sử dụng</option>
+                            </select>
+                        </div>
+                        <div style="float: left">
+                            <span>Khối chi lương:</span>
+                            @Html.DropDownList("khoiDeNghiChiLuong", ViewBag.KhoiChiLuongs as SelectList, new { @class = "form-control", @style = "width:250px" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="content">
+                <table class="table table-striped table-hover table-condensed" id="maintable">
+                    <thead>
+                        <tr>
+                            <th style="text-align: center; width: 45px">STT</th>
+                            <th style="width: 200px">Tên khối tính lương</th>
+                            <th style="width: 200px">Khối tạo đề nghị chi lương</th>
+                            <th>Mã công trình</th>
+                            <th>Ghi chú</th>
+                            <th style="width: 100px">Ngày cập nhật</th>
+                            <th style="width: 100px">Theo thứ tự</th>
+                            <th style="width: 100px">Sử dụng</th>
+                            <th style="width: 120px"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="ViewBody">
+                        @{Html.RenderPartial("_ViewIndex");}
+                    </tbody>
+                </table>
+            </div>
+        </fieldset>
+    </div>
+</form>
+<form id="form-submit" method="post">
+    <!--------------------------- Modal - Thêm Sửa Modal Form ------------------------>
+    <div id="customModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title"></h4>
+                    </div>
+                    <div class="container" style="width: 100%">
+                        <div class="row">
+                            <div id="custom-panel" class="filter-panel">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-primary btn-sm Edit" type="button" data-dismiss="modal" id="btnSubmit">
+                            Lưu
+                        </button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal" id="btnCloseEmail">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

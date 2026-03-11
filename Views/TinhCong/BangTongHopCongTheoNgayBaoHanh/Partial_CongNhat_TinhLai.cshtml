@@ -1,0 +1,128 @@
+﻿@{
+    var ListNV = ViewBag.ListChiTiet as List<BatDongSan.Models.NhanSu.sp_NS_BangTongHopCongTheoNgayBaoHanh_TinhLaiResult>;
+    int i = 1;
+    var listCT = ViewBag.ListCT as List<BatDongSan.Models.PhieuDeNghi.GroupCongTrinh>;
+    int j = 0;
+    var listGroupCN = ViewBag.ListGroupCN as List<BatDongSan.Models.PhieuDeNghi.GroupCongNhanChiTiet>;
+}
+@Html.Hidden("soGioCongChuanBD", (ListNV == null || ListNV.Count == 0) ? 8 : (ListNV.Select(d => d.soGioCongChuan).FirstOrDefault() ?? 8))
+<table class="table table-striped table-hover table-condensed TableMobile" id="maintable">
+    <thead>
+        <tr class="tblChinhSua">
+            <th style="text-align: center" rowspan="2">STT</th>
+            <th style="text-align: center" rowspan="2">Công nhật</th>
+            <th style="text-align: center" rowspan="2">Công trình</th>
+            <th style="text-align: center" rowspan="2">Giờ bắt đầu</th>
+            <th style="text-align: center" rowspan="2">Giờ kết thúc</th>
+            <th style="text-align: center" colspan="2">Giờ công đã tính</th>
+            <th style="text-align: center" colspan="2">Giờ công phát sinh lần này</th>
+            <th style="text-align: center" colspan="2">Tổng giờ công</th>
+            <th style="text-align: center" rowspan="2">Ghi chú</th>
+            <th style="width: 40px" rowspan="2"></th>
+
+        </tr>
+        <tr class="tblChinhSua">
+            <th>Bình thường</th>
+            <th>Tăng ca</th>
+            <th>Bình thường</th>
+            <th>Tăng ca</th>
+            <th>Bình thường</th>
+            <th>Tăng ca</th>
+        </tr>
+    </thead>
+    <tbody id="tbodyCN">
+        @if (listGroupCN != null)
+        {
+            int k = 0;
+            foreach (var group in listGroupCN)
+            {
+                k = 0;
+                j = 0;
+                var listItem = ListNV.Where(d => d.maCongNhat == group.MaCongNhan).ToList();
+                double soGioCongChuan = listItem.Select(d => d.soGioCongChuan).FirstOrDefault() ?? 0;
+                if (j == 0)
+                {
+            <tr style="color: #31708f;font-weight: bold;" class="item-macn" data-macn="@group.MaCongNhan">
+                <td style="text-align: center">@i</td>
+                <td colspan="11">@group.TenCongNhan</td>
+                <td style="text-align: center">
+                    @*  <a href="javascript:void(0)" onclick="AddChamCong(this)" data-macn-add="@group.MaCongNhan" data-tencn-add="@group.TenCongNhan">
+                        <i style="color: red" class="fa fa-plus" aria-hidden="true"></i></a>*@
+                    <button type="button"  data-macn-add="@group.MaCongNhan" data-sogiocc-add="@soGioCongChuan" data-tencn-add="@group.TenCongNhan" class="btn btn-primary btn-xs btnAddRow" onclick="DeleteRowCN(this,'@(group.MaCongNhan)')">
+                        <span class="glyphicon glyphicon-remove"></span>
+                    </button>
+                </td>
+            </tr>
+                }
+                foreach (var item in listItem)
+                {
+            <tr class="item-macn"  data-macn="@item.maCongNhat">
+                <td style="text-align: center"><span class="stt"></span></td>
+                <td></td>
+                <td>@item.maCongTrinh
+                    <input type="hidden" id="MaCongNhanCT@(i)" name="MaCongNhanCT" value="@item.maCongNhat"/>
+                    @Html.Hidden("GioBatDau", item.gioBatDau)
+                    @Html.Hidden("GioKetThuc", item.gioKetThuc)
+                    @Html.Hidden("SoGioChamCongTinh", item.soGioChamCongLK, new { @id = "SoGioChamCongTinh" + item.maCongNhat + "_" + k + "" })
+                    @Html.Hidden("SoGioTangCaTinh", item.soGioTangCaLK, new { @id = "SoGioTangCaTinh" + item.maCongNhat + "_" + k + "" })
+                    @Html.Hidden("MaCongTrinh", item.maCongTrinhThucTe, new { @id = "MaCongTrinh" + item.maCongNhat + "_" + k + "" })
+                    @Html.Hidden("SoGioCongChuan", item.soGioCongChuan, new { @id = "SoGioCongChuan" + item.maCongNhat + "_" + k + "" })
+                    @Html.Hidden("SoGioTangCaChuan", item.soGioTangCaChuan, new { @id = "SoGioTangCaChuan" + item.maCongNhat + "_" + k + "" })
+                </td>
+                <td style="text-align: center">@item.gioBatDau</td>
+                <td style="text-align: center">@item.gioKetThuc</td>
+                <td style="text-align: right">@item.soGioChamCongLK</td>
+                <td style="text-align: right">@item.soGioTangCaLK</td>
+                <td style="display: none">
+                    @Html.DropDownList("MaCongTrinhThucTe", new SelectList(listCT, "MaCongTrinh", "TenCongTrinh", item.maCongTrinhThucTe))
+                </td>
+                <td>
+                    @Html.TextBox("SoGioChamCongTT", item.soGioChamCongKN, new { @dataSTT = @k, @datamacn = @item.maCongNhat, @style = "text-align:right", @class = "form-control numberinputNega tinhToanSGCC" + item.maCongNhat + "", @id = "SoGioChamCongTT" + item.maCongNhat + "_" + k + "" })
+                </td>
+                <td>
+                    @Html.TextBox("SoGioTangCaThucTe", item.soGioTangCaKN, new { @dataSTT = @k, @datamacn = @item.maCongNhat, @style = "text-align:right", @class = "form-control numberinputNega tinhToanSGTC" + item.maCongNhat + "", @id = "SoGioTangCaThucTe" + item.maCongNhat + "_" + k + "" })
+                </td>
+                <td style="text-align: right">
+                    <span id="spTGC@(item.maCongNhat)_@k">@String.Format("{0:#,##0.##}", item.tongGioCong)</span>
+                </td>
+                <td style="text-align: right">
+                    <span id="spTGTC@(item.maCongNhat)_@k">@String.Format("{0:#,##0.##}", item.tongGioTangCa)</span>
+                </td>
+                <td colspan="2">
+                    @Html.TextArea("ghiChuCT", item.ghiChu, new { @class = "form-control" })
+                </td>
+                @* <td style="text-align: center">
+                   <a href="javascript:void(0);" onclick="DeleteRowCN(this)" style="color: Blue">Xóa</a>
+                   <button type="button" class="btn btn-warning btn-xs btnXoa" onclick="DeleteRowCN(this)"><span class="glyphicon glyphicon-minus"></span></button>
+                </td>*@
+            </tr> 
+                    k++;
+                }
+                i++;
+            }
+        }
+    </tbody>
+</table>
+
+<style type="text/css">
+    /*th, td {
+        border: 1px solid;
+    }
+
+    #tbl-users2 {
+        border: 1px;
+    }*/
+    .tblChinhSua th {
+        border: 1px solid;
+    }
+
+    .tblChinhSua td {
+        border: 1px solid;
+    }
+
+    .item-parent {
+        font-weight: bold;
+    }
+</style>
+
+

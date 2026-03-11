@@ -1,0 +1,89 @@
+﻿@using BatDongSan.Models.NhanSu;
+@model IPagedList<sp_NS_BangTongHopCongTheoNgay_TinhToanResult>
+@{
+    string[] parameters = TempData["Params"].ToString().Split(',');
+    int i = 1;
+}
+<div id="container">
+    <div id="content">
+        <table class="table table-striped table-hover table-condensed TableMobile ParSanPhamKhoMobile ShowCheckMoBile">
+            <thead>
+                <tr id="trtop">
+                    <th style="width: 30px;">STT
+                    </th>
+                    <th style="width: 250px;">Mã công nhân
+                    </th>
+                    <th style="width: 250px;">Tên công nhân
+                    </th>
+                    @* <th style="width: 120px;">Ngày quét
+                    </th>
+                    <th style="width: 120px;">Giờ vào
+                    </th>
+                    <th style="width: 120px;">Giờ ra
+                    </th>
+                    <th style="width: 120px;">Số giờ chấm công
+                    </th>
+                    <th style="width: 120px;">Số giờ tăng ca
+                    </th>*@
+                    <th style="width: 35px" class="showMeCheck">
+                        <input type="checkbox" name="check-allCN" id="check-allCN">
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {                    
+                    <tr>
+                        <td style="text-align: center" class="sothutu">@item.rownumber</td>
+                        <td>
+                            @item.maCongNhat
+                        </td>
+                        <td>
+                            @item.tenCongNhan
+                            @Html.Hidden("MaCongNhanPopup", item.maCongNhat)
+                            @Html.Hidden("TenCongNhanPopup", item.tenCongNhan)
+                            @Html.Hidden("GioBatDauPopup", item.gioBatDau.Value.ToString("HH:mm:ss"))
+                            @Html.Hidden("GioKetThucPopup", item.gioKetThuc.Value.ToString("HH:mm:ss"))
+                            @Html.Hidden("SoGioChamCongTinhPopup", item.soGioChamCongTinh)
+                            @Html.Hidden("SoGioChamCongTangCaTinhPopup", item.soGioChamCongTangCaTinh)
+                            @Html.Hidden("SoGioChamCongTTPopup", item.soGioChamCongTT)
+                            @Html.Hidden("SoGioTangCaThucTePopup", item.soGioTangCaThucTe)
+                            @Html.Hidden("SoGioCongChuanPopup", item.soGioCongChuan)
+                             @Html.Hidden("HeSoTangCaPopup", item.heSoTangCa)
+                        </td>
+                        @*  <td>@string.Format("{0:dd/MM/yyyy}", item.gioBatDau)</td>
+                        <td>@item.gioBatDau.Value.ToString("HH:mm:ss")</td>
+                        <td>@item.gioKetThuc.Value.ToString("HH:mm:ss")</td>
+                        <td style="text-align: right">
+                            @item.soGioChamCongTinh
+                           
+                        </td>
+                        <td style="text-align: right">
+                            @item.soGioChamCongTangCaTinh
+                        </td>*@
+                        <td style="text-align: center">
+                            <input type="checkbox" class="sanphamcb" name="ChekChonCN" value="@item.maCongNhat" />
+                        </td>
+                    </tr>   
+                    i++;
+                }
+            </tbody>
+        </table>
+        <div>
+            Trang @Model.PageNumber của @Model.PageCount / @ViewBag.Count
+        </div>
+    </div>
+    <div class="form-group">
+        <ul class="pagination">
+            @Html.Raw(Ajax.Pager(new AjaxOptions { UpdateTargetId = "congNhat-panel", OnBegin = "beginPagingCN", OnSuccess = "successPagingCN", OnFailure = "failurePaging" }, Model.PageSize, Model.PageNumber, Model.TotalItemCount,
+            new
+            {
+                controller = "BangTongHopCongTheoNgay",
+                action = "LoadDanhSachCongNhatXD",
+                qSearch = parameters[0],
+                maPhongBan = parameters[1],
+                ngayChamCongCT = parameters[2]
+            }))
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,53 @@
+﻿@{
+    var ListNV = ViewBag.ListNV as List<BatDongSan.Models.DanhMuc.ListPhongBanCongNhat>;
+    int i = 1;
+}
+
+<table class="table table-striped table-hover table-condensed tableDA tableDA1 HeadrowHiddenMobile EditTTThanhToanMobile" id="maintable">
+    <thead>
+        <tr class="tblChinhSua">
+            <th style="text-align: center">STT</th>
+            <th style="text-align: center">Mã công nhân</th>
+            <th style="text-align: center">Họ và tên</th>
+            <th style="text-align: center">Mã chấm công</th>
+            <th style="width: 40px">
+                <button type="button" class="btn btn-primary btn-xs btnAddRow" onclick="LoadDanhSachCongNhat()">
+                    <span class="glyphicon glyphicon-plus"></span>
+                </button>
+            </th>
+        </tr>
+    </thead>
+    <tbody id="tbodyCN">
+        @if (ListNV != null)
+        {
+            foreach (var item in ListNV)
+            {
+            <tr>
+                <td style="text-align: center"><span class="stt">@i</span></td>
+                <td>@item.MaCongNhat
+                    <input type="hidden" id="MaCongNhat@(i)" name="MaCongNhat" value="@item.MaCongNhat"/>
+                </td>
+                <td>
+                    <i class="fa fa-user" aria-hidden="true" style="color: #519ee5"></i>&nbsp;@item.TenCongNhat
+                </td>
+                <td>@item.MaChamCong</td>
+                <td style="text-align: center">
+                    <a href="javascript:void(0);" onclick="DeleteRowCN(this)" style="color: Blue">Xóa</a>
+                </td>
+            </tr> 
+                i++;
+            }
+        }
+    </tbody>
+</table>
+
+<style type="text/css">
+    .tblChinhSua th {
+        border: 1px solid;
+    }
+
+    .tblChinhSua td {
+        border: 1px solid;
+    }
+</style>
+

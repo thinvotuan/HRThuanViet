@@ -1,0 +1,68 @@
+﻿@{
+    var ListNV = ViewBag.ListPhanCaPB as List<BatDongSan.Models.DanhMuc.ListPhongBanPhanCa>;
+    int i = 1;
+}
+
+<table class="table table-striped table-hover table-condensed tableDA tableDA1 HeadrowHiddenMobile EditTTThanhToanMobile" id="tbl-users">
+    <thead>
+        <tr class="headrow" id="trtop">
+            <th>STT</th>
+            <th>Mã phân ca</th>
+            <th>Tên phân ca</th>
+            <th>Ngày áp dụng</th>
+            <th>Trạng thái</th>
+            <th style="width: 40px">
+                <button type="button" class="btn btn-primary btn-xs btnAddRow" onclick="LoadDanhSachPhanCa()">
+                    <span class="glyphicon glyphicon-plus"></span>
+                </button>
+            </th>
+        </tr>
+    </thead>
+    <tbody id="tbodyPCLV">
+        @if (ListNV != null)
+        {
+            foreach (var item in ListNV)
+            {
+            <tr>
+                <td style="text-align: center"><span class="sttPCLV">@i</span> </td>
+                <td>
+                    @item.MaPhanCa
+                    @Html.Hidden("MaPhanCaLV", item.MaPhanCa)
+                    @* <select class="form-control" id="caLamViec" name="caLamViec" required="required">
+                        @{
+                var lstPhanCa = ViewBag.ListPC as List<BatDongSan.Models.DanhMuc.tbl_NS_PhanCa_CongNhat>;
+                foreach (var cd in lstPhanCa)
+                {
+                                                            
+                            <option value="@cd.maPhanCa" @(cd.maPhanCa == item.MaPhanCa ? "selected" : "")>@cd.tenPhanCa</option>
+                }
+                        }
+                    </select>*@
+                </td>
+                <td>@item.TenPhanCa</td>
+                <td>
+                    <input class="form-control datepicker" id="NgayApDung@(i)" name="NgayApDung" required="required" type="text" value="@string.Format("{0:dd/MM/yyyy}", item.NgayApDung)">
+                    @Html.Hidden("IsActive", item.IsActive == true ? "1" : "0", new { @id = "IsActive" + i })
+                    @Html.Hidden("IdRandow", i)
+                </td>
+                <td style="text-align: center">
+                    @if (item.IsActive == true)
+                    {
+                        @Html.RadioButton("isApDung", item.IsActive ?? false, new { @checked = "checked" })
+                    }
+                    else
+                    {
+                        @Html.RadioButton("isApDung", item.IsActive ?? false)
+                    }
+                </td>
+                <td style="text-align: center">
+                    <a href="javascript:void(0);" onclick="DeleteRowMPC(this)" style="color: Blue">Xóa</a>
+                </td>
+            </tr> 
+                    i++;
+            }
+        }
+    </tbody>
+</table>
+
+

@@ -1,0 +1,44 @@
+﻿@{
+    var luuVetDatas = ViewBag.luuVetData as List<BatDongSan.Models.QLSuatAn.LuuVet.sp_BC_SA_PhieuDangKySuatAn_CuaHangResult>;
+
+    int i = 1;
+}
+
+
+@if (luuVetDatas != null && luuVetDatas.Count() > 0)
+{
+    int soLuongTong = 0;
+    foreach (var item in luuVetDatas)
+    {
+        if (item.isCha == true)
+        {
+    <tr class="parent">
+        <td style="text-align: center">@(i++)</td>
+
+        <td>@item.maCuaHang</td>
+        <td>@item.tenCuaHang</td>
+        <td>@item.maCongTy</td>
+        <td style="text-align: right" class="numberinput">@item.soSuatAnDaDangKy</td>
+    </tr>
+        }
+        else
+        {
+            soLuongTong += item.soSuatAnDaDangKy ?? 0;
+    <tr>
+        <td style="text-align: center"></td>
+
+        <td></td>
+        <td></td>
+        <td>@item.maCongTy</td>
+        <td style="text-align: right" class="numberinput">@item.soSuatAnDaDangKy</td>
+    </tr>
+        
+        }
+
+    }
+    
+    <tr>
+        <td colspan="4" style="text-align:right;">Số lượng tổng</td>
+        <td style="text-align: right" class="numberinput">@soLuongTong</td>
+    </tr>
+}

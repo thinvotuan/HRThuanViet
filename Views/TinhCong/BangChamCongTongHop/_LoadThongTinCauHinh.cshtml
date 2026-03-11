@@ -1,0 +1,86 @@
+﻿@using BatDongSan.Models.NhanSu
+@model tbl_NS_BangTongHopCongThang_CauHinh
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+   
+   
+}
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".datepicker").datetimepicker({
+            locale: 'vi',
+            format: 'DD/MM/YYYY HH:mm:ss'
+        });
+        $('.datepicker').css('display', 'block');
+
+        //$("#nhanVienTuNgay").data("DateTimePicker").date(moment());
+    });
+</script>
+<form id="frmCauHinh">
+    @{
+      
+        <table class="table table-striped table-hover table-condensed TableMobileChild" style="position: relative"><tr>
+             <td class="tdtitle">Áp dụng</td>
+                <td colspan="3">
+                    Tháng:@Html.DropDownList("thangch", ViewData["lstThang"] as SelectList, new { @style = "width:150px" })
+                            Năm:@Html.DropDownList("namch", ViewData["lstNam"] as SelectList, new { @style = "width:150px" })
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" style="background: transparent" class="customeTieuDe">
+                    <div class="form-group bs-callout bs-callout-info" style="overflow: hidden; margin-top: 10px">
+                        <h4 class="col-md-12 tieudeGroup">
+                            <span style="color: red; font-style: italic">Đối với nhân viên</span>
+                            <span class="NgayDenSanGanNhat"></span>
+                        </h4>
+                    </div>
+                </td>
+            </tr>
+            
+            <tr>
+
+                <td class="tdtitle">Từ ngày</td>
+                <td>
+                    @Html.TextBoxFor(model => model.nhanVienTuNgay, "{0:dd/MM/yyyy hh:mm:ss}", new { @class = "form-control datepicker" })
+
+                </td>
+                <td class="tdtitle">Đến ngày</td>
+                <td>
+                    @Html.TextBoxFor(model => model.nhanVienDenNgay, "{0:dd/MM/yyyy hh:mm:ss}", new { @class = "form-control datepicker" })
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" style="background: transparent" class="customeTieuDe">
+                    <div class="form-group bs-callout bs-callout-info" style="overflow: hidden; margin-top: 10px">
+                        <h4 class="col-md-12 tieudeGroup">
+                            <span style="color: red; font-style: italic">Đối với cấp quản lý</span>
+                            <span class="NgayDenSanGanNhat"></span>
+                        </h4>
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+
+                <td class="tdtitle">Từ ngày</td>
+                <td>
+                    @Html.TextBoxFor(model => model.capQLTuNgay, "{0:dd/MM/yyyy hh:mm:ss}", new { @class = "form-control datepicker" })
+
+                </td>
+                <td class="tdtitle">Đến ngày</td>
+                <td>
+                    @Html.TextBoxFor(model => model.capQLDenNgay, "{0:dd/MM/yyyy hh:mm:ss}", new { @class = "form-control datepicker" })
+                </td>
+            </tr>
+
+
+
+
+
+        </table>
+                           
+    
+    }
+
+</form>

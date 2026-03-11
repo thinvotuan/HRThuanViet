@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11.75, 8.5" name="NhanSuTVC">
+  <DataContextMoniker Name="/NhanSuTVCDataContext" />
+  <nestedChildShapes>
+    <classShape Id="491e4d30-1751-4bcf-911c-1089d311232e" absoluteBounds="5.375, 2.875, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/NhanSuTVCDataContext/tbl_NS_ChamCong" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d7acc16f-436e-406a-9b0d-d1a7b1a39db9" absoluteBounds="5.39, 3.335, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e247c657-7836-4c4e-bbdd-0d5f226c815b" absoluteBounds="5.625, 1.625, 2, 3.6939111328124996">
+      <DataClassMoniker Name="/NhanSuTVCDataContext/tbl_DM_PhongBan" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8a8b235c-64d2-4bd6-aaf5-c7291206c1dc" absoluteBounds="5.64, 2.085, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ba1679c8-f002-48f4-b589-ddba937f4c74" absoluteBounds="9.5, 3.75, 2, 2.3478011067708335">
+      <DataClassMoniker Name="/NhanSuTVCDataContext/tbl_PhongBan_MayChamCong" />
+      <nestedChildShapes>
+        <elementListCompartment Id="846d9810-bf56-49f3-b43a-e5375e51b916" absoluteBounds="9.515, 4.21, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 15.375" name="NhanSuTVA">
+  <DataContextMoniker Name="/NhanSuTVADataContext" />
+  <nestedChildShapes>
+    <classShape Id="d6dec018-3d23-40bb-9499-c6e137e41a70" absoluteBounds="5, 2, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/NhanSuTVADataContext/tbl_NS_ChamCong" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e844d496-87ba-4849-b38c-2562472c274d" absoluteBounds="5.015, 2.46, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0344f6ba-7364-46eb-b5c6-26b05c3bbc61" absoluteBounds="2.375, 2.375, 2, 12.732078450520833">
+      <DataClassMoniker Name="/NhanSuTVADataContext/tbl_NS_NhanVien" />
+      <nestedChildShapes>
+        <elementListCompartment Id="06148c0c-ddc2-43b8-9a53-cfd8f9916340" absoluteBounds="2.39, 2.835, 1.9700000000000002, 12.172078450520832" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

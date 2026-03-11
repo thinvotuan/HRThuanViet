@@ -1,0 +1,133 @@
+﻿@using BatDongSan.Models.NhanSu
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+    string maNhanVien = (string)ViewBag.MaNhanVien;
+    LinqNhanSuDataContext linqNhanSu = new LinqNhanSuDataContext();
+    string kiemTraCT = System.Configuration.ConfigurationManager.AppSettings["FlagCongTac"].ToString();
+}
+
+<input type="hidden" value="@ViewBag.btnDuyet" name="btnDuyet" id="btnDuyet" />
+@{
+                                
+    int stt = 1;
+    int page_ = Convert.ToInt32(ViewBag.page);
+    int total_ = Convert.ToInt32(ViewBag.total);
+
+    var ls = ViewData["lsDanhSach"] as List<sp_NS_BangTongHopCongThangResult>;
+
+    foreach (var item in ls.ToList())
+    {
+    <tr>
+        <td style="text-align: center">
+            @(stt++)
+        </td>
+        <td><a style="color:#519ee5" href="@Url.Action("Details", "NhanVien", new { id = item.maNhanVien })">@item.maNhanVien</a> / @item.maChamCong
+            <br />
+            <i class="fa fa-user" aria-hidden="true"></i>@item.hoTen</td>
+
+        <td><i class="fa fa-th"></i>@item.phongBan<br />
+            <i class="fa fa-cubes"></i>@item.chucVu
+        </td>
+        <td style="text-align: center">
+            @item.congChuan
+            @Html.Hidden("maNhanVienDieuChinh", item.maNhanVien)
+            @Html.Hidden("thangDieuChinh", item.thang)
+            @Html.Hidden("namDieuChinh", item.nam)
+        </td>
+        <td style="text-align: center">@item.ngayQuet</td>
+        <td style="text-align: center">@item.congTac</td>
+           <td style="text-align: center">@item.nghiBu</td>
+        @*<td style="text-align: center">@((item.nghiPhep ?? 0) + (item.nghiBu ?? 0))</td>*@
+        <td style="text-align: center">@(item.nghiPhep ?? 0)</td>
+        <td style="text-align: center">@item.nghiPhepKhongLuong</td>
+        <td style="text-align: center">@item.nghiLe</td>
+        <td style="text-align: center">@item.luyKeThangTruoc</td>
+        <td style="text-align: right">
+            @String.Format("{0:###,##0.##}", item.congDieuChinh ?? item.tongCong)
+        </td>
+        <td style="text-align: right">
+            @if ((string)ViewBag.AdminNhanSu == "true")
+            {
+                <input type="text" value="@String.Format("{0:###,##0.##}", item.tongCong)" style="width:100%;text-align:right;font-weight:bold" name="congDieuChinh"/>
+            }
+            else
+            {
+                @String.Format("{0:###,##0.##}", item.tongCong)
+            }
+        </td>
+        <td style="text-align: right">
+            @String.Format("{0:###,##0.##}", item.ketQuaDanhGiaLamViec ?? 0)
+        </td>
+        <td style="text-align: left">@item.ghiChu
+            <br />@item.yKienTruongBoPhan</td>
+
+        @if ((string)ViewBag.QuyenSuaBaoHiem == "true")
+        {
+            <td style="text-align: center">
+                <input type="text" value="@String.Format("{0:###,##0.##}", item.tyLeDongBaoHiemChinhSua ?? item.tyLeDongBaoHiem)" style="width:50px;text-align:right;" name="tyLeBaoHiem"/>
+
+                @if ((item.tyLeDongBaoHiem ?? 0) > 0 && (item.tyLeDongBaoHiem ?? 0) <= (decimal)(ViewBag.tyLeBaoHiemBeHon14))
+                {
+                    <i class="fa fa-save" aria-hidden="true" style="cursor:pointer;color:red;" onclick="ChuyenTyleBaoHiem('@item.maNhanVien', this);"></i>
+                }
+            </td>
+            
+            <td style="text-align: center">
+                <input type="checkbox" @((item.luongChiTienMat ?? false) ? "checked" : string.Empty) value="@(item.luongChiTienMat ?? false)" name="tyLeBaoHiem" onclick="ChiLuongTienMat('@item.maNhanVien    ');"/>
+            </td>
+        }
+        @if (maNhanVien == "BGD001" || maNhanVien == "NV-1604754")
+        {
+            double tongTienComTrua = (double?)linqNhanSu.tbl_NS_BangChiTietChamCongs.Where(d => d.maNhanVien == item.maNhanVien && d.thang == item.thang && d.nam == item.nam).Sum(d => d.tienComTrua) ?? 0;
+            if (item.thang >= 3 && kiemTraCT == "1")
+            {
+                tongTienComTrua = tongTienComTrua - ((Math.Round(item.congTac ?? 0, 0)) * 40000);
+            }
+
+            <td style="text-align: right">@String.Format("{0:#,#0}", tongTienComTrua)</td>
+        }
+    </tr>
+                           
+    
+    }
+}
+
+<tr>
+    <td colspan="14" align="left">
+        @{
+                
+            if (page_ > 1)
+            {
+        
+            <a class="pageFirst" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(1);">First</a> <a class="pagePrevious" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ - 1));">
+                Previous</a>
+       
+            }
+
+
+            if (page_ - 2 >= 1)
+            { 
+            <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ - 2));">
+                @(page_ - 2) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ - 1));">
+                    @(page_ - 1) </a>
+            } <span class="pageActive">@page_</span>
+            if (page_ + 2 <= total_)
+            { 
+            <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ + 1) );">
+                @(page_ + 1) </a> <a class="pageCurrent" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ + 2));">
+                    @(page_ + 2) </a>
+            }
+
+            if (page_ < total_)
+            { 
+        
+            <a class="pageNext" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@(page_ + 1));">Next</a> <a class="pageLast" href="javascript:void(0)" onclick="javascript:OnCriteriaPCTC(@total_);">
+                Last</a>
+        
+            }
+        
+            <span>Tổng số dòng :</span><strong>@ViewBag.totalRow</strong>
+        }
+    </td>
+</tr>

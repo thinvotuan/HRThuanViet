@@ -1,0 +1,43 @@
+﻿@using BatDongSan.Models.NhanSu
+@model List<sp_NS_ThietLapCongTheoPhanCaResult>
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+ 
+   
+}
+@{
+                                
+    int stt = 1;
+    foreach (var item in Model)
+    {
+
+
+      
+    <tr>
+        <td align="center">
+            @(stt++)
+        </td>
+        <td>@item.tenPhanCa</td>
+        
+            <td style="text-align: center">
+                <input type="text" value="4.5" style="width: 50px; text-align: right;" name="@item.tongNgayCong" >
+
+                <i class="fa fa-save" aria-hidden="true" style="cursor: pointer; color: red;" onclick="CapNhatTongCongPhanCa('@item.id', this);"></i>
+            </td>
+       
+
+        <td style="text-align: center">@String.Format("{0: dd/MM/yyyy}", item.ngayLap)</td>
+        <td style="text-align: center">@item.hoVaTen</td>
+
+
+
+
+
+    </tr>
+                           
+    
+    }
+}
+
+

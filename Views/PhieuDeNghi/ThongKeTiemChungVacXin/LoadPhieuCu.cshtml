@@ -1,0 +1,289 @@
+﻿@using BatDongSan.Models.PhieuDeNghi;
+@model tbl_NS_ThongKeTiemVacXin
+@{
+    
+    string anHien = string.Empty;
+    string anHien2 = "display:none";
+    if (Model.TrangThaiTiemMui1 == true)
+    {
+        anHien2 = string.Empty;
+    }
+    string chuaTiemMui2 = "display:none";
+    if (Model.TrangThaiTiemMui2 == true)
+    {
+        chuaTiemMui2 = string.Empty;
+    }
+    if (anHien2 == "display:none")
+    {
+        chuaTiemMui2 = "display:none";
+    }
+    string anHienThongTinChuaNhiem = "display:none";
+    if (Model.TrangThaiChuaNhiemCovid == false)
+    {
+        anHienThongTinChuaNhiem = string.Empty;
+    }
+    var thongTin = ViewBag.TiemVacXin as PhieuTiemVacVacXinModel;
+}
+<table class="table table-striped table-hover table-condensed  TableCreatePNP TableMobileChild" id="tbl-create" style="position: relative">
+
+    <tr class="fullTDTRMobile">
+        <td style="width: 15%" class="tdtitle">Mã phiếu </td>
+        <td style="width: 35%">@Html.TextBoxFor(model => model.MaPhieu, new { @class = "form-control", @readonly = true })</td>
+        <td style="width: 15%" class="tdtitle">Ngày lập</td>
+        <td style="width: 35%">
+            @Html.TextBoxFor(model => model.NgayLap, "{0: dd/MM/yyyy}", new { @readonly = true, @class = "form-control datepicker" })
+        </td>
+    </tr>
+
+    <tr class="fullTDTRMobile">
+        <td style="width: 15%" class="tdtitle">Nhân viên</td>
+        <td style="width: 35%">@Html.TextBoxFor(model => model.MaNhanVien, new { @class = "form-control", @readonly = true, required = "required" })</td>
+        <td style="width: 15%" class="tdtitle">Tên nhân viên</td>
+        <td style="width: 35%">
+            @Html.TextBox("TenNhanVienKK", thongTin.TenNhanVienKK, new { @class = "form-control", @readonly = true, @style = "width:99%;float:left;margin-right: 5px;", required = "required" })
+            @* <button class="btn btn-info" id="ChooseNV" style="margin-top: 4px;" type="button">...</button>*@
+        </td>
+    </tr>
+
+    <tr>
+        <td class="tdtitle">Ghi chú</td>
+        <td colspan="3">@Html.TextBoxFor(model => model.GhiChu, new { @class = "form-control" })</td>
+    </tr>
+    <tr class="classAnHien" style="@(anHien)">
+        <td colspan="4">
+            <div id="tabs" style="height: auto; border: none; float: left; box-sizing: border-box; overflow: hidden; clear: none;" class="ui-tabs ui-widget ui-widget-content ui-corner-all">
+                <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+                    <li class="ui-state-default ui-corner-top ui-tabs-selected ui-state-active ">
+                        <a><span><i class="fa fa-yelp" aria-hidden="true"></i>THÔNG TIN VÀ TRẠNG THÁI TIÊM CHỦNG MŨI 1</span></a></li>
+                </ul>
+            </div>
+
+        </td>
+    </tr>
+    <tr class="fullTDTRMobile classAnHien" style="@(anHien)">
+        <td class="tdtitle">Trạng thái tiêm vắc xin</td>
+        <td colspan="3">
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.TrangThaiTiemMui1, true) Đã tiêm
+            </label>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.TrangThaiTiemMui1, false) Chưa tiêm
+            </label>
+        </td>
+
+
+    </tr>
+    <tr class="chuaTiemMui1" style="@(anHien2)">
+        <td class="tdtitle">Loại vắc xin</td>
+        <td colspan="3">
+            <select id="LoaiVacXinMui1" name="LoaiVacXinMui1" class="form-control">
+                <option value="">[Chọn loại vắc xin]</option>
+                <option value="AstraZeneca">Astra Zeneca</option>
+                <option value="Moderna">Moderna</option>
+                <option value="Pfizer">Pfizer</option>
+                <option value="VeroCell">Vero Cell (Sinopharm)</option>
+            </select>
+        </td>
+    </tr>
+    <tr class="chuaTiemMui1" style="@(anHien2)">
+        <td class="tdtitle">Ngày tiêm</td>
+        <td colspan="3">@Html.TextBoxFor(model => model.NgayTiemMui1, "{0: dd/MM/yyyy}", new { @class = "form-control datepicker" })</td>
+
+
+    </tr>
+    <tr class="chuaTiemMui1" style="@(anHien2)">
+        <td class="tdtitle">Đã có thông tin tiêm chủng trên Cổng thông tin tiêm chủng covid-19/ Sổ sức khỏe điện tử</td>
+        <td colspan="3">
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.DaCoThongTinTrenSSKDTMui1, true) Đã có
+            </label>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.DaCoThongTinTrenSSKDTMui1, false) Chưa có
+            </label>
+        </td>
+    </tr>
+    <tr class="chuaTiemMui1" style="@(anHien2)">
+        <td class="tdtitle">Có giấy xác nhận tiêm chủng (bản cứng/ảnh chụp) nhưng chưa được cập nhật thông tin trên hệ thống tiêm chủng</td>
+        <td colspan="3">
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.CoGiayXacNhanMui1NhungChuaCoSSKDT, true) Đã cập nhật
+            </label>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.CoGiayXacNhanMui1NhungChuaCoSSKDT, false) Chưa cập nhật
+            </label>
+        </td>
+    </tr>
+    <tr class="chuaTiemMui1" style="@(anHien2)">
+        <td class="tdtitle">Không có giấy xác nhận tiêm chủng và không có thông tin trên hệ thống tiêm chủng</td>
+        <td colspan="3">
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT1, true) Có
+            </label>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT1, false) Không
+            </label>
+        </td>
+    </tr>
+    <tr class="classAnHienMui2" style="@(anHien2)">
+        <td colspan="4">
+            <div id="tabs" style="height: auto; border: none; float: left; box-sizing: border-box; overflow: hidden; clear: none;" class="ui-tabs ui-widget ui-widget-content ui-corner-all">
+                <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+                    <li class="ui-state-default ui-corner-top ui-tabs-selected ui-state-active ">
+                        <a><span><i class="fa fa-yelp" aria-hidden="true"></i>THÔNG TIN VÀ TRẠNG THÁI TIÊM CHỦNG MŨI 2</span></a></li>
+                </ul>
+            </div>
+
+        </td>
+    </tr>
+    <tr class="fullTDTRMobile classAnHienMui2" style="@(anHien2)">
+        <td class="tdtitle">Trạng thái tiêm vắc xin</td>
+        <td colspan="3">
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.TrangThaiTiemMui2, true) Đã tiêm
+            </label>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.TrangThaiTiemMui2, false) Chưa tiêm
+            </label>
+        </td>
+
+    </tr>
+    <tr class="chuaTiemMui2" style="@chuaTiemMui2">
+        <td class="tdtitle">Loại vắc xin</td>
+        <td colspan="3">
+            <select id="LoaiVacXinMui2" name="LoaiVacXinMui2" class="form-control">
+                <option value="">[Chọn loại vắc xin]</option>
+                <option value="AstraZeneca">Astra Zeneca</option>
+                <option value="Moderna">Moderna</option>
+                <option value="Pfizer">Pfizer</option>
+                <option value="VeroCell">Vero Cell (Sinopharm)</option>
+            </select>
+        </td>
+    </tr>
+    <tr class="fullTDTRMobile chuaTiemMui2" style="@chuaTiemMui2">
+        <td class="tdtitle">Ngày tiêm</td>
+        <td colspan="3">@Html.TextBoxFor(model => model.NgayTiemMui2, "{0: dd/MM/yyyy}", new { @class = "form-control datepicker" })</td>
+
+    </tr>
+    <tr class="chuaTiemMui2" style="@chuaTiemMui2">
+        <td class="tdtitle">Đã có thông tin tiêm chủng trên Cổng thông tin tiêm chủng covid-19/ Sổ sức khỏe điện tử</td>
+        <td colspan="3">
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.DaCoThongTinTrenSSKDTMui2, true) Đã có
+            </label>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.DaCoThongTinTrenSSKDTMui2, false) Chưa có
+            </label>
+        </td>
+    </tr>
+    <tr class="fullTDTRMobile chuaTiemMui2" style="@chuaTiemMui2">
+
+        <td class="tdtitle">Có giấy xác nhận tiêm chủng (bản cứng/ảnh chụp) nhưng chưa được cập nhật thông tin trên hệ thống tiêm chủng</td>
+        <td colspan="3">
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.CoGiayXacNhanMui1NhungChuaCoSSKDT2, true) Đã cập nhật
+            </label>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.CoGiayXacNhanMui1NhungChuaCoSSKDT2, false) Chưa cập nhật
+            </label>
+        </td>
+
+    </tr>
+    <tr class="chuaTiemMui2" style="@chuaTiemMui2">
+        <td class="tdtitle">Không có giấy xác nhận tiêm chủng và không có thông tin trên hệ thống tiêm chủng</td>
+        <td colspan="3">
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT2, true) Có
+            </label>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.KhongCoGiayXacNhanTiemChungVaKhongCoSSKDT2, false) Không
+            </label>
+        </td>
+    </tr>
+
+    <tr class="classThongTinhiemCovid">
+        <td colspan="4">
+            <div id="tabs" style="height: auto; border: none; float: left; box-sizing: border-box; overflow: hidden; clear: none;" class="ui-tabs ui-widget ui-widget-content ui-corner-all">
+                <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+                    <li class="ui-state-default ui-corner-top ui-tabs-selected ui-state-active ">
+                        <a><span><i class="fa fa-yelp" aria-hidden="true"></i>THÔNG TIN NHIỄM COVID 19</span></a></li>
+                </ul>
+            </div>
+
+        </td>
+    </tr>
+    <tr class="fullTDTRMobile classAnHienThongTinNhiemCovid" style="@(anHien)">
+        <td class="tdtitle">Chưa nhiễm Covid-19</td>
+        <td colspan="3">
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.TrangThaiChuaNhiemCovid, true) Chưa nhiễm
+            </label>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.TrangThaiChuaNhiemCovid, false) Đã nhiễm
+            </label>
+        </td>
+
+    </tr>
+    <tr class="anHienThongTinChuaNhiem" style="@anHienThongTinChuaNhiem">
+        <td class="tdtitle">Đang điều trị</td>
+        <td colspan="3">
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.TrangThaiDangDieuTri, true) Có
+            </label>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.TrangThaiDangDieuTri, false) Không
+            </label>
+        </td>
+    </tr>
+    <tr class="fullTDTRMobile anHienThongTinChuaNhiem" style="@anHienThongTinChuaNhiem">
+        <td class="tdtitle">Đã khỏi bệnh và có giấy xác nhận của cơ quan y tế</td>
+        <td colspan="3">
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.TrangThaiDaKhoiBenhCoGiayXacNhanCQYT, true) Có giấy xác nhận
+            </label>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.TrangThaiDaKhoiBenhCoGiayXacNhanCQYT, false) Chưa có giấy xác nhận
+            </label>
+        </td>
+    </tr>
+    <tr class="classThongTinCapNhatHoSo">
+        <td colspan="4">
+            <div id="tabs" style="height: auto; border: none; float: left; box-sizing: border-box; overflow: hidden; clear: none;" class="ui-tabs ui-widget ui-widget-content ui-corner-all">
+                <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+                    <li class="ui-state-default ui-corner-top ui-tabs-selected ui-state-active ">
+                        <a><span><i class="fa fa-yelp" aria-hidden="true"></i>THÔNG TIN CẬP NHẬT HỒ SƠ</span></a></li>
+                </ul>
+            </div>
+
+        </td>
+    </tr>
+    <tr class="fullTDTRMobile classThongTinCapNhatHoSo">
+        <td class="tdtitle">Đã gởi thông tin cập nhật</td>
+        <td>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.DaGuiCapNhatThongTin, true) Đã gửi
+            </label>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.DaGuiCapNhatThongTin, false) Chưa gửi
+            </label>
+        </td>
+        <td class="tdtitle">Không biết cách cập nhật thông tin</td>
+        <td>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.KhongBitCachCapNhatThongTin, true) Không biết
+            </label>
+            <label class="radio-inline radio-checkinput">
+                @Html.RadioButtonFor(model => model.KhongBitCachCapNhatThongTin, false) Đã biết
+            </label>
+        </td>
+    </tr>
+</table>
+<div style="font-weight: bold; font-style: italic; color: red; margin-top: 10px;">
+    Tôi cam kết thông tin trên là đúng sự thật và Tôi sẽ chịu trách nhiệm hoàn toàn về thông tin đã cung cấp.
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#LoaiVacXinMui1").val('@Model.LoaiVacXinMui1');
+        $("#LoaiVacXinMui2").val('@Model.LoaiVacXinMui2');
+    });
+</script>

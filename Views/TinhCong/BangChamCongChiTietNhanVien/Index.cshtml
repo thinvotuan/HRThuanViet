@@ -1,0 +1,333 @@
+﻿@using BatDongSan.Models.NhanSu
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    string maNhanVien = (string)ViewBag.MaNhanVien;
+}
+
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/additional-methods.min.js"></script>
+<script src="~/Scripts/autoNumeric.js"></script>
+<script src="~/Scripts/batdongsan.validate.js"></script>
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/Scripts/vi.js"></script>
+<script src="~/Scripts/bootstrap-datetimepicker.min.js"></script>
+<link rel="stylesheet" href="~/Content/batdongsan-alert.css" />
+<script src="~/Scripts/batdongsan.utils.js"></script>
+<link rel="stylesheet" href="~/Content/bootstrap-datetimepicker.min.css" />
+<script type="text/javascript" src="~/Scripts/Jquery.treeview/jquery.treeview.js"></script>
+<link rel="stylesheet" href="~/Scripts/Jquery.treeview/jquery.treeview.css" />
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+<style>
+    .pageActive, .pageCurrent:hover, .pageNext:hover, .pageLast:hover, .pageFirst:hover, .pagePrevious:hover {
+        padding: 7px 11px;
+        background-color: #4D8AFF;
+        color: #FFFFFF;
+        display: inline-block;
+        border: 1px solid #80ABFF;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .pageCurrent, .pageNext, .pageLast, .pageFirst, .pagePrevious {
+        padding: 7px 11px;
+        background-color: #fff;
+        display: inline-block;
+        border: 1px solid #80ABFF;
+        border-radius: 20px;
+        font-weight: bold;
+    }
+
+    .infor_THCT, .infor_CCChiTiet, .infor_VanTay {
+        padding: 5px;
+        background: rgb(226, 144, 72);
+        border-radius: 3px;
+        color: #fff;
+        box-sizing: border-box;
+        margin: 5px auto;
+        line-height: 1.7;
+    }
+
+    .colorDeXuat, #container .table th.colorDeXuat, .tableThemeCustome th.colorDeXuat {
+        background-color: #d0d040 !important;
+        color: #fff !important;
+    }
+</style>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".datepicker").datetimepicker({
+            locale: 'vi',
+            format: 'DD/MM/YYYY HH:mm:ss'
+        });
+        $('.datepicker').css('display', 'block');
+
+        $(".tabToggle").click(function () {
+            $(".tabToggle").removeClass("ui-tabs-selected ui-state-active activeColorTab");
+            $(".contentToggle").hide(600);
+            var index = $(".tabToggle").index(this);
+            $(".tabToggle").eq(index).addClass("ui-tabs-selected ui-state-active activeColorTab");
+            $(".contentToggle").eq(index).show(600);
+        });
+
+
+        $(document).on('click', '#btnDownload', function () {
+            var giatri = $("#qSearchTC").val().trim();
+            var maPhongBan = $("#btnPhongBan").val().trim();
+            maPhongBan = maPhongBan.replace(/ /gi, '+');
+            var url = "/BangChamCongChiTietNhanVien/XuatFileBangTongHopCongThangMau" + '?thang=' + $("#thangtc").val() + "&nam=" + $("#namtc").val() + "&qSearch=" + giatri + "&maPhongBan=" + maPhongBan
+            location.href = url;
+        });
+
+        $(document).on('click', '#btnSaveImport', function () {
+            var obj = $(this);
+            var button = $(obj).clone();
+            $(obj).prop('disabled', true).html('<img src="/Images/progress.gif" />')
+            var fd = new FormData();
+            fd.append("fileToUpload", document.getElementById('fileImport').files[0]);
+            $.ajax({
+                url: "/BangChamCongChiTietNhanVien/ImportFileTC" + '?thang=' + $("#thangtc").val() + "&nam=" + $("#namtc").val(),
+                type: 'POST',
+                dateType: 'json',
+                data: fd,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    if (data.success == true) {
+                        $(obj).replaceWith(button);
+                        Alert.success("Lưu dữ liệu thành công", "Thông báo", { displayDuration: 2000 });
+                        $("#fileImport").val("");
+                        $("#btnSearchTC").click();
+                    } else {
+                        $(obj).replaceWith(button);
+                        Alert.warning("Định dạng file không được hỗ trợ", "Thông báo", { displayDuration: 0 });
+                        $("#fileImport").val("");
+                    }
+                },
+                error: function (request, textStatus, errorThrown) {
+                    Alert.error("Lưu không thành công", "Thông báo", { displayDuration: 0 });
+                }
+            })
+        });
+
+        // Search();
+        // Cap nhat bang luong chi tiet
+
+    });
+</script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#navigation1").treeview({
+            persist: "location",
+            unique: false,
+            collapsed: true
+        }).find(".expandable-hitarea").click();
+
+        $("#btnSearchTC").click(function () {
+            $(".infor_THCT,.infor_CCChiTiet,.infor_VanTay").html('').css('display', 'none');
+            SearchTC();
+        });
+
+        $("#thangtc,#namtc").change(function () {
+            $(".infor_THCT,.infor_CCChiTiet,.infor_VanTay").html('').css('display', 'none');
+            SearchTC();
+        });
+
+
+        $(document).on("click", "#phongban-dropdown-menu li a", function () {
+            $("#btnPhongBan").val(this.id);
+
+            $(this).parents(".dropdown").find('.btn').html($(this).text() + ' &nbsp;<span class="caret"></span>');
+            SearchTC();
+        })
+        $('ul.dropdown-menu .hitarea').on('click', function (event) {
+            event.stopPropagation();
+        });
+        $('#txtsearch').on("input", function () {
+            $('#navigation1').filterLink($('#txtsearch').val());
+        });
+        $("#phongban-dropdown-menu").removeAttr("style");
+        SearchTC();
+    });
+
+    function OnCriteriaPC(page) {
+        var giatri = $("#qSearchTC").val().trim();
+        giatri = giatri.replace(/ /gi, '+');
+        var maPhongBan = $("#btnPhongBan").val().trim();
+        maPhongBan = maPhongBan.replace(/ /gi, '+');
+        var url = '@Url.Action("ViewIndex", "BangChamCongChiTietNhanVien")' + "?thang=" + $("#thangtc").val() + "&nam=" + $("#namtc").val() + "&maPhongBan=" + maPhongBan + "&qSearch=" + giatri + "&_page=" + page;
+        var imageUrl = '<div id="divMsgTC" align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+        $('#tbodyTC').html(imageUrl);
+        $('#tbodyTC').load(url, function () {
+        });
+    }
+
+    function SearchTC() {
+        var giatri = $("#qSearchTC").val().trim();
+        giatri = giatri.replace(/ /gi, '+');
+        var maPhongBan = $("#btnPhongBan").val().trim();
+        maPhongBan = maPhongBan.replace(/ /gi, '+');
+
+        var url = '@Url.Action("ViewIndex", "BangChamCongChiTietNhanVien")' + "?thang=" + $("#thangtc").val() + "&nam=" + $("#namtc").val()
+            + "&qSearch=" + giatri + "&maPhongBan=" + maPhongBan + "&_page=0";
+        var imageUrl = '<div id="divMsgTC" align="center"><img src="@Url.Content("~/Content/Images/loading.gif") "/></div>';
+        $('#tbodyTC').html(imageUrl);
+        $('#tbodyTC').load(url, function () {
+        });
+    }
+
+
+    function ResetTC() {
+        location.href = '@Url.Action("LoadBangChamCongTongHop", "BangChamCongChiTietNhanVien")';
+    }
+    function enterToSeacrhTC(event) {
+        if (event.keyCode == 13)
+            $("#btnSearchTC").click();
+    }
+    function beginPaging() {
+        // Animate        
+        $('#content').fadeOut('fast');
+    }
+    function successPaging() {
+        // Animate
+        $('#content').fadeIn('fast');
+    }
+
+    function failurePaging() {
+        alert("Không thể tải dữ liệu");
+    }
+
+</script>
+
+<fieldset class="removeBorderFieldset">
+
+    <div id="tabs" style="" class="ui-tabs">
+        <ul class="ui-tabs-nav">
+            <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+                <li class="ui-state-default ui-corner-top tabToggle">
+                    <a href="#"><span><i class="fa fa-users" aria-hidden="true"></i>Bảng tổng hợp công nhân viên</span></a></li>
+            </ul>
+
+        </ul>
+    </div>
+    <div id="container">
+        <div class="contentToggle">
+            <div id="filter-panel" class="collapse filter-panel" style="display: block; position: relative">
+                <div class="panel panel-default background_top">
+                    <div class="panel-body">
+                        <div style="line-height: 26px; float: left">
+                            Tháng:@Html.DropDownList("thangtc", ViewData["lstThang"] as SelectList, new { @style = "width:70px" })
+                            Năm:@Html.DropDownList("namtc", ViewData["lstNam"] as SelectList, new { @style = "width:70px" })
+
+                        </div>
+                        <div class="form-group" id="phongban-div" style="float: left">
+
+                            <div class="dropdown">
+                                <button class="btn btn-primary btn-sm dropdown-toggle" id="btnPhongBan" type="button" data-toggle="dropdown">
+                                    Danh sách phòng ban&nbsp;<span class="caret"></span>
+                                </button>
+                                <ul class="dropdown-menu" id="phongban-dropdown-menu">
+                                    <li role="presentation">
+                                        <div class="form-group has-feedback" style="width: 90%; margin: 5px auto !important; display: block;">
+                                            <input type="text" class="form-control input-sm" id="txtsearch" placeholder="Search" style="width: 100%" />
+                                            <span class="glyphicon glyphicon-search form-control-feedback"></span>
+                                        </div>
+                                    </li>
+                                    <li role="presentation">
+                                        @Html.Raw(ViewBag.PhongBans)
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div style="float: right">
+                            <input type="text" id="qSearchTC" value="@ViewBag.SearchTC" class="form-control" style="width:200px;float:left;margin-right:5px" placeholder="Nhập giá trị tìm kiếm" onkeypress="enterToSeacrhTC(event);" />
+                            <button class="btn btn-info" id="btnSearchTC" type="button" style="float: left; margin-left: 2px">Tìm kiếm</button>
+                            @* <button class="btn btn-info" id="btnTinhTHCT" type="button" style="float: left; margin-left: 10px !important">Tính Công</button>                           
+                            <button class="btn btn-info" type="button" style="float: left; margin-left: 10px !important;" onclick="ProgressXuatFileCongThang(this)">Xuất File</button>
+                            @if ((string)ViewBag.AdminNhanSu == "true")
+                            {
+                                <button type="button" data-toggle="modal" data-target="#importModal" class="btn btn-info">Import file</button>
+                            }*@
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="infor_THCT" style="display: none"></div>
+            <table style="width: 100%" class="table table-striped table-hover table-condensed tableThemeCustome">
+
+                <thead>
+                    <tr id="trtop">
+                        <th style="width: 35px; text-align: center" rowspan="2">STT
+                        </th>
+                        <th style="text-align: center" rowspan="2">Nhân viên
+                        </th>   
+                          <th style="text-align: center" rowspan="2">Mã vân tay
+                        </th>                    
+                        <th style="text-align: center" rowspan="2">Ngày quét
+                        </th>
+                        <th style="text-align: center" rowspan="2">Tên ngày
+                        </th>
+                        <th colspan="3" style="background-color: #4CAF50  !important">Chấm công</th>
+                        <th style="text-align: center" rowspan="2">Công tác
+                        </th>
+                        <th style="text-align: center" rowspan="2">Nghỉ bù
+                        </th>
+                        <th style="text-align: center" rowspan="2">Nghỉ phép
+                        </th>
+                        <th rowspan="2" class="colorDeXuat">Tổng số giờ công</th>
+                    </tr>
+                    <tr>
+                        <th style="background-color: #4CAF50  !important">Sáng
+                        </th>
+                        <th style="background-color: #4CAF50  !important">Chiều
+                        </th>
+                        <th style="background-color: #4CAF50  !important">Tổng số giờ
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyTC">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</fieldset>
+
+
+
+
+<div id="importModal" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title"></h4>
+            </div>
+            <div class="modal-body">
+                <div class="container" style="width: 100%">
+                    <div class="row">
+                        <div id="import-panel" class="filter-panel">
+                            <div id="dialog" class="alert alert-info" style="display: none">
+                                <strong>Thông báo!</strong> File đính kèm không đúng định dạng.  
+                            </div>
+                            <h4>Tải về mẫu phiếu nhập thông tin dữ liệu chấm công từ file: </h4>
+                            <button class="btn btn-link btn-sm" id="btnDownload"><i style="color: #2e6da4" class="fa fa-download" aria-hidden="true"></i></button>
+                            <h4>Chọn file dữ liệu (*.xlsx, *.xls)</h4>
+                            <div class="panel panel-default">
+                                <input type="file" id="fileImport" name="fileImport" value="Chọn file" style="border: none" />
+                            </div>
+                            <div class="panel panel-default" style="float: right">
+                                <button type="button" id="btnSaveImport" class="btn btn-primary">Lưu</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
